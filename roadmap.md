@@ -914,3 +914,15 @@ GITHUB_TOKEN="$DISCUSSIONS_TOKEN" python _actions/discussions_editor.py --group 
 - Содержимое обработчиков при переносе не перерабатывалось, кроме изменения внутренних путей, необходимых для нового имени каталога.
 
 Статус: переименование выполнено. Запуск workflow и тесты не проводились.
+
+
+#### 14.8.18. Уточнение: старые файлы сайта сохраняются
+
+26.12.2026 уточнено пользователем и исправлено:
+- Переименование из раздела 14.8.17 не означает замену или удаление исходной реализации.
+- Исходные `_actions/discussion_editor/` и `.github/workflows/discussion-editor.yml` должны оставаться на месте без изменений.
+- Новые `_actions/discussions_editor/` и `.github/workflows/discussions-editor.yml` создаются отдельно на основе исходных файлов.
+- Восстановлены исходные файлы `_actions/discussion_editor/discussion_editor.py`, `_actions/discussion_editor/replace_phrase.py`, `_actions/discussion_editor/discussion-map.md` и `.github/workflows/discussion-editor.yml` из состояния до ошибочного удаления.
+- Новые файлы в `discussions_editor/` и `discussions-editor.yml` сохранены отдельно.
+
+Статус: старые файлы восстановлены; проверка наличия старых и новых путей выполнена. Старые файлы не редактировались.
