@@ -194,6 +194,7 @@ def markdown_cell(value):
         .strip()
     )
 
+
 def matching_rows(
     text,
     discussion,
@@ -273,6 +274,7 @@ def _normalize_multiline_search(search_text):
         .replace("\\n", "\n")
         .replace("\\r", "\r")
     )
+
 
 def build_occurrence_map(
     token,
