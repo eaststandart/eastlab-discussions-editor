@@ -10,10 +10,8 @@
 
 ## Модули
 
-- `discussions_editor_main.py` — управление основными режимами.
-- `discussions_editor_replacer.py` — логика замены.
-- `discussions_editor_manager.py` — управление режимами Manager.
-- `discussions_editor_formatter.py` — логика форматирования.
+- `discussions_editor_replacer.py` — логика режимов Main: `preview` и `replace`.
+- `discussions_editor_formatter.py` — логика режимов Manager: `format` и `publish`.
 - `build_map.py` и `read_comment.py` — отдельные утилиты.
 
-Структура и реализация будут уточняться поэтапно при переносе существующих обработчиков.
+Управляющий скрипт выбирает нужный обработчик по типу режима. Структура и реализация будут уточняться поэтапно при переносе существующих обработчиков.
