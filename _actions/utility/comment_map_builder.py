@@ -188,12 +188,11 @@ def list_comment_replies(token, comment_node_id):
 def markdown_cell(value):
     return (
         str(value or "")
-        .replace("|", r"\\|")
-        .replace("\\r", " ")
-        .replace("\\n", " ")
+        .replace("|", r"\|")
+        .replace("\r", " ")
+        .replace("\n", " ")
         .strip()
     )
-
 
 def matching_rows(
     text,
@@ -208,9 +207,9 @@ def matching_rows(
         return []
 
     if text_mode == "multiline":
-        text = text.replace("\\r\\n", "\\n").replace("\\r", "\\n")
+        text = text.replace("\r\n", "\n").replace("\r", "\n")
         search_text = (
-            search_text.replace("\\r\\n", "\\n").replace("\\r", "\\n")
+            search_text.replace("\r\n", "\n").replace("\r", "\n")
         )
 
     pattern = re.compile(re.escape(search_text), re.IGNORECASE)
@@ -270,11 +269,10 @@ def get_discussion_for_map(token, number):
 
 def _normalize_multiline_search(search_text):
     return (
-        search_text.replace("\\\\r\\\\n", "\\n")
-        .replace("\\\\n", "\\n")
-        .replace("\\\\r", "\\r")
+        search_text.replace("\\r\\n", "\n")
+        .replace("\\n", "\n")
+        .replace("\\r", "\r")
     )
-
 
 def build_occurrence_map(
     token,
@@ -395,13 +393,13 @@ def build_occurrence_map(
         "| Дискуссия № | Где найдено | ID комментария | Совпадение | Фрагмент текста | Ссылка |",
         "|---:|---|---:|---|---|---|",
     ]
-    content = "\\n".join(
+    content = "\n".join(
         header
         + (
             rows
             or ["| — | Совпадений не найдено | — | — | — | — |"]
         )
-    ) + "\\n"
+    ) + "\n"
 
     stats = {
         "discussion_count": discussion_count,
