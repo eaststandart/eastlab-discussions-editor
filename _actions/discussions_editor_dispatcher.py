@@ -1,0 +1,328 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+@module  discussions_editor_dispatcher.py
+@about   Диспетчер очереди JSON-запросов Редактора дискуссий.
+@purpose Последовательно переносит запросы из _input в _output, отправляет repository_dispatch и ожидает подтверждения обработки.
+@author  EastLab
+@version 1.0.0
+"""
+
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import requests
+
+
+OWNER = "eaststandart"
+SITE_REPOSITORY = "eaststandart.github.io"
+EDITOR_REPOSITORY = "eastlab-discussions-editor"
+BRANCH = "main"
+INPUT_DIR = Path("_input")
+OUTPUT_DIR = Path("_output")
+DISPATCH_URL = (
+    f"https://api.github.com/repos/{OWNER}/{SITE_REPOSITORY}/dispatches"
+)
+OUTPUT_API_URL = (
+    f"https://api.github.com/repos/{OWNER}/{EDITOR_REPOSITORY}/contents/_output"
+)
+EVENT_TYPE = "discussions-editor-request"
+CHECK_INTERVAL_SECONDS = 60
+MAX_OUTPUT_WAIT_SECONDS = 3600
+REQUEST_PATTERN = re.compile(r"^request-(\d+)\.json$")
+
+MODE_GROUPS = {
+    "preview": "main",
+    "replace": "main",
+    "build-map": "utility",
+    "read-comment": "utility",
+    "format": "manager",
+    "publish": "manager",
+}
+
+
+class DispatcherError(Exception):
+    """Raised when a queue request cannot be safely processed."""
+
+
+def run_command(command):
+    return subprocess.run(
+        command,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+
+def sync_repository():
+    print("[DISPATCHER] Synchronizing the local repository with origin/main.")
+    try:
+        run_command(["git", "fetch", "origin", BRANCH])
+        run_command(["git", "pull", "--rebase", "origin", BRANCH])
+    except subprocess.CalledProcessError as error:
+        details = error.stderr.strip() or error.stdout.strip()
+        print(f"[DISPATCHER] Git synchronization failed: {details}", file=sys.stderr)
+        return False
+    return True
+
+
+def list_requests():
+    requests_found = []
+    for path in INPUT_DIR.iterdir():
+        match = REQUEST_PATTERN.fullmatch(path.name)
+        if path.is_file() and match:
+            requests_found.append((int(match.group(1)), path.name))
+    return sorted(requests_found, key=lambda item: (item[0], item[1]))
+
+
+def load_request(filename, filename_timestamp):
+    path = INPUT_DIR / filename
+    try:
+        with path.open("r", encoding="utf-8") as file:
+            request = json.load(file)
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        raise DispatcherError(f"Cannot read {path}: {error}") from error
+
+    if not isinstance(request, dict):
+        raise DispatcherError(f"{path} must contain a JSON object.")
+
+    timestamp = request.get("timestamp")
+    if isinstance(timestamp, bool) or not isinstance(timestamp, int):
+        raise DispatcherError(f"{path}: timestamp must be an integer.")
+    if timestamp != filename_timestamp:
+        raise DispatcherError(
+            f"{path}: filename timestamp does not match the JSON timestamp."
+        )
+
+    teacher = request.get("teacher")
+    if not isinstance(teacher, str) or not teacher.strip():
+        raise DispatcherError(f"{path}: teacher must contain a GitHub login.")
+
+    group = request.get("group")
+    mode = request.get("mode")
+    if not isinstance(group, str) or not isinstance(mode, str):
+        raise DispatcherError(f"{path}: group and mode are required strings.")
+    expected_group = MODE_GROUPS.get(mode)
+    if expected_group is None:
+        raise DispatcherError(f"{path}: unsupported mode {mode!r}.")
+    if group != expected_group:
+        raise DispatcherError(
+            f"{path}: mode {mode!r} belongs to group {expected_group!r}, "
+            f"not {group!r}."
+        )
+
+    parameters = request.get("parameters", {})
+    if not isinstance(parameters, dict):
+        raise DispatcherError(f"{path}: parameters must be a JSON object.")
+
+    return request
+
+
+def commit_and_push_request(filename):
+    source = INPUT_DIR / filename
+    destination = OUTPUT_DIR / filename
+    if destination.exists():
+        raise DispatcherError(
+            f"Cannot move {filename}: the destination already exists in _output."
+        )
+
+    run_command(["git", "mv", str(source), str(destination)])
+    run_command(["git", "config", "user.name", "github-actions[bot]"])
+    run_command([
+        "git", "config", "user.email",
+        "41898282+github-actions[bot]@users.noreply.github.com",
+    ])
+    run_command(["git", "commit", "-m", f"Queue request {filename} in _output"])
+
+    for attempt in range(1, 6):
+        try:
+            run_command(["git", "fetch", "origin", BRANCH])
+            run_command(["git", "rebase", f"origin/{BRANCH}"])
+            run_command(["git", "push", "origin", f"HEAD:{BRANCH}"])
+            return
+        except subprocess.CalledProcessError as error:
+            details = error.stderr.strip() or error.stdout.strip()
+            print(
+                f"[DISPATCHER] Push attempt {attempt} failed: {details}",
+                file=sys.stderr,
+            )
+            subprocess.run(
+                ["git", "rebase", "--abort"],
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+            if attempt == 5:
+                raise DispatcherError(
+                    "Unable to push the request transfer after five attempts."
+                ) from error
+            if not sync_repository():
+                raise DispatcherError("Unable to synchronize after a push failure.")
+
+
+def github_headers(token):
+    return {
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Cache-Control": "no-cache, no-store, must-revalidate",
+        "Pragma": "no-cache",
+    }
+
+
+def notify_site(token, filename, request):
+    payload = {
+        "event_type": EVENT_TYPE,
+        "client_payload": {
+            "request_file": filename,
+            "request": request,
+        },
+    }
+    try:
+        response = requests.post(
+            DISPATCH_URL,
+            json=payload,
+            headers=github_headers(token),
+            timeout=30,
+        )
+    except requests.RequestException as error:
+        print(f"[DISPATCHER] repository_dispatch request failed: {error}")
+        return False
+
+    if response.status_code != 204:
+        print(
+            "[DISPATCHER] repository_dispatch was not accepted: "
+            f"HTTP {response.status_code} {response.text[:500]}"
+        )
+        return False
+
+    print(f"[DISPATCHER] Sent {EVENT_TYPE} for {filename}.")
+    return True
+
+
+def output_request_files(token):
+    try:
+        response = requests.get(
+            OUTPUT_API_URL,
+            headers=github_headers(token),
+            params={"ref": BRANCH},
+            timeout=30,
+        )
+    except requests.RequestException as error:
+        print(f"[DISPATCHER] Cannot check _output: {error}")
+        return None
+
+    if response.status_code == 404:
+        return []
+    if response.status_code != 200:
+        print(
+            "[DISPATCHER] GitHub API returned "
+            f"HTTP {response.status_code}: {response.text[:500]}"
+        )
+        return None
+
+    try:
+        contents = response.json()
+    except ValueError:
+        print("[DISPATCHER] GitHub API returned invalid JSON.")
+        return None
+
+    if not isinstance(contents, list):
+        print("[DISPATCHER] Unexpected response while checking _output.")
+        return None
+
+    return sorted(
+        item.get("name", "")
+        for item in contents
+        if isinstance(item, dict)
+        and item.get("type") == "file"
+        and REQUEST_PATTERN.fullmatch(item.get("name", ""))
+    )
+
+
+def wait_until_output_empty(token):
+    started = time.monotonic()
+    check_number = 0
+
+    while True:
+        elapsed = int(time.monotonic() - started)
+        if elapsed >= MAX_OUTPUT_WAIT_SECONDS:
+            print("[DISPATCHER] Maximum _output wait time (3600 seconds) exceeded.")
+            return False
+
+        check_number += 1
+        files = output_request_files(token)
+        if files == []:
+            print("[DISPATCHER] _output is empty; the request has been completed.")
+            return True
+        if files is not None:
+            print(
+                f"[DISPATCHER] Check {check_number}: "
+                f"waiting for _output files to be removed: {files}"
+            )
+        else:
+            print(f"[DISPATCHER] Check {check_number}: status unavailable; retrying.")
+
+        remaining = MAX_OUTPUT_WAIT_SECONDS - int(time.monotonic() - started)
+        time.sleep(min(CHECK_INTERVAL_SECONDS, max(1, remaining)))
+
+
+def run_queue():
+    if not INPUT_DIR.is_dir() or not OUTPUT_DIR.is_dir():
+        raise DispatcherError("_input or _output directory is missing.")
+
+    token = os.environ.get("MY_FINE_TOKEN", "").strip()
+    if not token:
+        raise DispatcherError("MY_FINE_TOKEN is not configured.")
+
+    cycle = 0
+    while True:
+        cycle += 1
+        print(f"[DISPATCHER] Queue cycle {cycle}.")
+
+        if not sync_repository():
+            raise DispatcherError("Unable to synchronize the repository.")
+
+        pending = list_requests()
+        if not pending:
+            print("[DISPATCHER] No JSON requests remain in _input.")
+            return
+
+        timestamp, filename = pending[0]
+        request = load_request(filename, timestamp)
+
+        if any(OUTPUT_DIR.glob("request-*.json")):
+            print("[DISPATCHER] _output already contains a request; waiting.")
+            if not wait_until_output_empty(token):
+                return
+            if not sync_repository():
+                raise DispatcherError("Unable to synchronize after _output cleanup.")
+            continue
+
+        print(f"[DISPATCHER] Selected the oldest request: {filename}.")
+        commit_and_push_request(filename)
+
+        if not notify_site(token, filename, request):
+            print(
+                "[DISPATCHER] Warning: the site signal was not sent. "
+                "The request remains in _output and will not be discarded."
+            )
+
+        if not wait_until_output_empty(token):
+            return
+
+        if not sync_repository():
+            raise DispatcherError("Unable to synchronize after request completion.")
+
+
+if __name__ == "__main__":
+    try:
+        run_queue()
+    except DispatcherError as error:
+        print(f"[DISPATCHER] ERROR: {error}", file=sys.stderr)
+        raise SystemExit(1)
