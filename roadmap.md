@@ -899,7 +899,7 @@ GITHUB_TOKEN="$DISCUSSIONS_TOKEN" python _actions/discussions_editor.py --group 
 - Созданы de_request_parser.py, de_result_saver.py, de_gate_closer.py и discussion_editor_pipeline.py.
 - Монолитный discussion_editor_request.py удалён.
 - Существующий ручной запуск workflow и его шаги для старых режимов сохранены; ручная job ограничена событием workflow_dispatch и не запускает подготовительные шаги при repository_dispatch.
-- На текущем этапе принимающий конвейер по-прежнему подключает только Utility (build-map, read-comment). Main и Manager не запускаются и не подтверждаются как успешно обработанные.
+- На текущем этапе принимающий конвейер по-прежнему подключает только Utility (build-map, read-comment). Replacer и Editor не запускаются и не подтверждаются как успешно обработанные.
 
 **Статус:** разделение модулей и последовательность workflow реализованы; выполнена статическая сверка связей между workflow, управляющим модулем, парсером, сохранением результата и закрытием шлюза. Запуск тестов и GitHub Actions не выполнялся. Веб-страница формирования JSON остаётся отдельной задачей.
 
