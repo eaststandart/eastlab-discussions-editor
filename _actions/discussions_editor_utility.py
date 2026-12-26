@@ -63,7 +63,7 @@ def _validate_parameters(mode, parameters):
             )
         discussion_number = parameters.get("discussion_number")
         if discussion_number is not None:
-            _validate_positive_integer(
+            discussion_number = _validate_positive_integer(
                 "discussion_number", discussion_number
             )
         search_text = parameters.get("search_text")
@@ -76,10 +76,12 @@ def _validate_parameters(mode, parameters):
             "discussion_number": discussion_number,
         }
 
-    discussion_number = parameters.get("discussion_number")
-    comment_id = parameters.get("comment_id")
-    _validate_positive_integer("discussion_number", discussion_number)
-    _validate_positive_integer("comment_id", comment_id)
+    discussion_number = _validate_positive_integer(
+        "discussion_number", parameters.get("discussion_number")
+    )
+    comment_id = _validate_positive_integer(
+        "comment_id", parameters.get("comment_id")
+    )
     return {
         "discussion_number": discussion_number,
         "comment_id": comment_id,
@@ -170,7 +172,7 @@ def build_argument_parser():
     parser.add_argument(
         "--text-mode",
         choices=("string", "multiline"),
-        default="string",
+        default=None,
     )
     parser.add_argument("--discussion-number", type=positive_integer)
     parser.add_argument("--comment-id", type=positive_integer)
@@ -184,7 +186,7 @@ def main(argv=None):
 
     parameters = {
         "search_text": args.search_text,
-        "text_mode": args.text_mode if args.mode == "build-map" else None,
+        "text_mode": args.text_mode,
         "discussion_number": args.discussion_number,
         "comment_id": args.comment_id,
     }
