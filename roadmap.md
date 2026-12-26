@@ -884,7 +884,7 @@ GITHUB_TOKEN="$DISCUSSIONS_TOKEN" python _actions/discussions_editor.py --group 
 - Управляющий модуль передаёт группу, режим и параметры общему управляющему скрипту Редактора _editor/_actions/discussions_editor.py. Тот маршрутизирует запрос в соответствующую подсистему.
 - de_result_saver.py отдельно проверяет и сохраняет результат Utility в _editor/_data/, а также передаёт имя и путь Artifact в workflow.
 - Workflow загружает Artifact с семидневным сроком хранения.
-- de_gate_closer.py отдельно закрывает шлюз после успешного выполнения конвейера и загрузки Artifact: фиксирует _data/, удаляет только обработанный JSON-файл из _output/ и отправляет изменения в main.
+- de_gate_closer.py отдельно закрывает шлюз после успешного выполнения конвейера и загрузки Artifact. По образцу cb_gate_closer.py он использует GitHub Git Database API, проверяет SHA обработанного запроса, формирует один commit с сохранением результата в _data/ и удалением только этого JSON-файла из _output/, затем обновляет main без force.
 
 **Сопоставление с образцами**
 
