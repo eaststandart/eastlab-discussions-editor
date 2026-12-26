@@ -40,14 +40,14 @@
 
 <pre>
 [eastlab-discussions-editor]
-├── 📂 <a href=".github/workflows/">.github/workflows/</a>    # Сценарии автоматизации GitHub Actions
-├── 📂 <a href="_actions/">_actions/</a>             # Управляющие скрипты и специализированные Python-модули
-├── 📁 _input/               # Входные файлы и данные для обработки
-├── 📁 _output/              # Результаты обработки и отчёты
-├── 📁 _prepublish/          # Подготовленные файлы Manager до публикации
-├── 📁 _published/           # Файлы после публикации
-├── 📄 README.md             # Общее описание архитектуры и работы Редактора
-└── 📄 roadmap.md            # Временная дорожная карта проекта
+├── <a href=".github/workflows/">.github/workflows/</a>    # Сценарии автоматизации GitHub Actions
+├── <a href="_actions/">_actions/</a>             # Управляющие скрипты и специализированные Python-модули
+├── _input/               # Входные файлы и данные для обработки
+├── _output/              # Результаты обработки и отчёты
+├── _prepublish/          # Подготовленные файлы Manager до публикации
+├── _published/           # Файлы после публикации
+├── README.md             # Общее описание архитектуры и работы Редактора
+└── roadmap.md            # Временная дорожная карта проекта
 </pre>
 
 #### Назначение директорий
@@ -102,18 +102,18 @@
 
 <pre>
 [eaststandart.github.io]
-├── 📂 .github/workflows/
+├── .github/workflows/
 │   └── discussions-editor.yml       # Приём сигналов и запуск операций Редактора
-├── 📂 _actions/
+├── _actions/
 │   └── discussions_editor/          # Управляющие скрипты и обработчики Discussions
-├── 📂 _includes/
+├── _includes/
 │   └── discussions-editor.liquid    # Шаблон веб-интерфейса Редактора
-├── 📂 _pages/
+├── _pages/
 │   └── discussions-editor.md        # Веб-страница Редактора дискуссий
-└── 📂 assets/
-    ├── 📂 css/
+└── assets/
+    ├── css/
     │   └── discussions-editor.css   # Стили веб-интерфейса
-    └── 📂 js/
+    └── js/
         └── discussions-editor/     # JavaScript-модули интерфейса и авторизации
 </pre>
 
