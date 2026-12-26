@@ -21,12 +21,12 @@ class DiscussionsEditorError(Exception):
 
 
 MODE_GROUPS = {
-    "preview": "main",
-    "replace": "main",
+    "preview": "replacer",
+    "replace": "replacer",
     "build-map": "utility",
     "read-comment": "utility",
-    "format": "manager",
-    "publish": "manager",
+    "format": "editor",
+    "publish": "editor",
 }
 
 
@@ -78,7 +78,7 @@ def build_argument_parser():
     parser.add_argument(
         "--group",
         required=True,
-        choices=("main", "utility", "manager"),
+        choices=("replacer", "utility", "editor"),
     )
     parser.add_argument(
         "--mode",
