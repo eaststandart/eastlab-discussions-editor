@@ -37,12 +37,12 @@ MAX_OUTPUT_WAIT_SECONDS = 3600
 REQUEST_PATTERN = re.compile(r"^request-(\d+)\.json$")
 
 MODE_GROUPS = {
-    "preview": "main",
-    "replace": "main",
+    "preview": "replacer",
+    "replace": "replacer",
     "build-map": "utility",
     "read-comment": "utility",
-    "format": "manager",
-    "publish": "manager",
+    "format": "editor",
+    "publish": "editor",
 }
 
 
