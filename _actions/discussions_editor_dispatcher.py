@@ -158,6 +158,22 @@ def load_request(filename, filename_timestamp):
             if parameters.get("discussion_number") not in (None, "")
             else []
         )
+    elif mode == "format":
+        scope = parameters.get("scope", "targets")
+        if scope not in ("targets", "custom"):
+            raise DispatcherError(f"{path}: для format параметр scope должен быть targets или custom.")
+        discussion_number = parameters.get("discussion_number")
+        comment_id = parameters.get("comment_id")
+        if comment_id not in (None, "") and discussion_number in (None, ""):
+            raise DispatcherError(f"{path}: укажите номер обсуждения.")
+        if scope == "targets" and (
+            discussion_number not in (None, "") or comment_id not in (None, "")
+        ):
+            raise DispatcherError(f"{path}: для scope=targets поля идентификаторов должны быть пустыми.")
+        expected_identifiers = (
+            [str(value) for value in (discussion_number, comment_id) if value not in (None, "")]
+            if scope == "custom" else []
+        )
     else:
         expected_identifiers = []
 
