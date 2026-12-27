@@ -22,7 +22,7 @@ BRANCH = "main"
 DISPATCH_URL = f"https://api.github.com/repos/{OWNER}/{SITE_REPOSITORY}/dispatches"
 OUTPUT_URL = f"https://api.github.com/repos/{OWNER}/{REPOSITORY}/contents/_output"
 OUTPUT_DIR = Path("_output")
-MANIFEST_RE = re.compile(r"^discussion-\\d+-\\d+-([A-Za-z0-9-]+)\\.md$")
+MANIFEST_RE = re.compile(r"^discussion-\d+-\d+-([A-Za-z0-9-]+)\.md$")
 EVENT_TYPE = "editor-publish-notify"
 CHECK_INTERVAL_SECONDS = 60
 MAX_OUTPUT_WAIT_SECONDS = 3600
@@ -147,7 +147,7 @@ def run_publish_queue():
                 filename = pending_manifests[0]
                 metadata = parse_frontmatter(OUTPUT_DIR / filename)
                 teacher = (metadata or {}).get("teacher", "")
-                if not teacher or not MANIFEST_RE.fullmatch(filename).group(1) == teacher:
+                if not teacher or MANIFEST_RE.fullmatch(filename).group(1) != teacher:
                     raise PublishQueueError(
                         f"Нельзя повторно передать {filename}: teacher не подтверждён."
                     )
