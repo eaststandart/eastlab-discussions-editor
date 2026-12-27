@@ -12,7 +12,7 @@
 
 Для заголовка дискуссии и основного сообщения ID комментария не применяется.
 
-| Дискуссия № | Где найдено | ID комментария | Совпадение | Фрагмент текста | Ссылка |
-|---:|---|---:|---|---|---|
-| 63 | Комментарий | 17766596 | `#ilya-b` | …6ff)    </details>    👨🏻‍🎓 **Автор:** Илья Б., 10 лет, г. Владивосток `#ilya-b`  👨‍🏫 **Преподаватель:** EastLab @eaststandart  🏢 **Место:** Детско-юн… | [Открыть](https://github.com/eaststandart/eaststandart.github.io/discussions/63#discussioncomment-17766596) |
-| 65 | Комментарий | 17785743 | `#ilya-b` | …becf-cbdc44c21877)    👨🏻‍🎓 **Автор:** Илья Б., 10 лет, г. Владивосток `#ilya-b`  👨‍🏫 **Преподаватель:** EastLab @eaststandart  🏢 **Место:** Детско-юн… | [Открыть](https://github.com/eaststandart/eaststandart.github.io/discussions/65#discussioncomment-17785743) |
+| Дискуссия | Найдено в | Фрагмент текста |
+|---|---|---|
+| [63-17766596](https://github.com/eaststandart/eaststandart.github.io/discussions/63#discussioncomment-17766596) | Комментарий | …6ff)    </details>    👨🏻‍🎓 **Автор:** Илья Б., 10 лет, г. Владивосток `#ilya-b`  👨‍🏫 **Преподаватель:** EastLab @eaststandart  🏢 **Место:** Детско-юн… |
+| [65-17785743](https://github.com/eaststandart/eaststandart.github.io/discussions/65#discussioncomment-17785743) | Комментарий | …becf-cbdc44c21877)    👨🏻‍🎓 **Автор:** Илья Б., 10 лет, г. Владивосток `#ilya-b`  👨‍🏫 **Преподаватель:** EastLab @eaststandart  🏢 **Место:** Детско-юн… |
