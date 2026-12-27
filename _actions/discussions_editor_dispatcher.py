@@ -152,6 +152,12 @@ def load_request(filename, filename_timestamp):
             for key in ("discussion_number", "comment_id")
             if parameters.get(key) not in (None, "")
         ]
+    elif mode == "build-map":
+        expected_identifiers = (
+            [str(parameters["discussion_number"])]
+            if parameters.get("discussion_number") not in (None, "")
+            else []
+        )
     else:
         expected_identifiers = []
 
