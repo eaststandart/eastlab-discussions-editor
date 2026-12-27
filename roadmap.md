@@ -1470,3 +1470,27 @@ GITHUB_TOKEN="$DISCUSSIONS_TOKEN" python _actions/discussions_editor.py --group 
 
 **Статус:** проверка внесена. Синтаксические проверки, тесты, запуск workflow и проверка в браузере не выполнялись.
 
+
+
+#### 14.8.61. Единый формат имён запросов и отчётов Utility и Replacer
+
+27.12.2026 пользователь согласовал однотипное именование JSON-запросов, Markdown-отчётов и GitHub Actions Artifact для групп Utility и Replacer. Для группы Editor имена режимов `format` и `publish` отложены до отдельного согласования.
+
+Утверждённая схема:
+- JSON-запрос: `request-{group}-{mode}-{discussion_number?}-{comment_id?}-{timestamp}.json`.
+- Markdown-отчёт в `_data/`: `{group}-{mode}-{discussion_number?}-{comment_id?}-{timestamp}.md`.
+- GitHub Actions Artifact: имя отчёта без расширения `.md`.
+- Заполненные идентификаторы включаются в порядке `discussion_number`, затем `comment_id`; timestamp всегда берётся из исходного JSON-запроса.
+- Для `utility/build-map` допускается необязательный номер Discussion; для `utility/read-comment` обязательны оба идентификатора.
+- Для `replacer/preview` и `replacer/replace` идентификаторы включаются по факту заполнения; ID комментария без номера Discussion не допускается.
+
+На стороне сайта:
+- Модуль сохранения результатов формирует динамические имена для `utility/build-map`, `utility/read-comment`, `replacer/preview` и `replacer/replace`.
+- Закрывающий модуль очереди проверяет допустимые пути результатов по новой схеме.
+- Добавлены `de_replacer.py` и `de_replacer_dispatcher.py`; главный диспетчер направляет в них запросы Replacer.
+- Веб-форма разрешает отправку группы Replacer. Для режима `replace` поле текста замены обязательно; режим `preview` использует текст поиска без параметра замены.
+- При переносе сохранена исходная логика обработки Discussion, основного сообщения, комментариев и ответов; исправлен вызов отчёта массового `preview`, в котором ранее не передавался `text_mode`.
+
+Имена и обработка режимов Editor не менялись. Синтаксические проверки, тесты, запуск workflow и сквозные проверки после изменений не выполнялись.
+
+**Статус:** изменения внесены; требуется проверка Replacer и повторная проверка имён отчётов Utility.
