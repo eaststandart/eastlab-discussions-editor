@@ -1,0 +1,10 @@
+{
+  "timestamp": 1798376001,
+  "teacher": "eaststandart",
+  "group": "utility",
+  "mode": "build-map",
+  "parameters": {
+    "text_mode": "string",
+    "search_text": "#ilya-b"
+  }
+}
