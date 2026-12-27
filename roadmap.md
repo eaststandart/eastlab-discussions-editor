@@ -1508,4 +1508,13 @@ GITHUB_TOKEN="$DISCUSSIONS_TOKEN" python _actions/discussions_editor.py --group 
 - Каталог `_data/` сохраняется для настроек и конфигурации по аналогии с Конструктором комментариев.
 - Согласованная схема имён Markdown-отчётов и Artifact сохраняется; меняется место хранения отчётов, а не их формат.
 
-**Статус:** структура каталогов и назначение каталогов согласованы. Перенос отчётов, изменение путей сохранения и обновление связанных проверок ещё не выполнены.
+Внесены изменения:
+- `de_result_saver.py` сохраняет отчёты в `_discussions/{group}/`.
+- `de_gate_closer.py` проверяет новые пути для отчётов Utility и Replacer.
+- Созданы каталоги `_discussions/utility/`, `_discussions/replacer/`, `_discussions/editor/published/` и `_discussions/editor/prepublish/`.
+- Существующий отчёт `utility-build-map-1798374945.md` перенесён из `_data/` в `_discussions/utility/` без изменения содержимого.
+- В `_data/` оставлен `.gitkeep`; прежние корневые каталоги `_published/` и `_prepublish/` удалены после переноса их назначений в `_discussions/editor/`.
+
+Синтаксические проверки, тесты, запуск workflow и сквозные проверки после изменений не выполнялись.
+
+**Статус:** изменения структуры и путей сохранения внесены; требуется проверка Utility и Replacer.
