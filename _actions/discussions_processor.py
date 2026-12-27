@@ -52,6 +52,11 @@ def process_prepublication():
             raise DiscussionsProcessorError(
                 f"{source.name}: published должен быть true или false."
             )
+        publish_as_bot = metadata.get("publish_as_bot", "false").lower()
+        if publish_as_bot not in ("true", "false"):
+            raise DiscussionsProcessorError(
+                f"{source.name}: publish_as_bot должен быть true или false."
+            )
         teacher = metadata.get("teacher", "")
         if teacher != filename_teacher:
             raise DiscussionsProcessorError(
