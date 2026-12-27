@@ -34,7 +34,7 @@ OUTPUT_API_URL = (
 EVENT_TYPE = "editor-notify"
 CHECK_INTERVAL_SECONDS = 60
 MAX_OUTPUT_WAIT_SECONDS = 3600
-REQUEST_PATTERN = re.compile(r"^request-(\d+)\.json$")
+REQUEST_PATTERN = re.compile(r"^request-(?:(\d+)-(\d+)-)?(\d+)\.json$")
 
 MODE_GROUPS = {
     "preview": "replacer",
@@ -76,7 +76,7 @@ def list_requests():
     for path in INPUT_DIR.iterdir():
         match = REQUEST_PATTERN.fullmatch(path.name)
         if path.is_file() and match:
-            requests_found.append((int(match.group(1)), path.name))
+            requests_found.append((int(match.group(3)), path.name))
     return sorted(requests_found, key=lambda item: (item[0], item[1]))
 
 
@@ -120,6 +120,26 @@ def load_request(filename, filename_timestamp):
     if not isinstance(parameters, dict):
         raise DispatcherError(f"{path}: parameters должен быть JSON-объектом.")
 
+    filename_match = REQUEST_PATTERN.fullmatch(filename)
+    filename_discussion = filename_match.group(1)
+    filename_comment = filename_match.group(2)
+    if mode == "read-comment":
+        if filename_discussion is None or filename_comment is None:
+            raise DispatcherError(
+                f"{path}: имя файла read-comment должно содержать номер Discussion и ID комментария."
+            )
+        if (
+            str(parameters.get("discussion_number")) != filename_discussion
+            or str(parameters.get("comment_id")) != filename_comment
+        ):
+            raise DispatcherError(
+                f"{path}: идентификаторы в имени файла не совпадают с параметрами JSON-запроса."
+            )
+    elif filename_discussion is not None or filename_comment is not None:
+        raise DispatcherError(
+            f"{path}: идентификаторы Discussion и комментария в имени файла допустимы только для read-comment."
+        )
+
     return request
 
 
@@ -137,7 +157,7 @@ def commit_and_push_request(filename):
         "git", "config", "user.email",
         "41898282+github-actions[bot]@users.noreply.github.com",
     ])
-    run_command(["git", "commit", "-m", f"Запрос {filename} в _output"])
+    run_command(["git", "commit", "-m", f"Discussions Editor {filename} в _output"])
 
     for attempt in range(1, 6):
         try:
