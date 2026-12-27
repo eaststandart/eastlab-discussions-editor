@@ -40,9 +40,12 @@ def select_ready_manifest():
     """Ищет по timestamp по возрастанию, пропуская черновики и будущие даты."""
     if not INPUT_DIR.is_dir() or not OUTPUT_DIR.is_dir():
         raise DiscussionsAnalyzerError("Не найдена директория _input или _output.")
-    output_manifests = sorted(OUTPUT_DIR.glob("*.md"))
-    if output_manifests:
-        print(f"[discussions_analyzer] _output занят: {output_manifests[0].name}.")
+    output_files = sorted(
+        path.name for path in OUTPUT_DIR.iterdir()
+        if path.is_file() and path.name != ".gitkeep"
+    )
+    if output_files:
+        print(f"[discussions_analyzer] _output занят: {output_files[0]}.")
         return None
 
     candidates = []
