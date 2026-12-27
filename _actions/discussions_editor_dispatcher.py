@@ -304,7 +304,7 @@ def output_request_files(token):
         for item in contents
         if isinstance(item, dict)
         and item.get("type") == "file"
-        and REQUEST_PATTERN.fullmatch(item.get("name", ""))
+        and item.get("name") != ".gitkeep"
     )
 
 
@@ -367,8 +367,8 @@ def run_queue():
             f"режим={request['mode']}."
         )
 
-        if any(OUTPUT_DIR.glob("request-*.json")):
-            print("[discussions_editor] В _output уже есть запрос. Ожидаю его завершения.")
+        if any(path.is_file() and path.name != ".gitkeep" for path in OUTPUT_DIR.iterdir()):
+            print("[discussions_editor] В _output уже есть файл очереди. Ожидаю его завершения.")
             if not wait_until_output_empty(token):
                 return
             if not sync_repository():
