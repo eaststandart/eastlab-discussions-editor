@@ -34,7 +34,7 @@ OUTPUT_API_URL = (
 EVENT_TYPE = "editor-notify"
 CHECK_INTERVAL_SECONDS = 60
 MAX_OUTPUT_WAIT_SECONDS = 3600
-REQUEST_PATTERN = re.compile(r"^request-(?:(\d+)-(\d+)-)?(\d+)\.json$")
+REQUEST_PATTERN = re.compile(r"^request-(?:(\d+)-(\d+)-|build-map-)?(\d+)\.json$")
 
 MODE_GROUPS = {
     "preview": "replacer",
@@ -123,6 +123,16 @@ def load_request(filename, filename_timestamp):
     filename_match = REQUEST_PATTERN.fullmatch(filename)
     filename_discussion = filename_match.group(1)
     filename_comment = filename_match.group(2)
+    filename_is_build_map = filename.startswith("request-build-map-")
+    if mode == "build-map":
+        if not filename_is_build_map:
+            raise DispatcherError(
+                f"{path}: имя файла build-map должно иметь формат request-build-map-{timestamp}.json."
+            )
+    elif filename_is_build_map:
+        raise DispatcherError(
+            f"{path}: формат request-build-map-{timestamp}.json допустим только для режима build-map."
+        )
     if mode == "read-comment":
         if filename_discussion is None or filename_comment is None:
             raise DispatcherError(
