@@ -132,11 +132,24 @@ def load_request(filename, filename_timestamp):
         raise DispatcherError(
             f"{path}: группа и режим в имени файла не совпадают с параметрами JSON-запроса."
         )
+    has_filename_discussion = filename_discussion is not None
+    has_filename_comment = filename_comment is not None
     if mode == "read-comment":
-        if filename_discussion is None or filename_comment is None:
+        if not has_filename_discussion or not has_filename_comment:
             raise DispatcherError(
                 f"{path}: имя файла read-comment должно содержать номер Discussion и ID комментария."
             )
+    elif group == "replacer":
+        if has_filename_discussion != has_filename_comment:
+            raise DispatcherError(
+                f"{path}: для запроса Replacer в имени файла должны быть указаны оба идентификатора или ни одного."
+            )
+    elif has_filename_discussion or has_filename_comment:
+        raise DispatcherError(
+            f"{path}: идентификаторы Discussion и комментария в имени файла допустимы только для read-comment и Replacer."
+        )
+
+    if has_filename_discussion and has_filename_comment:
         if (
             str(parameters.get("discussion_number")) != filename_discussion
             or str(parameters.get("comment_id")) != filename_comment
@@ -144,9 +157,11 @@ def load_request(filename, filename_timestamp):
             raise DispatcherError(
                 f"{path}: идентификаторы в имени файла не совпадают с параметрами JSON-запроса."
             )
-    elif filename_discussion is not None or filename_comment is not None:
+    elif group == "replacer" and (
+        parameters.get("discussion_number") or parameters.get("comment_id")
+    ):
         raise DispatcherError(
-            f"{path}: идентификаторы Discussion и комментария в имени файла допустимы только для read-comment."
+            f"{path}: для запроса Replacer оба идентификатора должны присутствовать в имени файла."
         )
 
     return request
