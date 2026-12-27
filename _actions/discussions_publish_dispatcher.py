@@ -11,6 +11,7 @@ import requests
 
 from discussions_analyzer import DiscussionsAnalyzerError, move_ready_manifest
 from discussions_processor import DiscussionsProcessorError, process_prepublication
+from discussions_editor_dispatcher import output_request_files, wait_until_output_empty
 
 OWNER = "eaststandart"
 SITE_REPOSITORY = "eaststandart.github.io"
@@ -130,6 +131,20 @@ def run_publish_queue():
     while True:
         if not sync_repository():
             raise PublishQueueError("Не удалось синхронизировать репозиторий перед циклом.")
+
+        pending_output = output_request_files(token)
+        if pending_output is None:
+            raise PublishQueueError("Не удалось проверить общий каталог _output.")
+        if pending_output:
+            print(
+                "[discussions_publish_dispatcher] Общий _output занят. "
+                "Ожидаю завершения предыдущей операции."
+            )
+            if not wait_until_output_empty(token):
+                return
+            if not sync_repository():
+                raise PublishQueueError("Не удалось синхронизировать репозиторий после очистки _output.")
+            continue
 
         moved = process_prepublication()
         if moved:
