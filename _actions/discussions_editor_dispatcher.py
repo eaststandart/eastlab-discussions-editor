@@ -36,7 +36,7 @@ CHECK_INTERVAL_SECONDS = 60
 MAX_OUTPUT_WAIT_SECONDS = 3600
 REQUEST_PATTERN = re.compile(
     r"^request-(replacer|utility|editor)-(preview|replace|build-map|read-comment|format|publish)-"
-    r"(?:(\d+)-)?(?:(\d+)-)?(\d+)\.json$"
+    r"(?:(\d+)-)?(?:(\d+)-)?(\d+)-([A-Za-z0-9-]+)\.json$"
 )
 
 MODE_GROUPS = {
@@ -103,7 +103,7 @@ def load_request(filename, filename_timestamp):
         )
 
     teacher = request.get("teacher")
-    if not isinstance(teacher, str) or not teacher.strip():
+    if not isinstance(teacher, str) or not re.fullmatch(r"[A-Za-z0-9-]+", teacher):
         raise DispatcherError(f"{path}: teacher должен содержать GitHub login.")
 
     group = request.get("group")
@@ -128,7 +128,8 @@ def load_request(filename, filename_timestamp):
     filename_mode = filename_match.group(2)
     filename_discussion = filename_match.group(3)
     filename_comment = filename_match.group(4)
-    if filename_group != group or filename_mode != mode:
+    filename_teacher = filename_match.group(6)
+    if filename_group != group or filename_mode != mode or filename_teacher != teacher:
         raise DispatcherError(
             f"{path}: группа и режим в имени файла не совпадают с параметрами JSON-запроса."
         )
