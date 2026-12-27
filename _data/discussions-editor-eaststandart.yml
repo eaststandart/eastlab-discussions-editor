@@ -1,0 +1,39 @@
+# ==============================================================================
+# @module  discussions-editor-eaststandart.yml
+# @about   Файл настроек преподавателя EastLab.
+# @purpose Хранит индивидуальные настройки режимов Редактора дискуссий.
+# @author  EastLab
+# @version 1.0.0
+# ==============================================================================
+
+config:
+  format:
+    targets:
+      - discussion_number: 63
+        comment_id: 17766596
+      - discussion_number: 63
+        comment_id: 17929401
+      - discussion_number: 75
+        comment_id: 17905922
+      - discussion_number: 74
+        comment_id: 17904508
+      - discussion_number: 73
+        comment_id: 17903493
+      - discussion_number: 72
+        comment_id: 17902742
+      - discussion_number: 71
+        comment_id: 17902322
+      - discussion_number: 69
+        comment_id: 17882786
+      - discussion_number: 68
+        comment_id: 17825619
+      - discussion_number: 67
+        comment_id: 17814003
+      - discussion_number: 64
+        comment_id: 17785459
+      - discussion_number: 65
+        comment_id: 17785675
+      - discussion_number: 19
+        comment_id: 17443385
+      - discussion_number: 19
+        comment_id: 17443420
