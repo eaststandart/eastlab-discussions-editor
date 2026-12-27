@@ -86,39 +86,39 @@ def load_request(filename, filename_timestamp):
         with path.open("r", encoding="utf-8") as file:
             request = json.load(file)
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
-        raise DispatcherError(f"Cannot read {path}: {error}") from error
+        raise DispatcherError(f"Не удалось прочитать {path}: {error}") from error
 
     if not isinstance(request, dict):
-        raise DispatcherError(f"{path} must contain a JSON object.")
+        raise DispatcherError(f"{path} должен содержать JSON-объект.")
 
     timestamp = request.get("timestamp")
     if isinstance(timestamp, bool) or not isinstance(timestamp, int):
-        raise DispatcherError(f"{path}: timestamp must be an integer.")
+        raise DispatcherError(f"{path}: timestamp должен быть целым числом.")
     if timestamp != filename_timestamp:
         raise DispatcherError(
-            f"{path}: filename timestamp does not match the JSON timestamp."
+            f"{path}: timestamp в имени файла не совпадает с timestamp JSON-запроса."
         )
 
     teacher = request.get("teacher")
     if not isinstance(teacher, str) or not teacher.strip():
-        raise DispatcherError(f"{path}: teacher must contain a GitHub login.")
+        raise DispatcherError(f"{path}: teacher должен содержать GitHub login.")
 
     group = request.get("group")
     mode = request.get("mode")
     if not isinstance(group, str) or not isinstance(mode, str):
-        raise DispatcherError(f"{path}: group and mode are required strings.")
+        raise DispatcherError(f"{path}: group и mode должны быть строками.")
     expected_group = MODE_GROUPS.get(mode)
     if expected_group is None:
-        raise DispatcherError(f"{path}: unsupported mode {mode!r}.")
+        raise DispatcherError(f"{path}: неподдерживаемый режим {mode!r}.")
     if group != expected_group:
         raise DispatcherError(
-            f"{path}: mode {mode!r} belongs to group {expected_group!r}, "
+            f"{path}: mode {mode!r} относится к группе {expected_group!r}, "
             f"not {group!r}."
         )
 
     parameters = request.get("parameters", {})
     if not isinstance(parameters, dict):
-        raise DispatcherError(f"{path}: parameters must be a JSON object.")
+        raise DispatcherError(f"{path}: parameters должен быть JSON-объектом.")
 
     return request
 
@@ -128,7 +128,7 @@ def commit_and_push_request(filename):
     destination = OUTPUT_DIR / filename
     if destination.exists():
         raise DispatcherError(
-            f"Cannot move {filename}: the destination already exists in _output."
+            f"Не удалось перенести {filename}: файл назначения уже существует в _output."
         )
 
     run_command(["git", "mv", str(source), str(destination)])
@@ -137,7 +137,7 @@ def commit_and_push_request(filename):
         "git", "config", "user.email",
         "41898282+github-actions[bot]@users.noreply.github.com",
     ])
-    run_command(["git", "commit", "-m", f"Queue request {filename} in _output"])
+    run_command(["git", "commit", "-m", f"Запрос {filename} в _output"])
 
     for attempt in range(1, 6):
         try:
@@ -148,7 +148,7 @@ def commit_and_push_request(filename):
         except subprocess.CalledProcessError as error:
             details = error.stderr.strip() or error.stdout.strip()
             print(
-                f"[discussions_editor] Попытка отправки {attempt} failed: {details}",
+                f"[discussions_editor] Попытка отправки {attempt} не выполнена: {details}",
                 file=sys.stderr,
             )
             subprocess.run(
@@ -159,10 +159,10 @@ def commit_and_push_request(filename):
             )
             if attempt == 5:
                 raise DispatcherError(
-                    "Unable to push the request transfer after five attempts."
+                    "Не удалось передать запрос после пяти попыток."
                 ) from error
             if not sync_repository():
-                raise DispatcherError("Unable to synchronize after a push failure.")
+                raise DispatcherError("Не удалось синхронизировать репозиторий после ошибки отправки.")
 
 
 def github_headers(token):
@@ -229,7 +229,7 @@ def output_request_files(token):
     try:
         contents = response.json()
     except ValueError:
-        print("[discussions_editor] GitHub API вернул invalid JSON.")
+        print("[discussions_editor] GitHub API вернул некорректный JSON.")
         return None
 
     if not isinstance(contents, list):
@@ -262,11 +262,11 @@ def wait_until_output_empty(token):
             return True
         if files is not None:
             print(
-                f"[discussions_editor] Check {check_number}: "
+                f"[discussions_editor] Проверка №{check_number}: "
                 f"ожидание удаления файлов из _output: {files}"
             )
         else:
-            print(f"[discussions_editor] Check {check_number}: статус недоступен; повторная проверка.")
+            print(f"[discussions_editor] Проверка №{check_number}: статус недоступен; повторная проверка.")
 
         remaining = MAX_OUTPUT_WAIT_SECONDS - int(time.monotonic() - started)
         time.sleep(min(CHECK_INTERVAL_SECONDS, max(1, remaining)))
@@ -274,19 +274,21 @@ def wait_until_output_empty(token):
 
 def run_queue():
     if not INPUT_DIR.is_dir() or not OUTPUT_DIR.is_dir():
-        raise DispatcherError("_input or _output directory is missing.")
+        raise DispatcherError("Не найдена директория _input или _output.")
 
     token = os.environ.get("MY_FINE_TOKEN", "").strip()
     if not token:
-        raise DispatcherError("MY_FINE_TOKEN is not configured.")
+        raise DispatcherError("Переменная MY_FINE_TOKEN не настроена.")
 
+    print("[discussions_editor] Запуск диспетчера очереди.")
+    print("[discussions_editor] Проверка каталогов _input и _output и токена доступа завершена.")
     cycle = 0
     while True:
         cycle += 1
         print(f"[discussions_editor] Цикл обработки очереди №{cycle}.")
 
         if not sync_repository():
-            raise DispatcherError("Unable to synchronize the repository.")
+            raise DispatcherError("Не удалось синхронизировать репозиторий.")
 
         pending = list_requests()
         if not pending:
@@ -301,11 +303,12 @@ def run_queue():
             if not wait_until_output_empty(token):
                 return
             if not sync_repository():
-                raise DispatcherError("Unable to synchronize after _output cleanup.")
+                raise DispatcherError("Не удалось синхронизировать репозиторий после очистки _output.")
             continue
 
         print(f"[discussions_editor] Выбран самый ранний запрос: {filename}.")
         commit_and_push_request(filename)
+        print(f"[discussions_editor] Запрос {filename} перенесён из _input в _output.")
 
         if not notify_site(token, filename, request):
             print(
@@ -314,10 +317,12 @@ def run_queue():
             )
 
         if not wait_until_output_empty(token):
+            print("[discussions_editor] Обработка остановлена: запрос остаётся в _output.")
             return
 
+        print(f"[discussions_editor] Запрос {filename} обработан на стороне сайта.")
         if not sync_repository():
-            raise DispatcherError("Unable to synchronize after request completion.")
+            raise DispatcherError("Не удалось синхронизировать репозиторий после завершения запроса.")
 
 
 if __name__ == "__main__":
