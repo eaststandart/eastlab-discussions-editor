@@ -81,11 +81,21 @@ def select_ready_manifest():
         if publish_date > today:
             print(f"[discussions_analyzer] Будущая дата {date_text}, пропуск: {name}.")
             continue
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_text):
+            print(f"[discussions_analyzer] Дата должна иметь формат YYYY-MM-DD, пропуск: {name}.")
+            continue
+        discussion_number, comment_id, filename_teacher = MANIFEST_RE.fullmatch(name).groups()
+        if metadata.get("discussion_number") != discussion_number:
+            print(f"[discussions_analyzer] discussion_number не совпадает с именем, пропуск: {name}.")
+            continue
+        if metadata.get("discussion_comment") != comment_id:
+            print(f"[discussions_analyzer] discussion_comment не совпадает с именем, пропуск: {name}.")
+            continue
         teacher = metadata.get("teacher", "")
         if not teacher or not re.fullmatch(r"[A-Za-z0-9-]+", teacher):
             print(f"[discussions_analyzer] Некорректный teacher, пропуск: {name}.")
             continue
-        if teacher != MANIFEST_RE.fullmatch(name).group(3):
+        if teacher != filename_teacher:
             print(f"[discussions_analyzer] teacher не совпадает с именем, пропуск: {name}.")
             continue
         return {"path": path, "name": name, "timestamp": timestamp, "teacher": teacher}
