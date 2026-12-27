@@ -47,7 +47,7 @@ MODE_GROUPS = {
 
 
 class DispatcherError(Exception):
-    """Raised when a queue request cannot be safely processed."""
+    """Ошибка безопасной обработки запроса очереди."""
 
 
 def run_command(command):
@@ -113,7 +113,7 @@ def load_request(filename, filename_timestamp):
     if group != expected_group:
         raise DispatcherError(
             f"{path}: mode {mode!r} относится к группе {expected_group!r}, "
-            f"not {group!r}."
+            f"а не к группе {group!r}."
         )
 
     parameters = request.get("parameters", {})
@@ -148,7 +148,7 @@ def commit_and_push_request(filename):
         except subprocess.CalledProcessError as error:
             details = error.stderr.strip() or error.stdout.strip()
             print(
-                f"[discussions_editor] Попытка отправки {attempt} не выполнена: {details}",
+                f"[discussions_editor] Ошибка отправки запроса в GitHub (попытка {attempt}/5): {details}",
                 file=sys.stderr,
             )
             subprocess.run(
@@ -289,14 +289,20 @@ def run_queue():
 
         if not sync_repository():
             raise DispatcherError("Не удалось синхронизировать репозиторий.")
+        print("[discussions_editor] Состояние локального репозитория обновлено.")
 
         pending = list_requests()
         if not pending:
-            print("[discussions_editor] В _input нет новых JSON-запросов.")
+            print("[discussions_editor] В _input нет новых JSON-запросов. Очередь обработана.")
             return
 
         timestamp, filename = pending[0]
         request = load_request(filename, timestamp)
+        print(
+            f"[discussions_editor] Запрос проверен: файл={filename}; "
+            f"teacher={request['teacher']}; группа={request['group']}; "
+            f"режим={request['mode']}."
+        )
 
         if any(OUTPUT_DIR.glob("request-*.json")):
             print("[discussions_editor] В _output уже есть запрос. Ожидаю его завершения.")
