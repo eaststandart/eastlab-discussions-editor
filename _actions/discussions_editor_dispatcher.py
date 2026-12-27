@@ -36,7 +36,7 @@ CHECK_INTERVAL_SECONDS = 60
 MAX_OUTPUT_WAIT_SECONDS = 3600
 REQUEST_PATTERN = re.compile(
     r"^request-(replacer|utility|editor)-(preview|replace|build-map|read-comment|format|publish)-"
-    r"(?:(\d+)-(\d+)-)?(\d+)\.json$"
+    r"(?:(\d+)-)?(?:(\d+)-)?(\d+)\.json$"
 )
 
 MODE_GROUPS = {
@@ -132,35 +132,33 @@ def load_request(filename, filename_timestamp):
         raise DispatcherError(
             f"{path}: группа и режим в имени файла не совпадают с параметрами JSON-запроса."
         )
-    has_filename_discussion = filename_discussion is not None
-    has_filename_comment = filename_comment is not None
+    filename_identifiers = [
+        value
+        for value in (filename_discussion, filename_comment)
+        if value is not None
+    ]
     if mode == "read-comment":
-        if not has_filename_discussion or not has_filename_comment:
+        expected_identifiers = [
+            str(parameters.get("discussion_number", "")),
+            str(parameters.get("comment_id", "")),
+        ]
+        if not all(expected_identifiers):
             raise DispatcherError(
-                f"{path}: имя файла read-comment должно содержать номер Discussion и ID комментария."
+                f"{path}: для read-comment обязательны номер Discussion и ID комментария."
             )
-    elif group != "replacer" and (has_filename_discussion or has_filename_comment):
-        raise DispatcherError(
-            f"{path}: идентификаторы Discussion и комментария в имени файла допустимы только для read-comment и Replacer."
-        )
+    elif group == "replacer":
+        expected_identifiers = [
+            str(parameters[key])
+            for key in ("discussion_number", "comment_id")
+            if parameters.get(key) not in (None, "")
+        ]
+    else:
+        expected_identifiers = []
 
-    if has_filename_discussion and str(parameters.get("discussion_number")) != filename_discussion:
+    if filename_identifiers != expected_identifiers:
         raise DispatcherError(
-            f"{path}: номер Discussion в имени файла не совпадает с параметрами JSON-запроса."
+            f"{path}: идентификаторы в имени файла не совпадают с заполненными параметрами JSON-запроса."
         )
-    if has_filename_comment and str(parameters.get("comment_id")) != filename_comment:
-        raise DispatcherError(
-            f"{path}: ID комментария в имени файла не совпадает с параметрами JSON-запроса."
-        )
-    if group == "replacer":
-        if bool(parameters.get("discussion_number")) != has_filename_discussion:
-            raise DispatcherError(
-                f"{path}: наличие номера Discussion в имени файла не совпадает с параметрами JSON-запроса."
-            )
-        if bool(parameters.get("comment_id")) != has_filename_comment:
-            raise DispatcherError(
-                f"{path}: наличие ID комментария в имени файла не совпадает с параметрами JSON-запроса."
-            )
 
     return request
 
