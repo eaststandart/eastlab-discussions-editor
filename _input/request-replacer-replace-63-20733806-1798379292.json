@@ -1,0 +1,13 @@
+{
+  "timestamp": 1798379292,
+  "teacher": "eaststandart",
+  "group": "replacer",
+  "mode": "replace",
+  "parameters": {
+    "discussion_number": "63",
+    "comment_id": "20733806",
+    "text_mode": "string",
+    "search_text": "`#ilya-b`",
+    "replacement_text": "#eastlab-bezin-ilya"
+  }
+}
