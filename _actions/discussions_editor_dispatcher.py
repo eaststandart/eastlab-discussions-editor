@@ -34,7 +34,10 @@ OUTPUT_API_URL = (
 EVENT_TYPE = "editor-notify"
 CHECK_INTERVAL_SECONDS = 60
 MAX_OUTPUT_WAIT_SECONDS = 3600
-REQUEST_PATTERN = re.compile(r"^request-(?:(\d+)-(\d+)-|build-map-)?(\d+)\.json$")
+REQUEST_PATTERN = re.compile(
+    r"^request-(replacer|utility|editor)-(preview|replace|build-map|read-comment|format|publish)-"
+    r"(?:(\d+)-(\d+)-)?(\d+)\.json$"
+)
 
 MODE_GROUPS = {
     "preview": "replacer",
@@ -76,7 +79,7 @@ def list_requests():
     for path in INPUT_DIR.iterdir():
         match = REQUEST_PATTERN.fullmatch(path.name)
         if path.is_file() and match:
-            requests_found.append((int(match.group(3)), path.name))
+            requests_found.append((int(match.group(5)), path.name))
     return sorted(requests_found, key=lambda item: (item[0], item[1]))
 
 
@@ -121,17 +124,13 @@ def load_request(filename, filename_timestamp):
         raise DispatcherError(f"{path}: parameters должен быть JSON-объектом.")
 
     filename_match = REQUEST_PATTERN.fullmatch(filename)
-    filename_discussion = filename_match.group(1)
-    filename_comment = filename_match.group(2)
-    filename_is_build_map = filename.startswith("request-build-map-")
-    if mode == "build-map":
-        if not filename_is_build_map:
-            raise DispatcherError(
-                f"{path}: имя файла build-map должно иметь формат request-build-map-{timestamp}.json."
-            )
-    elif filename_is_build_map:
+    filename_group = filename_match.group(1)
+    filename_mode = filename_match.group(2)
+    filename_discussion = filename_match.group(3)
+    filename_comment = filename_match.group(4)
+    if filename_group != group or filename_mode != mode:
         raise DispatcherError(
-            f"{path}: формат request-build-map-{timestamp}.json допустим только для режима build-map."
+            f"{path}: группа и режим в имени файла не совпадают с параметрами JSON-запроса."
         )
     if mode == "read-comment":
         if filename_discussion is None or filename_comment is None:
