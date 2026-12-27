@@ -6,7 +6,7 @@
 # @version 1.0.0
 # ==============================================================================
 
-name: Discussions Editor JSON Queue
+name: EastLab Discussions Editor
 
 on:
   push:
@@ -19,7 +19,7 @@ permissions:
 # Один активный диспетчер обслуживает всю очередь. Новые запросы,
 # поступившие во время обработки, будут обнаружены в _input текущим запуском.
 concurrency:
-  group: discussions-editor-json-queue
+  group: discussions-editor-dispatcher
   cancel-in-progress: false
 
 jobs:
@@ -39,7 +39,7 @@ jobs:
       - name: Install dependencies
         run: python -m pip install requests
 
-      - name: Run JSON queue dispatcher
+      - name: Run Discussions Editor Dispatcher
         env:
           MY_FINE_TOKEN: ${{ secrets.MY_FINE_TOKEN }}
         run: python _actions/discussions_editor_dispatcher.py
