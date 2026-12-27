@@ -31,7 +31,7 @@ DISPATCH_URL = (
 OUTPUT_API_URL = (
     f"https://api.github.com/repos/{OWNER}/{EDITOR_REPOSITORY}/contents/_output"
 )
-EVENT_TYPE = "discussions-editor-request"
+EVENT_TYPE = "editor-notify"
 CHECK_INTERVAL_SECONDS = 60
 MAX_OUTPUT_WAIT_SECONDS = 3600
 REQUEST_PATTERN = re.compile(r"^request-(\d+)\.json$")
@@ -60,13 +60,13 @@ def run_command(command):
 
 
 def sync_repository():
-    print("[DISPATCHER] Synchronizing the local repository with origin/main.")
+    print("[discussions_editor] Синхронизация локального репозитория с origin/main.")
     try:
         run_command(["git", "fetch", "origin", BRANCH])
         run_command(["git", "pull", "--rebase", "origin", BRANCH])
     except subprocess.CalledProcessError as error:
         details = error.stderr.strip() or error.stdout.strip()
-        print(f"[DISPATCHER] Git synchronization failed: {details}", file=sys.stderr)
+        print(f"[discussions_editor] Ошибка синхронизации Git: {details}", file=sys.stderr)
         return False
     return True
 
@@ -148,7 +148,7 @@ def commit_and_push_request(filename):
         except subprocess.CalledProcessError as error:
             details = error.stderr.strip() or error.stdout.strip()
             print(
-                f"[DISPATCHER] Push attempt {attempt} failed: {details}",
+                f"[discussions_editor] Попытка отправки {attempt} failed: {details}",
                 file=sys.stderr,
             )
             subprocess.run(
@@ -191,17 +191,17 @@ def notify_site(token, filename, request):
             timeout=30,
         )
     except requests.RequestException as error:
-        print(f"[DISPATCHER] repository_dispatch request failed: {error}")
+        print(f"[discussions_editor] Ошибка отправки repository_dispatch: {error}")
         return False
 
     if response.status_code != 204:
         print(
-            "[DISPATCHER] repository_dispatch was not accepted: "
+            "[discussions_editor] Сигнал repository_dispatch не принят: "
             f"HTTP {response.status_code} {response.text[:500]}"
         )
         return False
 
-    print(f"[DISPATCHER] Sent {EVENT_TYPE} for {filename}.")
+    print(f"[discussions_editor] Сигнал {EVENT_TYPE} отправлен для {filename}.")
     return True
 
 
@@ -214,14 +214,14 @@ def output_request_files(token):
             timeout=30,
         )
     except requests.RequestException as error:
-        print(f"[DISPATCHER] Cannot check _output: {error}")
+        print(f"[discussions_editor] Не удалось проверить _output: {error}")
         return None
 
     if response.status_code == 404:
         return []
     if response.status_code != 200:
         print(
-            "[DISPATCHER] GitHub API returned "
+            "[discussions_editor] GitHub API вернул "
             f"HTTP {response.status_code}: {response.text[:500]}"
         )
         return None
@@ -229,11 +229,11 @@ def output_request_files(token):
     try:
         contents = response.json()
     except ValueError:
-        print("[DISPATCHER] GitHub API returned invalid JSON.")
+        print("[discussions_editor] GitHub API вернул invalid JSON.")
         return None
 
     if not isinstance(contents, list):
-        print("[DISPATCHER] Unexpected response while checking _output.")
+        print("[discussions_editor] Неожиданный ответ при проверке _output.")
         return None
 
     return sorted(
@@ -252,21 +252,21 @@ def wait_until_output_empty(token):
     while True:
         elapsed = int(time.monotonic() - started)
         if elapsed >= MAX_OUTPUT_WAIT_SECONDS:
-            print("[DISPATCHER] Maximum _output wait time (3600 seconds) exceeded.")
+            print("[discussions_editor] Превышено максимальное время ожидания очистки _output (3600 секунд).")
             return False
 
         check_number += 1
         files = output_request_files(token)
         if files == []:
-            print("[DISPATCHER] _output is empty; the request has been completed.")
+            print("[discussions_editor] Каталог _output пуст. Запрос завершён.")
             return True
         if files is not None:
             print(
-                f"[DISPATCHER] Check {check_number}: "
-                f"waiting for _output files to be removed: {files}"
+                f"[discussions_editor] Check {check_number}: "
+                f"ожидание удаления файлов из _output: {files}"
             )
         else:
-            print(f"[DISPATCHER] Check {check_number}: status unavailable; retrying.")
+            print(f"[discussions_editor] Check {check_number}: статус недоступен; повторная проверка.")
 
         remaining = MAX_OUTPUT_WAIT_SECONDS - int(time.monotonic() - started)
         time.sleep(min(CHECK_INTERVAL_SECONDS, max(1, remaining)))
@@ -283,34 +283,34 @@ def run_queue():
     cycle = 0
     while True:
         cycle += 1
-        print(f"[DISPATCHER] Queue cycle {cycle}.")
+        print(f"[discussions_editor] Цикл обработки очереди №{cycle}.")
 
         if not sync_repository():
             raise DispatcherError("Unable to synchronize the repository.")
 
         pending = list_requests()
         if not pending:
-            print("[DISPATCHER] No JSON requests remain in _input.")
+            print("[discussions_editor] В _input нет новых JSON-запросов.")
             return
 
         timestamp, filename = pending[0]
         request = load_request(filename, timestamp)
 
         if any(OUTPUT_DIR.glob("request-*.json")):
-            print("[DISPATCHER] _output already contains a request; waiting.")
+            print("[discussions_editor] В _output уже есть запрос. Ожидаю его завершения.")
             if not wait_until_output_empty(token):
                 return
             if not sync_repository():
                 raise DispatcherError("Unable to synchronize after _output cleanup.")
             continue
 
-        print(f"[DISPATCHER] Selected the oldest request: {filename}.")
+        print(f"[discussions_editor] Выбран самый ранний запрос: {filename}.")
         commit_and_push_request(filename)
 
         if not notify_site(token, filename, request):
             print(
-                "[DISPATCHER] Warning: the site signal was not sent. "
-                "The request remains in _output and will not be discarded."
+                "[discussions_editor] Предупреждение: сигнал сайту не отправлен. "
+                "Запрос остаётся в _output и не будет удалён."
             )
 
         if not wait_until_output_empty(token):
@@ -324,5 +324,5 @@ if __name__ == "__main__":
     try:
         run_queue()
     except DispatcherError as error:
-        print(f"[DISPATCHER] ERROR: {error}", file=sys.stderr)
+        print(f"[discussions_editor] Ошибка обработки очереди: {error}", file=sys.stderr)
         raise SystemExit(1)
