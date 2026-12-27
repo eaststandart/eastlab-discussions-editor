@@ -3,13 +3,15 @@
 """Диспетчер очереди публикации подготовленных комментариев Editor."""
 
 import os
+import re
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 import requests
 
-from discussions_analyzer import DiscussionsAnalyzerError, move_ready_manifest
+from discussions_analyzer import DiscussionsAnalyzerError, move_ready_manifest, parse_frontmatter
 from discussions_processor import DiscussionsProcessorError, process_prepublication
 from discussions_editor_dispatcher import output_request_files, wait_until_output_empty
 
@@ -19,6 +21,8 @@ REPOSITORY = "eastlab-discussions-editor"
 BRANCH = "main"
 DISPATCH_URL = f"https://api.github.com/repos/{OWNER}/{SITE_REPOSITORY}/dispatches"
 OUTPUT_URL = f"https://api.github.com/repos/{OWNER}/{REPOSITORY}/contents/_output"
+OUTPUT_DIR = Path("_output")
+MANIFEST_RE = re.compile(r"^discussion-\\d+-\\d+-([A-Za-z0-9-]+)\\.md$")
 EVENT_TYPE = "editor-publish-notify"
 CHECK_INTERVAL_SECONDS = 60
 MAX_OUTPUT_WAIT_SECONDS = 3600
@@ -136,12 +140,31 @@ def run_publish_queue():
         if pending_output is None:
             raise PublishQueueError("Не удалось проверить общий каталог _output.")
         if pending_output:
-            print(
-                "[discussions_publish_dispatcher] Общий _output занят. "
-                "Ожидаю завершения предыдущей операции."
-            )
-            if not wait_until_output_empty(token):
-                return
+            pending_manifests = [
+                name for name in pending_output if MANIFEST_RE.fullmatch(name)
+            ]
+            if pending_manifests:
+                filename = pending_manifests[0]
+                metadata = parse_frontmatter(OUTPUT_DIR / filename)
+                teacher = (metadata or {}).get("teacher", "")
+                if not teacher or not MANIFEST_RE.fullmatch(filename).group(1) == teacher:
+                    raise PublishQueueError(
+                        f"Нельзя повторно передать {filename}: teacher не подтверждён."
+                    )
+                print(
+                    f"[discussions_publish_dispatcher] В _output уже находится "
+                    f"{filename}; повторно отправляю сигнал для завершения операции."
+                )
+                notify_site(token, filename, teacher)
+                if not wait_until_removed(token, filename):
+                    return
+            else:
+                print(
+                    "[discussions_publish_dispatcher] Общий _output занят. "
+                    "Ожидаю завершения предыдущей операции."
+                )
+                if not wait_until_output_empty(token):
+                    return
             if not sync_repository():
                 raise PublishQueueError("Не удалось синхронизировать репозиторий после очистки _output.")
             continue
