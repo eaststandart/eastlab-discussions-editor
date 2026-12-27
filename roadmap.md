@@ -1305,3 +1305,14 @@ GITHUB_TOKEN="$DISCUSSIONS_TOKEN" python _actions/discussions_editor.py --group 
 Имена режимов, функциональных групп, JSON-параметров и структура `client_payload` не менялись. Логика обработчиков Utility не переписывалась. Конструктор комментариев и его файлы не изменялись.
 
 **Статус:** изменения внесены. Тесты, запуск workflow и новая сквозная проверка после изменений не выполнялись.
+
+
+#### 14.8.48. Очистка каталога новой реализации от файлов старого ручного запуска
+
+27.12.2026 по согласованию с пользователем из `_actions/discussions_editor/` репозитория сайта удалены три файла прежней ручной реализации: `replace_phrase.py`, `discussion_editor.py` и сгенерированный `discussion-map.md`. Эти файлы дублировали или повторяли материалы отдельного старого каталога `_actions/discussion_editor/` и не относятся к новому обработчику запросов из очереди.
+
+Из workflow `.github/workflows/discussions-editor.yml` удалён ручной триггер `workflow_dispatch` и обслуживавший его job. Workflow сайта теперь принимает запросы только через `repository_dispatch` с событием `editor-notify` и запускает `discussions_editor_dispatcher.py`. Отдельный старый workflow `.github/workflows/discussion-editor.yml` и каталог `_actions/discussion_editor/` не изменялись.
+
+Каталог `_actions/discussions_editor/core/` сохранён: в нём находятся перенесённые обработчики новой реализации Utility, которые запускаются диспетчером. Тесты и запуск workflow после очистки не выполнялись.
+
+**Статус:** очистка внесена; требуется проверка следующим запросом очереди.
