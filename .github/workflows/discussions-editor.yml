@@ -9,9 +9,19 @@
 name: EastLab Discussions Editor
 
 on:
+  workflow_dispatch:
+
   push:
     paths:
       - "_input/request-*.json"
+      - "_input/**.md"
+      - "_discussions/editor/prepublish/**"
+
+  schedule:
+    - cron: "37 1 * * *"
+      timezone: "Asia/Vladivostok"
+    - cron: "12 10 * * *"
+      timezone: "Asia/Vladivostok"
 
 permissions:
   contents: write
@@ -43,3 +53,8 @@ jobs:
         env:
           MY_FINE_TOKEN: ${{ secrets.MY_FINE_TOKEN }}
         run: python _actions/discussions_editor_dispatcher.py
+
+      - name: Run Discussions Editor Publication Queue
+        env:
+          MY_FINE_TOKEN: ${{ secrets.MY_FINE_TOKEN }}
+        run: python _actions/discussions_publish_dispatcher.py
