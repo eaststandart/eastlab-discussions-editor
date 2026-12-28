@@ -3,7 +3,7 @@ publish_as_bot: false
 discussion_number: 19
 discussion_comment: 17443385
 date: 2026-06-26
-timestamp: 1798474066
+timestamp: 1798474466
 published: false
 teacher: eaststandart
 resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/19#discussioncomment-17443385"
@@ -12,7 +12,7 @@ resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/19
 ### Текущее отображение
 
 ```markdown
-## Кибернетическая иллюзия: подвеска-робот
+## Кибернетическая иллюзия-: подвеска-робот
 
 _Создана **подвеска-брелок в виде фигурки робота** из обрезков древесины с защитно-декоративным покрытием морилкой, и остатков крепежных изделий._
 
