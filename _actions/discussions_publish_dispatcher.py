@@ -180,7 +180,7 @@ def run_publish_queue():
 
         selected = move_ready_manifest()
         if not selected:
-            print("[discussions_publish_dispatcher] К публикации комментариев: 0.")
+            print("[discussions_publish_dispatcher] Комментариев к публикации: 0.")
             return
 
         commit_and_push(
