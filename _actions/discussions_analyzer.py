@@ -66,7 +66,6 @@ def select_ready_manifest():
 
     candidates.sort(key=lambda item: (item[0], item[1]))
     today = current_vladivostok_date()
-    print(f"[discussions_analyzer] Дата Владивостока: {today.isoformat()}.")
 
     for timestamp, name, path, metadata in candidates:
         if metadata.get("published", "").lower() != "true":
