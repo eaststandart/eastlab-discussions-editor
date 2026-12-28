@@ -82,5 +82,5 @@ def process_prepublication():
         moved.append(source.name)
         print(f"[discussions_processor] Передан в очередь: {source.name}.")
 
-    print(f"[discussions_processor] Перенесено манифестов: {len(moved)}.")
+    print(f"[discussions_processor] Перенесено комментариев: {len(moved)}.")
     return moved
