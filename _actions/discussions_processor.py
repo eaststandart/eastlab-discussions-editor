@@ -46,7 +46,7 @@ def process_prepublication():
         metadata = parse_frontmatter(source)
         published = metadata.get("published", "").lower()
         if published == "false":
-            print(f"[discussions_processor] Черновик пропущен: {source.name}.")
+            print(f"[discussions_processor] Черновик пропущен: {source.name}")
             continue
         if published != "true":
             raise DiscussionsProcessorError(
