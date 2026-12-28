@@ -99,7 +99,7 @@ def select_ready_manifest():
             continue
         return {"path": path, "name": name, "timestamp": timestamp, "teacher": teacher}
 
-    print(f"[discussions_analyzer] Готовых комментариев: 0.")
+    print(f"[discussions_analyzer] Комментариев готовых: 0.")
     return None
 
 
