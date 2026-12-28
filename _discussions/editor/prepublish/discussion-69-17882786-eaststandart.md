@@ -3,7 +3,9 @@ publish_as_bot: false
 discussion_number: 69
 discussion_comment: 17882786
 date: 2026-08-03
+timestamp: 1798466394
 published: false
+teacher: eaststandart
 resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/69#discussioncomment-17882786"
 ---
 
@@ -25,7 +27,7 @@ resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/69
 🌐 **Источник:** [Творческая лаборатория познавательного развития](https://eaststandart.github.io/)
 ```
 
-### После форматирования
+### После обработки
 
 ```markdown
 ## Метроном с индикацией ритма

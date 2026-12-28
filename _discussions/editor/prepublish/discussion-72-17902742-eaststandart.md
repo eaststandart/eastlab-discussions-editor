@@ -3,7 +3,9 @@ publish_as_bot: false
 discussion_number: 72
 discussion_comment: 17902742
 date: 2026-08-05
+timestamp: 1798466394
 published: false
+teacher: eaststandart
 resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/72#discussioncomment-17902742"
 ---
 
@@ -41,7 +43,7 @@ resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/72
 
 ```
 
-### После форматирования
+### После обработки
 
 ```markdown
 ## Беспроводной передатчик кодов

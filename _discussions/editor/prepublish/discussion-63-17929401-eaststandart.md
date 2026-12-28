@@ -3,7 +3,9 @@ publish_as_bot: false
 discussion_number: 63
 discussion_comment: 17929401
 date: 2026-08-07
+timestamp: 1798466394
 published: false
+teacher: eaststandart
 resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/63#discussioncomment-17929401"
 ---
 
@@ -25,7 +27,7 @@ resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/63
 🌐 **Источник:** [Творческая лаборатория познавательного развития](https://eaststandart.github.io/)
 ```
 
-### После форматирования
+### После обработки
 
 ```markdown
 ## Эффект плавного зажигания светодиода

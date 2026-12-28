@@ -3,7 +3,9 @@ publish_as_bot: false
 discussion_number: 63
 discussion_comment: 17766596
 date: 2026-07-24
+timestamp: 1798466394
 published: false
+teacher: eaststandart
 resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/63#discussioncomment-17766596"
 ---
 
@@ -50,7 +52,7 @@ _Авторский проект на основе поделки [«Эффек�
 🌐 **Источник:** [Творческая лаборатория познавательного развития](https://eaststandart.github.io/)
 ```
 
-### После форматирования
+### После обработки
 
 ```markdown
 ## Компактный световой модуль с индикатором напряжения 🛰️

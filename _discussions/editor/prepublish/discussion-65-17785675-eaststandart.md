@@ -3,7 +3,9 @@ publish_as_bot: false
 discussion_number: 65
 discussion_comment: 17785675
 date: 2026-07-26
+timestamp: 1798466394
 published: false
+teacher: eaststandart
 resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/65#discussioncomment-17785675"
 ---
 
@@ -22,7 +24,7 @@ resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/65
 🌐 **Источник:** [Творческая лаборатория познавательного развития](https://eaststandart.github.io/)
 ```
 
-### После форматирования
+### После обработки
 
 ```markdown
 ## Акустический удар

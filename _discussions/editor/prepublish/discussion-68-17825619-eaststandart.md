@@ -3,7 +3,9 @@ publish_as_bot: false
 discussion_number: 68
 discussion_comment: 17825619
 date: 2026-07-29
+timestamp: 1798466394
 published: false
+teacher: eaststandart
 resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/68#discussioncomment-17825619"
 ---
 
@@ -25,7 +27,7 @@ resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/68
 🌐 **Источник:** [Творческая лаборатория познавательного развития](https://eaststandart.github.io/)
 ```
 
-### После форматирования
+### После обработки
 
 ```markdown
 ## Музыкальный карандаш

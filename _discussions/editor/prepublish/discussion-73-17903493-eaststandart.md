@@ -3,7 +3,9 @@ publish_as_bot: false
 discussion_number: 73
 discussion_comment: 17903493
 date: 2026-08-05
+timestamp: 1798466394
 published: false
+teacher: eaststandart
 resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/73#discussioncomment-17903493"
 ---
 
@@ -34,7 +36,7 @@ resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/73
 🌐 **Источник:** [Творческая лаборатория познавательного развития](https://eaststandart.github.io/)
 ```
 
-### После форматирования
+### После обработки
 
 ```markdown
 ## Спутник-1 из медного провода
