@@ -2051,3 +2051,19 @@ GITHUB_TOKEN="$DISCUSSIONS_TOKEN" python _actions/discussions_editor.py --group 
 29.12.2026 в генераторе `discussion_formatter.py` заголовок `### После форматирования` заменён на `### После обработки`. Старое название больше не создаётся; используется единый заголовок нового инструмента.
 
 **Статус:** точечное изменение внесено. Тесты и GitHub Actions не запускались.
+
+### 14.8.107. Удаление прежних инструментов GitHub Discussions
+
+29.12.2026 удалены два прежних параллельных инструмента, функциональность которых перенесена в новый Discussions Editor.
+
+Из репозитория сайта удалены:
+- `.github/workflows/github-discussion-manager.yml`;
+- `.github/workflows/discussion-editor.yml`;
+- `_actions/discussion_formatter/discussion_formatter.py`;
+- `_actions/discussion_formatter/discussion_publisher.py`;
+- `_actions/discussion_editor/discussion_editor.py`;
+- `_actions/discussion_editor/replace_phrase.py`.
+
+Сохранены данные и материалы, не являющиеся исполняемым кодом: подготовленные и опубликованные Markdown-файлы, карта Discussions и предварительный отчёт форматирования. Новый workflow `discussions-editor.yml` и его обработчики не менялись.
+
+**Статус:** удаление внесено. Тесты и GitHub Actions не запускались.
