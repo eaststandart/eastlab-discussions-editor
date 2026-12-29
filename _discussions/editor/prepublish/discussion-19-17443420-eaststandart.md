@@ -3,7 +3,7 @@ publish_as_bot: false
 discussion_number: 19
 discussion_comment: 17443420
 date: 2026-06-26
-timestamp: 1798476522
+timestamp: 1798522232
 published: false
 teacher: eaststandart
 resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/19#discussioncomment-17443420"
@@ -12,7 +12,7 @@ resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/19
 ### Текущее отображение
 
 ```markdown
-## Восход интеллекта: подвеска-робот
+## Восход интеллекта : подвеска-робот
 
 _Создана **подвеска-брелок в виде фигурки робота** из древесины с защитно-декоративным покрытием морилкой, крепежных изделий и электронных компонентов._
 
