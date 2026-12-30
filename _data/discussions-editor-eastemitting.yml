@@ -11,5 +11,4 @@ config:
     targets: []
     exclude:
       comments: []
-      branches: []
       discussions: []
