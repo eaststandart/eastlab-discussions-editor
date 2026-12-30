@@ -9,3 +9,7 @@
 config:
   format:
     targets: []
+    exclude:
+      comments: []
+      branches: []
+      discussions: []
