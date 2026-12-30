@@ -40,6 +40,6 @@ editor:
 
     exclude:
       comments:
-        - 17766596
+        - 99999999
       discussions:
-        - 19
+        - 999
