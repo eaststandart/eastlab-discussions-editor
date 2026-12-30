@@ -39,6 +39,7 @@ config:
         comment_id: 17443420
 
     exclude:
-      comments: []
+      comments:
+        - 17766596
       discussions:
         - 19
