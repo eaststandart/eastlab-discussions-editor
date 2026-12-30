@@ -40,5 +40,4 @@ config:
 
     exclude:
       comments: []
-      branches: []
       discussions: []
