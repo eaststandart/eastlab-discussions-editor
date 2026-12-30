@@ -9,6 +9,10 @@
 config:
   format:
     targets:
+    exclude:
+      comments: []
+      branches: []
+      discussions: []
       - discussion_number: 63
         comment_id: 17766596
       - discussion_number: 63
