@@ -4,7 +4,7 @@ discussion_number: 19
 discussion_comment: 20931923
 date: 2026-12-31
 timestamp: 1798743054
-published: true
+published: false
 teacher: eaststandart
 resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/19#discussioncomment-20931923"
 ---
