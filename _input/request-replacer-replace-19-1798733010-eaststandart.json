@@ -1,0 +1,12 @@
+{
+  "timestamp": 1798733010,
+  "teacher": "eaststandart",
+  "group": "replacer",
+  "mode": "replace",
+  "parameters": {
+    "text_mode": "multiline",
+    "discussion_number": "19",
+    "search_text": "тест\n\n<img1\\n\\n\\",
+    "replacement_text": ""
+  }
+}
