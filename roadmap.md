@@ -14,7 +14,7 @@
 
 | Группа | Режим | Назначение |
 |---|---|---|
-| Utility | `build-map` | Построение карты совпадений в Discussions |
+| Replacer | `build-map` | Построение карты совпадений в Discussions |
 | Replacer | `preview` | Предварительный просмотр замены |
 | Replacer | `replace` | Выполнение замены |
 | Editor | `read-comment` | Чтение комментария и его метаданных |
@@ -23,7 +23,7 @@
 
 Для JSON-запросов допустимы только следующие сочетания группы и режима:
 
-- `utility/build-map`;
+- `replacer/build-map`;
 - `replacer/preview`;
 - `replacer/replace`;
 - `editor/read-comment`;
@@ -40,7 +40,7 @@
 ```text
 _actions/discussions_editor/
 ├── discussions_editor.py
-├── de_utility_comment_map_builder.py
+├── de_replacer_comment_map_builder.py
 ├── de_replacer_preview.py
 ├── de_replacer_replace.py
 ├── de_editor_format_comment.py
@@ -55,7 +55,7 @@ _actions/discussions_editor/
 Назначение модулей:
 
 - `discussions_editor.py` — единственный общий диспетчер JSON-запросов сайта. Напрямую вызывает рабочий модуль выбранной операции, затем передаёт результат в модуль сохранения.
-- `de_utility_comment_map_builder.py` — операция Utility / build-map.
+- `de_replacer_comment_map_builder.py` — операция Utility / build-map.
 - `de_replacer_preview.py` — самостоятельная операция Replacer / preview.
 - `de_replacer_replace.py` — самостоятельная операция Replacer / replace. Общий модуль Replacer не создаётся; допустимо дублирование кода между двумя операциями.
 - `de_editor_format_comment.py` — управляющая часть Editor / format: настройки преподавателя, цели и исключения, подготовленные файлы, Front Matter, статистика и отчёт.
@@ -146,7 +146,7 @@ request-{group}-{mode}-{identifiers?}{timestamp}-{teacher}.json
 
 Фиксированные имена внутренних файлов результата операции:
 
-- Utility / build-map — `discussion-map.md`;
+- Replacer / build-map — `discussion-map.md`;
 - Editor / read-comment — `discussion-comment.md`;
 - Replacer / preview и replace — `replacer-report.md`;
 - Editor / format — `editor-format-report.md`.
@@ -177,7 +177,7 @@ discussion-{discussion_number}-{comment_id}-{teacher}.md
 
 Страница сайта: `_pages/discussions-editor.md`; Liquid: `_includes/discussions-editor.liquid`; CSS: `assets/css/discussions-editor.css`; JS: `assets/js/discussions-editor/`.
 
-Интерфейс использует группы Utility, Replacer и Editor. Режимы и параметры отображаются после выбора соответствующей группы и режима. Блок редактирования подготовленного файла показывается только после выбора файла.
+Интерфейс использует группы Replacer и Editor. Режимы и параметры отображаются после выбора соответствующей группы и режима. Блок редактирования подготовленного файла показывается только после выбора файла.
 
 Согласованные подписи и статусы:
 
@@ -273,14 +273,14 @@ CSS размещается только в файле stylesheet. Inline-сти�
 
 ### 13.3. Новая структура рабочих модулей
 
-- Utility объединён в `de_utility_comment_map_builder.py`.
+- Utility объединён в `de_replacer_comment_map_builder.py`.
 - Replacer разделён на `de_replacer_preview.py` и `de_replacer_replace.py`; общий модуль не создавался.
 - Editor / format разделён на `de_editor_format_comment.py` и `de_editor_format_markdown.py`.
 - Публикация перенесена в `de_editor_publish_comment.py`; workflow обновлён, старый `de_publish_dispatcher.py` удалён.
 
 ### 13.4. Исправления по итогам статического аудита
 
-- В `de_utility_comment_map_builder.py` удалено обращение к отсутствующему `args.comment_id`; блок самостоятельного запуска перенесён после определений функций.
+- В `de_replacer_comment_map_builder.py` удалено обращение к отсутствующему `args.comment_id`; блок самостоятельного запуска перенесён после определений функций.
 - `publish` исключён из допустимых JSON-режимов в парсере сайта, закрывателе шлюза и диспетчере очереди. Публикационный workflow через `manifest_file` сохранён.
 - Рабочие алгоритмы операций при этих исправлениях не менялись.
 
@@ -317,3 +317,11 @@ CSS размещается только в файле stylesheet. Inline-сти�
 - Исключение JSON-режима `publish` из диспетчера очереди: `a1770bef6c6cfc335ed4fc77ab9033bcd9e96054`.
 
 Исторические файлы, отчёты и подготовленные материалы не перемещались и не удалялись в рамках структурной перестройки.
+
+
+### 13.7. Перенос build-map в Replacer
+
+- Режим `build-map` относится к группе Replacer и выбирается чекбоксом «Построить карту» в форме обычной замены; отдельного пункта Utility в выпадающем списке нет.
+- Рабочий модуль переименован из `de_utility_comment_map_builder.py` в `de_replacer_comment_map_builder.py`; точка входа — `run_build_map`, ошибка операции — `ReplacerMapError`.
+- Диспетчер сайта, парсер запроса, закрыватель шлюза, модуль сохранения результата и диспетчер очереди используют сочетание `replacer/build-map`.
+- Для построения карты поле ID комментария блокируется и очищается; номер Discussion остаётся доступным. Поле текста замены блокируется. Чекбоксы «Просмотр замены» и «Построить карту» взаимоисключающие.
