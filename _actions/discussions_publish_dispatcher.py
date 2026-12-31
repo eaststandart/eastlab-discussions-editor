@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Диспетчер очереди публикации подготовленных комментариев Editor."""
+"""Диспетчер очереди направления Publication."""
 
 import os
 import re
@@ -130,7 +130,7 @@ def run_publish_queue():
     token = os.environ.get("MY_FINE_TOKEN", "").strip()
     if not token:
         raise PublishQueueError("MY_FINE_TOKEN не настроен.")
-    print("[discussions_publish_dispatcher] Запуск очереди публикации Editor.")
+    print("[discussions_publish_dispatcher] Запуск очереди Publication.")
 
     while True:
         if not sync_repository():
