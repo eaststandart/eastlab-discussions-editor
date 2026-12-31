@@ -300,7 +300,7 @@ CSS размещается только в файле stylesheet. Inline-сти�
 - Изменение кода: `eaststandart/eaststandart.github.io`, commit `12c5533dac50b1e33b7047ea7dcddd63c3cab3bf`.
 - Проверка нового отображения на реальном запуске ещё не выполнялась.
 
-### 13.6. Коммиты основных структурных этапов
+### 13.7. Коммиты основных структурных этапов
 
 Репозиторий сайта `eaststandart/eaststandart.github.io`:
 
