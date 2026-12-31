@@ -55,7 +55,7 @@ _actions/discussions_editor/
 Назначение модулей:
 
 - `discussions_editor.py` — единственный общий диспетчер JSON-запросов сайта. Напрямую вызывает рабочий модуль выбранной операции, затем передаёт результат в модуль сохранения.
-- `de_replacer_comment_map_builder.py` — операция Utility / build-map.
+- `de_replacer_comment_map_builder.py` — операция Replacer / build-map.
 - `de_replacer_preview.py` — самостоятельная операция Replacer / preview.
 - `de_replacer_replace.py` — самостоятельная операция Replacer / replace. Общий модуль Replacer не создаётся; допустимо дублирование кода между двумя операциями.
 - `de_editor_format_comment.py` — управляющая часть Editor / format: настройки преподавателя, цели и исключения, подготовленные файлы, Front Matter, статистика и отчёт.
@@ -66,7 +66,7 @@ _actions/discussions_editor/
 - `de_result_saver.py` — проверка результата, создание отчёта и подготовка GitHub Actions Artifact.
 - `de_gate_closer.py` — после успешной загрузки Artifact атомарно сохраняет отчёт и подготовленные файлы в репозитории Editor и удаляет обработанный JSON из `_output`.
 
-Промежуточные диспетчеры отдельных групп Utility, Replacer и Editor не используются.
+Промежуточные диспетчеры отдельных групп Replacer и Editor не используются.
 
 ### 3.2. Репозиторий Discussions Editor
 
