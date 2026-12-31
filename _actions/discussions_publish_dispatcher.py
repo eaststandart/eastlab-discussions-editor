@@ -23,7 +23,7 @@ DISPATCH_URL = f"https://api.github.com/repos/{OWNER}/{SITE_REPOSITORY}/dispatch
 OUTPUT_URL = f"https://api.github.com/repos/{OWNER}/{REPOSITORY}/contents/_output"
 OUTPUT_DIR = Path("_output")
 MANIFEST_RE = re.compile(r"^discussion-\d+-\d+-([A-Za-z0-9-]+)\.md$")
-EVENT_TYPE = "editor-publish-notify"
+EVENT_TYPE = "editor-notify"
 CHECK_INTERVAL_SECONDS = 60
 MAX_OUTPUT_WAIT_SECONDS = 3600
 
