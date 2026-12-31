@@ -1,0 +1,46 @@
+# ==============================================================================
+# @module  discussions-publication.yml
+# @about   Автоматизация публикации подготовленных комментариев.
+# @purpose Запускает очередь Publication при изменении подготовленных файлов.
+# @author  EastLab
+# @version 1.0.0
+# ==============================================================================
+
+name: EastLab Discussions Publication
+
+on:
+  push:
+    paths:
+      - "_discussions/prepublish/**"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  discussions: write
+
+concurrency:
+  group: discussions-publication-dispatcher
+  cancel-in-progress: false
+
+jobs:
+  dispatch-publication:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: python -m pip install requests
+
+      - name: Run Discussions Publication Dispatcher
+        env:
+          MY_FINE_TOKEN: ${{ secrets.MY_FINE_TOKEN }}
+        run: python _actions/discussions_publish_dispatcher.py
