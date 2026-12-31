@@ -34,7 +34,7 @@
 | Replacer | `preview` | Предварительный просмотр предполагаемых замен без изменения Discussion |
 | Replacer | `replace` | Применение замены в Discussion |
 | Utility | `build-map` | Построение карты упоминаний в Discussions |
-| Utility | `read-comment` | Чтение комментария по параметрам Discussion и комментария |
+| Editor | `read-comment` | Чтение комментария по параметрам Discussion и комментария |
 | Editor | `format` | Подготовка комментариев к редактированию и форматированию |
 | Editor | `publish` | Публикация подготовленных изменений в Discussions |
 
@@ -47,11 +47,11 @@
 Уточнённые названия модулей, согласованные пользователем:
 
 - `discussions-editor-replacer` — вместо ранее предложенного `discussions-editor-main`; отвечает за основную логику замены, связанную с режимами `preview` и `replace`.
-- `discussions-editor-formatter` — вместо ранее предложенного `discussions-editor-manager`; отвечает за логику группы Editor, связанную с режимами `format` и `publish`.
+- `discussions-editor-formatter` — вместо ранее предложенного `discussions-editor-manager`; отвечает за логику группы Editor, связанную с режимами `read-comment`, `format` и `publish`.
 
 В Python-именах файлов дефисы заменяются подчёркиваниями: например, `discussions_editor_replacer.py` и `discussions_editor_formatter.py`.
 
-Режимы `build-map` и `read-comment` относятся к третьей специализированной подсистеме Utility. Управляющий скрипт передаёт запрос модулю `discussions_editor_utility.py`, а тот направляет выполнение соответствующему отдельному скрипту: `comment_map_builder.py` или `comment_reader.py`.
+Режим `build-map` относится к подсистеме Utility. Режим `read-comment` относится к группе Editor; для получения комментария используется отдельный технический обработчик `comment_reader.py`, который не является самостоятельным режимом или диспетчером.
 
 Не следует заранее плодить дополнительные уровни каталогов и абстракции вроде `common/` и `modes/`, если для них не появится реальная необходимость.
 
