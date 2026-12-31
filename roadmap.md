@@ -46,7 +46,7 @@ _actions/discussions_editor/
 ├── de_editor_format_comment.py
 ├── de_editor_format_markdown.py
 ├── de_editor_read_comment.py
-├── de_editor_publish_comment.py
+├── de_publication_publish_comment.py
 ├── de_request_parser.py
 ├── de_result_saver.py
 └── de_gate_closer.py
@@ -61,7 +61,7 @@ _actions/discussions_editor/
 - `de_editor_format_comment.py` — управляющая часть Editor / format: настройки преподавателя, цели и исключения, подготовленные файлы, Front Matter, статистика и отчёт.
 - `de_editor_format_markdown.py` — техническая часть Editor / format: получение Discussions и комментариев через GraphQL, выборка, обработка Markdown, изображений и видеоссылок, сравнение и обновление.
 - `de_editor_read_comment.py` — самостоятельная операция Editor / read-comment: проверка параметров, GraphQL-чтение комментария и метаданных, формирование результата.
-- `de_editor_publish_comment.py` — точка входа отдельного направления Publication: workflow публикации по `manifest_file`. В общий JSON-диспетчер не включается.
+- `de_publication_publish_comment.py` — точка входа отдельного направления Publication: workflow публикации по `manifest_file`. В общий JSON-диспетчер не включается.
 - `de_request_parser.py` — получение JSON из `_output` репозитория Editor и проверка соответствия файлу и сигналу `repository_dispatch`.
 - `de_result_saver.py` — проверка результата, создание отчёта и подготовка GitHub Actions Artifact.
 - `de_gate_closer.py` — после успешной загрузки Artifact атомарно сохраняет отчёт и подготовленные файлы в репозитории Editor и удаляет обработанный JSON из `_output`.
@@ -105,7 +105,7 @@ Publication не является режимом JSON-очереди и не о�
 3. `discussions_publish_dispatcher.py` проверяет подготовленные файлы. Черновики с `published: false` остаются в `prepublish`.
 4. Файл с `published: true`, корректными метаданными и наступившей датой переносится в `_input/`, затем в `_output/`.
 5. В сайт отправляется `repository_dispatch` типа `editor-notify` с полями `manifest_file` и `teacher`.
-6. Workflow сайта запускает `de_editor_publish_comment.py`, который проверяет манифест, публикует изменение комментария и переносит файл в `_discussions/editor/published/`.
+6. Workflow сайта запускает `de_publication_publish_comment.py`, который проверяет манифест, публикует изменение комментария и переносит файл в `_discussions/editor/published/`.
 7. После успешной публикации файл удаляется из `_output/`; очередь продолжает обработку.
 
 Публикационный workflow сохраняет отдельную точку входа, поскольку получает `manifest_file`, а не JSON-запрос с `group` и `mode`.
