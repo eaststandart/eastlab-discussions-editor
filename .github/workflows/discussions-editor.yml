@@ -14,8 +14,6 @@ on:
   push:
     paths:
       - "_input/request-*.json"
-      - "_input/**.md"
-      - "_discussions/prepublish/**"
 
   schedule:
     - cron: "37 1 * * *"
