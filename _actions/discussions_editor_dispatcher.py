@@ -35,14 +35,14 @@ EVENT_TYPE = "editor-notify"
 CHECK_INTERVAL_SECONDS = 60
 MAX_OUTPUT_WAIT_SECONDS = 3600
 REQUEST_PATTERN = re.compile(
-    r"^request-(replacer|editor)-(preview|replace|build-map|read-comment|format)-"
+    r"^request-(replacer|editor)-(preview|replace|mapper|read-comment|format)-"
     r"(?:(\d+)-)?(?:(\d+)-)?(\d+)-([A-Za-z0-9-]+)\.json$"
 )
 
 MODE_GROUPS = {
     "preview": "replacer",
     "replace": "replacer",
-    "build-map": "replacer",
+    "mapper": "replacer",
     "read-comment": "editor",
     "format": "editor",
 }
@@ -146,18 +146,18 @@ def load_request(filename, filename_timestamp):
             raise DispatcherError(
                 f"{path}: для read-comment обязательны номер Discussion и ID комментария."
             )
+    elif mode == "mapper":
+        expected_identifiers = (
+            [str(parameters["discussion_number"])]
+            if parameters.get("discussion_number") not in (None, "")
+            else []
+        )
     elif group == "replacer":
         expected_identifiers = [
             str(parameters[key])
             for key in ("discussion_number", "comment_id")
             if parameters.get(key) not in (None, "")
         ]
-    elif mode == "build-map":
-        expected_identifiers = (
-            [str(parameters["discussion_number"])]
-            if parameters.get("discussion_number") not in (None, "")
-            else []
-        )
     elif mode == "format":
         scope = parameters.get("scope", "targets")
         if scope not in ("targets", "custom"):
