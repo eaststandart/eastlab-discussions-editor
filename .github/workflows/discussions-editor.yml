@@ -15,7 +15,7 @@ on:
     paths:
       - "_input/request-*.json"
       - "_input/**.md"
-      - "_discussions/editor/prepublish/**"
+      - "_discussions/prepublish/**"
 
   schedule:
     - cron: "37 1 * * *"

@@ -100,12 +100,12 @@ _actions/discussions_editor/
 
 Publication не является режимом JSON-очереди и не основано на результате Editor / format. Это самостоятельный поток со своими параметрами, который работает через манифест.
 
-1. Веб-интерфейс сохраняет параметры подготовленного файла в `_discussions/editor/prepublish/`.
+1. Веб-интерфейс сохраняет параметры подготовленного файла в `_discussions/prepublish/`.
 2. В Front Matter используются поля в согласованном порядке: `publish_as_bot`, `discussion_number`, `discussion_comment`, `date`, `timestamp`, `published`, `teacher`, `resource`.
 3. `discussions_publish_dispatcher.py` проверяет подготовленные файлы. Черновики с `published: false` остаются в `prepublish`.
 4. Файл с `published: true`, корректными метаданными и наступившей датой переносится в `_input/`, затем в `_output/`.
 5. В сайт отправляется `repository_dispatch` типа `editor-notify` с полями `manifest_file` и `teacher`.
-6. Workflow сайта запускает `de_publication_publish_comment.py`, который проверяет манифест, публикует изменение комментария и переносит файл в `_discussions/editor/published/`.
+6. Workflow сайта запускает `de_publication_publish_comment.py`, который проверяет манифест, публикует изменение комментария и переносит файл в `_discussions/published/`.
 7. После успешной публикации файл удаляется из `_output/`; очередь продолжает обработку.
 
 Публикационный workflow сохраняет отдельную точку входа, поскольку получает `manifest_file`, а не JSON-запрос с `group` и `mode`.
@@ -116,12 +116,12 @@ Publication не является режимом JSON-очереди и не о�
 
 - `_input/` — новые JSON-запросы и переданные в очередь манифесты публикации.
 - `_output/` — один обрабатываемый запрос или манифест.
-- `_discussions/editor/prepublish/` — подготовленные файлы до публикации.
-- `_discussions/editor/published/` — файлы после публикации.
-- `_discussions/editor/` — отчёты Editor.
+- `_discussions/prepublish/` — подготовленные файлы до публикации.
+- `_discussions/published/` — файлы после публикации.
+- `_discussions/report/` — отчёты всех направлений и режимов.
 - `_data/` — настройки преподавателей.
 
-Каталогов верхнего уровня `_prepublish/` и `_published/` в актуальной структуре нет. Используются именно `_discussions/editor/prepublish/` и `_discussions/editor/published/`.
+Подготовленные файлы, опубликованные файлы и отчёты хранятся непосредственно в трёх каталогах `_discussions/prepublish/`, `_discussions/published/` и `_discussions/report/`.
 
 ### 6.2. JSON-запросы
 
@@ -142,7 +142,7 @@ request-{group}-{mode}-{identifiers?}{timestamp}-{teacher}.json
 
 ### 6.3. Результаты JSON-операций
 
-Результаты сохраняются в `_discussions/{group}/`. Имя строится из группы, режима, заданных идентификаторов, timestamp и teacher.
+Отчёты всех JSON-режимов сохраняются в `_discussions/report/`. Имя строится из группы, режима, заданных идентификаторов, timestamp и teacher.
 
 Фиксированные имена внутренних файлов результата операции:
 

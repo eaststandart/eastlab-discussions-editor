@@ -7,7 +7,7 @@ import re
 import shutil
 from pathlib import Path
 
-PREPUBLISH_DIR = Path("_discussions/editor/prepublish")
+PREPUBLISH_DIR = Path("_discussions/prepublish")
 INPUT_DIR = Path("_input")
 MANIFEST_RE = re.compile(r"^discussion-(\d+)-(\d+)-([A-Za-z0-9-]+)\.md$")
 

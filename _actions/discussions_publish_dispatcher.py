@@ -172,7 +172,7 @@ def run_publish_queue():
         moved = process_prepublication()
         if moved:
             commit_and_push(
-                ["_discussions/editor/prepublish", "_input"],
+                ["_discussions/prepublish", "_input"],
                 "Передача подготовленных дискуссий в очередь публикации",
             )
             if not sync_repository():
