@@ -2251,3 +2251,24 @@ discussions_editor.py
 - Удаление прежнего `de_comment_map_builder.py`: `8a2bc5d96aaffe3ee9fcf23abf6aca98ed3221de`.
 
 **Статус:** структурный перенос Utility выполнен и файлы проверены на GitHub. Синтаксические проверки, тесты и GitHub Actions не запускались. Следующий этап — отдельное разделение Replacer на preview и replace.
+
+### 14.8.119. Разделение Replacer на preview и replace
+
+31.12.2026 выполнен следующий этап структурной перестройки модулей на стороне сайта.
+
+- Создан самостоятельный модуль `_actions/discussions_editor/de_replacer_preview.py` с точкой входа `run_preview()`.
+- Создан самостоятельный модуль `_actions/discussions_editor/de_replacer_replace.py` с точкой входа `run_replace()`.
+- Существующая реализация Replacer перенесена в оба независимых модуля. Общий код между ними не выносился; отдельный общий модуль не создавался.
+- Общий диспетчер `discussions_editor.py` напрямую направляет режим `preview` в `de_replacer_preview.run_preview()`, а режим `replace` — в `de_replacer_replace.run_replace()`.
+- Обработка ошибок каждого режима привязана к соответствующему модулю.
+- Прежний `de_replacer.py` удалён.
+- Имена режимов, параметры запросов, имя и формат отчёта, метаданные результата, пути сохранения и правила проверки очереди не менялись.
+- `de_request_parser.py`, `de_result_saver.py` и `de_gate_closer.py` не изменялись.
+
+Коммиты репозитория сайта:
+- Создание `de_replacer_preview.py`: `7ca2d927e792d74a45364df8ce691eaba6e3b200`.
+- Создание `de_replacer_replace.py`: `9af53b6966349934774c0d4a0498f27aa7fa5f48`.
+- Переключение общего диспетчера: `543922357be106f7f60e326cc029d39f70d9c1d1`.
+- Удаление прежнего `de_replacer.py`: `f868ae669f8fb9faa87428af208b71c3555d6139`.
+
+**Статус:** структурное разделение Replacer выполнено, файлы и маршрутизация проверены на GitHub. Синтаксические проверки, тесты и GitHub Actions не запускались.
