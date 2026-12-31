@@ -1,0 +1,11 @@
+{
+  "timestamp": 1798731771,
+  "teacher": "eaststandart",
+  "group": "replacer",
+  "mode": "preview",
+  "parameters": {
+    "search_text": "#eastlab-bezin-ilya",
+    "replacement_text": "#eastlab-bezin",
+    "text_mode": "string"
+  }
+}
