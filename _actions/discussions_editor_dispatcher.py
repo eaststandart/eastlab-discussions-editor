@@ -35,7 +35,7 @@ EVENT_TYPE = "editor-notify"
 CHECK_INTERVAL_SECONDS = 60
 MAX_OUTPUT_WAIT_SECONDS = 3600
 REQUEST_PATTERN = re.compile(
-    r"^request-(replacer|utility|editor)-(preview|replace|build-map|read-comment|format|publish)-"
+    r"^request-(replacer|utility|editor)-(preview|replace|build-map|read-comment|format)-"
     r"(?:(\d+)-)?(?:(\d+)-)?(\d+)-([A-Za-z0-9-]+)\.json$"
 )
 
@@ -43,9 +43,8 @@ MODE_GROUPS = {
     "preview": "replacer",
     "replace": "replacer",
     "build-map": "utility",
-    "read-comment": "replacer",
+    "read-comment": "editor",
     "format": "editor",
-    "publish": "editor",
 }
 
 
