@@ -292,7 +292,7 @@ CSS размещается только в файле stylesheet. Inline-сти�
 - Editor / format: `cf8a4e536e0c1051c1b97d6a9eb34a9497d70795`, `7d5123d825a99d07f4f4401a9376721d1013c094`, `ed19c453887b7ead9bc2ce36c44ef69a2f458909`, `a328f6eb1df70252a426171278a9d53d2fd12cdc`.
 - Editor / read-comment: `f8455d67c55ca89a809ecdc29e5e1ae5d0b83be5`, `615ac010cdde690a8475fd55f9a26964e6e7f86e`, `a0cbd041f3fe4b38cc5b08d7e2fb8a18fef4aa84`, `68d4384c204711120d958538167a6f853866be7d`.
 - Editor / publish: `87c9bdb290370db1892f3877a34ea6a353960b2f`, `3e570f7dc4eed4791a8838e00a3a2c2f71279122`, `6b952955a76263089bf9c1ebe662345b59d26df5`.
-- Исправления Utility и запрета JSON publish: `72b56f6e6a365ee69449b6e9b7011154c57523a2`, `bd4db32650993783dc4664efe1500aeb05d2f43e`, `7402b99824c84169f1ae2a64e7be4f9f8cb5831785`.
+- Исправления Utility и запрета JSON publish: `72b56f6e6a365ee69449b6e9b7011154c57523a2`, `bd4db32650993783dc4664efe1500aeb05d2f43e`, `7402b99824c84169f1ae2a64e7be9f8cb5831785`.
 
 Репозиторий очереди `eaststandart/eastlab-discussions-editor`:
 
