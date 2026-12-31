@@ -1,0 +1,10 @@
+{
+  "timestamp": 1798706226,
+  "teacher": "eaststandart",
+  "group": "utility",
+  "mode": "build-map",
+  "parameters": {
+    "text_mode": "multiline",
+    "search_text": "/>\n<img"
+  }
+}
