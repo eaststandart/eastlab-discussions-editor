@@ -54,7 +54,7 @@ jobs:
           MY_FINE_TOKEN: ${{ secrets.MY_FINE_TOKEN }}
         run: python _actions/discussions_editor_dispatcher.py
 
-      - name: Run Discussions Editor Publication Queue
+      - name: Run Discussions Editor Publication
         env:
           MY_FINE_TOKEN: ${{ secrets.MY_FINE_TOKEN }}
         run: python _actions/discussions_publish_dispatcher.py
