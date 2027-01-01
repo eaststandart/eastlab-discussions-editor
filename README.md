@@ -46,7 +46,7 @@ EastLab Discussions Editor — инструмент для работы с GitHu
 ├── 📂 <a href="_output/">_output/</a>            # Очередь активной обработки
 ├── 📂 <a href="_prepublish/">_prepublish/</a>        # Подготовленные файлы до публикации
 ├── 📂 <a href="_published/">_published/</a>         # Архив опубликованных файлов
-├── 📂 <a href="_report/">_report/</a>             # Отчёты выполненных операций
+├── 📂 <a href="_report/">_report/</a>             # Отчёты операций Replacer и Editor
 ├── 📂 <a href="docs/">docs/</a>                # Руководства по работе с Редактором и примеры
 ├── 📄 CHANGELOG.md          # Журнал изменений проекта
 ├── 📄 CONTRIBUTING.md       # Правила участия в разработке
