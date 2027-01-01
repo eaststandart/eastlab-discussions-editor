@@ -75,7 +75,7 @@
 * `_prepublish/` — подготовленные Markdown-файлы до публикации.
 * `_published/` — архивные файлы после публикации.
 * `_discussions/view/` — файлы просмотра опубликованных комментариев.
-* `_report/` — отчёты Replacer, Editor и других операций.
+* `_report/` — отчёты JSON-операций Replacer и Editor.
 * `_data/` — настройки преподавателей.
 
 Удаление через Service затрагивает только файлы текущего преподавателя в `_report/`, `_published/` и `_prepublish/`. Файлы в `_discussions/view/`, `_input/` и `_output/` через Service не удаляются.
