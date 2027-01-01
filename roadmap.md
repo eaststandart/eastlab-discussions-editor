@@ -275,7 +275,7 @@ CSS размещается только в файле stylesheet. Inline-сти�
 1. **README.md — выполнено**
    - Обновлён корневой `README.md` репозитория Discussions Editor: кратко описаны назначение, структура и взаимодействие двух репозиториев.
    - Созданы подробные README для серверных модулей `_actions/discussions_editor/` и клиентских модулей `assets/js/discussions-editor/` на стороне сайта.
-   - Обновлены общие README каталогов workflow, includes, pages, CSS и JS, чтобы они учитывали компоненты Discussions Editor.
+   - Обновлён корневой README сайта и общие README каталогов workflow, includes, pages, CSS и JS, чтобы они учитывали компоненты Discussions Editor.
    - Документация охватывает как отдельный репозиторий Editor, так и относящиеся к нему компоненты сайта.
 
 2. **Основные документы проекта**
