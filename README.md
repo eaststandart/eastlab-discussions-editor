@@ -1,7 +1,9 @@
 [![Редактор дискуссий](https://img.shields.io/badge/EastLab-Discussions_Editor-blue.svg?style=flat-square)](https://eaststandart.github.io/discussions-editor/)
 [![GitHub Discussions](https://img.shields.io/badge/Дискуссии-GitHub-red.svg?style=flat-square&logo=github)](https://github.com/eaststandart/eaststandart.github.io/discussions/)
+[![Журнал изменений](https://img.shields.io/badge/История-Changelog-orange.svg?style=flat-square)](CHANGELOG.md)
+[![Планы развития](https://img.shields.io/badge/Планы-Roadmap-yellow.svg?style=flat-square)](ROADMAP.md)
+[![Лицензия проекта](https://img.shields.io/github/license/eaststandart/eastlab-discussions-editor?label=Лицензия&style=flat-square&color=teal)](LICENSE)
 [![Техническая документация](https://img.shields.io/badge/Документация-README-green.svg?style=flat-square)](https://github.com/eaststandart/eaststandart.github.io/tree/main/_actions/discussions_editor)
-[![Дорожная карта](https://img.shields.io/badge/Планы-Roadmap-yellow.svg?style=flat-square)](roadmap.md)
 
 <h1 align="center">
     Редактор дискуссий
