@@ -11,7 +11,7 @@ name: EastLab Discussions Publication
 on:
   push:
     paths:
-      - "_discussions/prepublish/**"
+      - "_prepublish/**"
 
   workflow_dispatch:
 
