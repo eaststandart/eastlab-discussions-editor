@@ -1,5 +1,6 @@
 ---
 publish_as_bot: false
+title: "Фигурки роботов из доступных материалов"
 discussion_number: 19
 discussion_comment: 20931923
 date: 2027-01-01
