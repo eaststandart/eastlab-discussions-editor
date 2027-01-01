@@ -69,9 +69,9 @@ EastLab Discussions Editor — инструмент для работы с GitHu
 
 ### Назначение подсистем
 
-* **[Диспетчеры и обработка запросов](https://github.com/eaststandart/eastlab-discussions-editor/tree/main/_actions)** — `discussions_editor_dispatcher.py` последовательно выбирает самый ранний JSON-запрос, переносит его в `_output/` и отправляет сигнал сайту. `discussions_processor.py` проверяет подготовленные файлы, а `discussions_analyzer.py` выбирает готовый к публикации файл.
-* **[Отдельный диспетчер публикации](https://github.com/eaststandart/eastlab-discussions-editor/blob/main/_actions/discussions_publish_dispatcher.py)** — `discussions_publish_dispatcher.py` управляет очередью подготовленных файлов и передаёт их в отдельный поток Publication.
-* **[Настройки преподавателей](https://github.com/eaststandart/eastlab-discussions-editor/tree/main/_data)** — YAML-файлы с параметрами обработки и публикации для каждого преподавателя.
+* **📂 [Сценарии автоматизации](.github/workflows/README.md)** — `discussions-editor.yml` запускает диспетчер JSON-запросов и отдельную очередь Publication; `discussions-publication.yml` запускает обработку подготовленных файлов.
+* **📂 [Управляющие скрипты Python](_actions/README.md)** — `discussions_editor_dispatcher.py` управляет очередью JSON-запросов, `discussions_processor.py` и `discussions_analyzer.py` подготавливают и выбирают манифесты, `discussions_publish_dispatcher.py` управляет очередью Publication.
+* **📂 [Конфигурация преподавателей](_data/)** — YAML-файлы с параметрами обработки и публикации для каждого преподавателя.
 
 ## ЧАСТЬ 2: Клиентский интерфейс и выполнение операций (`eaststandart.github.io`)
 
