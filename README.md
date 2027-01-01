@@ -41,7 +41,7 @@ EastLab Discussions Editor — инструмент для работы с GitHu
 ├── 📂 <a href=".github/workflows/">.github/workflows/</a>  # Сценарии обработки запросов и публикации
 ├── 📂 <a href="_actions/">_actions/</a>           # Диспетчеры очередей и анализаторы файлов
 ├── 📂 <a href="_data/">_data/</a>              # Настройки преподавателей
-├── 📂 <a href="_discussions/view/">_discussions/view/</a> # Файлы просмотра опубликованных комментариев
+├── 📂 _discussions/view/                  # Файлы просмотра, создаваемые после публикации
 ├── 📂 <a href="_input/">_input/</a>             # Входящие JSON-запросы и файлы публикации
 ├── 📂 <a href="_output/">_output/</a>            # Очередь активной обработки
 ├── 📂 <a href="_prepublish/">_prepublish/</a>        # Подготовленные файлы до публикации
