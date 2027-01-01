@@ -9,7 +9,7 @@
 └── .github/
     └── workflows/
         ├── README.md                     # Описание автоматизации
-        ├── discussions-editor.yml        # JSON-очередь и последующий запуск Publication
+        ├── discussions-editor.yml        # JSON-очередь и последующий запуск публикации
         └── discussions-publication.yml   # Отдельный запуск очереди публикации
 ~~~
 
@@ -34,7 +34,7 @@ Workflow запускает диспетчер JSON-запросов, а пос�
 
 ### discussions-publication.yml
 
-Workflow запускает очередь Publication при изменении подготовленных файлов.
+Workflow запускает очередь публикации при изменении подготовленных файлов.
 
 - **События запуска:** push изменений в `_prepublish/**` и ручной запуск через `workflow_dispatch`.
 - **Среда выполнения:** Ubuntu, Python 3.10; устанавливается библиотека `requests`.
