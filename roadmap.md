@@ -40,13 +40,18 @@
 ```text
 _actions/discussions_editor/
 ├── discussions_editor.py
-├── de_replacer_comment_map_builder.py
-├── de_replacer_preview.py
-├── de_replacer_replace.py
-├── de_editor_format_comment.py
-├── de_editor_format_markdown.py
-├── de_editor_read_comment.py
-├── de_publication_publish_comment.py
+├── der_mapper.py
+├── der_mapper_report.py
+├── der_preview.py
+├── der_preview_report.py
+├── der_replace.py
+├── der_replace_report.py
+├── dee_read_comment.py
+├── dee_format_comment.py
+├── dee_format_files.py
+├── dee_format_report.py
+├── dee_format_markdown.py
+├── dep_publish_comment.py
 ├── de_request_parser.py
 ├── de_result_saver.py
 └── de_gate_closer.py
@@ -55,13 +60,18 @@ _actions/discussions_editor/
 Назначение модулей:
 
 - `discussions_editor.py` — единственный общий диспетчер JSON-запросов сайта. Напрямую вызывает рабочий модуль выбранной операции, затем передаёт результат в модуль сохранения.
-- `de_replacer_comment_map_builder.py` — операция Replacer / mapper.
-- `de_replacer_preview.py` — самостоятельная операция Replacer / preview.
-- `de_replacer_replace.py` — самостоятельная операция Replacer / replace. Общий модуль Replacer не создаётся; допустимо дублирование кода между двумя операциями.
-- `de_editor_format_comment.py` — управляющая часть Editor / format: настройки преподавателя, цели и исключения, подготовленные файлы, Front Matter, статистика и отчёт.
-- `de_editor_format_markdown.py` — техническая часть Editor / format: получение Discussions и комментариев через GraphQL, выборка, обработка Markdown, изображений и видеоссылок, сравнение и обновление.
-- `de_editor_read_comment.py` — самостоятельная операция Editor / read-comment: проверка параметров, GraphQL-чтение комментария и метаданных, формирование результата.
-- `de_publication_publish_comment.py` — точка входа отдельного направления Publication: workflow публикации по `manifest_file`. В общий JSON-диспетчер не включается.
+- `der_mapper.py` — сбор данных и построение карты совпадений Replacer / mapper.
+- `der_mapper_report.py` — формирование Markdown-отчёта Mapper по собранным результатам.
+- `der_preview.py` — самостоятельная операция Replacer / preview: проверка совпадений без изменения Discussions.
+- `der_preview_report.py` — формирование отчёта Preview.
+- `der_replace.py` — самостоятельная операция Replacer / replace: выполнение замены и повторная проверка результата.
+- `der_replace_report.py` — формирование отчёта Replace. Модуль самостоятельный; общий модуль отчётов Preview и Replace не создаётся.
+- `dee_read_comment.py` — самостоятельная операция Editor / read-comment: проверка параметров, GraphQL-чтение комментария и метаданных, формирование результата.
+- `dee_format_comment.py` — управляющая часть Editor / format: проверка параметров и настроек преподавателя, выбор целей и исключений, запуск форматтера и координация файлового и отчётного модулей.
+- `dee_format_files.py` — загрузка, создание и обновление подготовленных файлов, включая обновление Front Matter.
+- `dee_format_report.py` — перевод журнала форматтера и формирование отчёта Editor Format.
+- `dee_format_markdown.py` — техническая часть Editor / format: получение Discussions и комментариев через GraphQL, выборка и обработка Markdown, изображений и видеоссылок.
+- `dep_publish_comment.py` — точка входа отдельного направления Publication: workflow публикации по `manifest_file`. В общий JSON-диспетчер не включается.
 - `de_request_parser.py` — получение JSON из `_output` репозитория Editor и проверка соответствия файлу и сигналу `repository_dispatch`.
 - `de_result_saver.py` — проверка результата, создание отчёта и подготовка GitHub Actions Artifact.
 - `de_gate_closer.py` — после успешной загрузки Artifact атомарно сохраняет отчёт и подготовленные файлы в репозитории Editor и удаляет обработанный JSON из `_output`.
