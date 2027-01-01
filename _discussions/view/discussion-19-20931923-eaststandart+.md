@@ -28,25 +28,13 @@ _Создана **подвеска-брелок в виде фигурки ро�
 ![фигурки роботов – идеи проектов-1782381980069-2026-06-25|359](https://github.com/user-attachments/assets/5864e14b-d680-4a57-a092-663ac2c02f95)
 ![фигурки роботов – идеи проектов-1782381992681-2026-06-25|359](https://github.com/user-attachments/assets/df111a6f-ccb6-40aa-83ab-810ec506786b)
 
-
 <!-- discussions:video:start / details -->
 #### Смотреть видео-материалы 👀
 <video src="https://github.com/user-attachments/assets/afea9428-3b01-4a27-9831-4d0d40fe9c07" controls preload="metadata" style="width: 100%; max-width: 359px; max-height: auto; border-radius: 6px;"></video>
 <video src="https://github.com/user-attachments/assets/afea9428-3b01-4a27-9831-4d0d40fe9c07" controls preload="metadata" style="width: 100%; max-width: 359px; max-height: auto; border-radius: 6px;"></video>
 <!-- discussions:video:end -->
 
-<!-- discussions:video:start-->
-<details>
-  <summary>Смотреть видео-материалы 👀</summary>
-  <p></p>
-   <video src="https://github.com/user-attachments/assets/afea9428-3b01-4a27-9831-4d0d40fe9c07" controls preload="metadata" style="width: 100%; max-width: 359px; max-height: auto; border-radius: 6px;"></video>
-   <video src="https://github.com/user-attachments/assets/afea9428-3b01-4a27-9831-4d0d40fe9c07" controls preload="metadata" style="width: 100%; max-width: 359px; max-height: auto; border-radius: 6px;"></video>
-</details>
-<!-- discussions:video:end -->
-
 💬 **Как вам такой робот?** Делитесь своим мнением в комментариях и выкладывайте фотографии своих поделок!
 
 👨🏻‍🎓 **Автор:** EastLab @eaststandart
 🏢 **Место:** Детско-юношеский инженерный клуб, г. Владивосток
-
-
