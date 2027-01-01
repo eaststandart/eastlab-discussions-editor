@@ -3,7 +3,6 @@
 [![Журнал изменений](https://img.shields.io/badge/История-Changelog-orange.svg?style=flat-square)](CHANGELOG.md)
 [![Планы развития](https://img.shields.io/badge/Планы-Roadmap-yellow.svg?style=flat-square)](ROADMAP.md)
 [![Лицензия проекта](https://img.shields.io/github/license/eaststandart/eastlab-discussions-editor?label=Лицензия&style=flat-square&color=teal)](LICENSE)
-[![Техническая документация](https://img.shields.io/badge/Документация-README-green.svg?style=flat-square)](https://github.com/eaststandart/eaststandart.github.io/tree/main/_actions/discussions_editor)
 
 <h1 align="center">
     Редактор дискуссий
@@ -74,8 +73,6 @@ EastLab Discussions Editor — инструмент для работы с GitHu
 * **[Отдельный диспетчер публикации](https://github.com/eaststandart/eastlab-discussions-editor/blob/main/_actions/discussions_publish_dispatcher.py)** — `discussions_publish_dispatcher.py` управляет очередью подготовленных файлов и передаёт их в отдельный поток Publication.
 * **[Настройки преподавателей](https://github.com/eaststandart/eastlab-discussions-editor/tree/main/_data)** — YAML-файлы с параметрами обработки и публикации для каждого преподавателя.
 
-Подробная спецификация серверных модулей сайта приведена в [README подсистемы Discussions Editor](https://github.com/eaststandart/eaststandart.github.io/blob/main/_actions/discussions_editor/README.md).
-
 ## ЧАСТЬ 2: Веб-интерфейс и выполнение операций (`eaststandart.github.io`)
 
 В этой части описаны компоненты Редактора, которые находятся в основном репозитории сайта. Они отвечают за отображение веб-интерфейса, авторизацию пользователя, формирование запросов и выполнение операций с GitHub Discussions.
@@ -121,6 +118,3 @@ EastLab Discussions Editor — инструмент для работы с GitHu
 
 Мы открыты для сотрудничества и приветствуем участие в развитии Редактора дискуссий. Правила разработки, технические требования и порядок внесения изменений описаны в файле [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Документация и правила работы
-
-Техническая архитектура, структура модулей, параметры режимов, взаимодействие репозиториев, настройки преподавателей и подтверждённые решения проекта описаны в [технической дорожной карте](roadmap.md). Пользовательские инструкции и примеры работы собраны в каталоге [docs/](docs/README.md). Краткие описания отдельных подсистем приведены в локальных README соответствующих каталогов.
