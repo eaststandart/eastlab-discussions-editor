@@ -1,11 +1,11 @@
-[![Редактор работает](https://img.shields.io/badge/EastLab-Discussions_Editor-blue.svg?style=flat-square)](https://eaststandart.github.io/discussions-editor/)
+[![Редактор работает](https://img.shields.io/badge/Система-работает-success.svg?style=flat-square)](https://eaststandart.github.io/discussions-editor/)
 [![Дискуссии активны](https://img.shields.io/badge/Дискуссии-активны-red.svg?style=flat-square&logo=github)](https://github.com/eaststandart/eaststandart.github.io/discussions/)
 [![Журнал изменений](https://img.shields.io/badge/История-Changelog-orange.svg?style=flat-square)](CHANGELOG.md)
 [![Планы развития](https://img.shields.io/badge/Планы-Roadmap-yellow.svg?style=flat-square)](ROADMAP.md)
 [![Лицензия проекта](https://img.shields.io/github/license/eaststandart/eastlab-discussions-editor?label=Лицензия&style=flat-square&color=teal)](LICENSE)
 
 <h1 align="center">
-    Редактор дискуссий
+    ✒️ Редактор дискуссий
 </h1>
 
 <p align="center">
@@ -34,7 +34,7 @@
 
 В этой части описаны компоненты Редактора дискуссий, которые находятся в отдельном репозитории. Они отвечают за хранение запросов и рабочих файлов, настройки преподавателей, последовательную обработку очередей, подготовку материалов к публикации и передачу их основному сайту.
 
-### Структура репозитория
+### 📂 Структура репозитория
 
 <pre>
 [eastlab-discussions-editor]
@@ -70,9 +70,9 @@
 
 ### Назначение подсистем
 
-* **[Сценарии автоматизации](.github/workflows/README.md)** — Workflow `discussions-editor.yml` запускает обработку JSON-запросов, а затем диспетчер Publication; workflow `discussions-publication.yml` запускает очередь Publication при изменении файлов в `_prepublish/` или вручную.
-* **[Управляющие скрипты Python](_actions/README.md)** — `discussions_editor_dispatcher.py` управляет очередью JSON-запросов; `discussions_processor.py` передаёт готовые манифесты в очередь; `discussions_analyzer.py` выбирает готовый манифест; `discussions_publish_dispatcher.py` управляет очередью Publication.
-* **[Конфигурация преподавателей](_data/)** — YAML-файлы с индивидуальными настройками Editor / format: целями и исключениями для обработки комментариев.
+*   **📂 [Сценарии автоматизации](.github/workflows/README.md)** — Workflow `discussions-editor.yml` запускает обработку JSON-запросов, а затем диспетчер Publication; workflow `discussions-publication.yml` запускает очередь Publication при изменении файлов в `_prepublish/` или вручную.
+*   **📂 [Управляющие скрипты Python](_actions/README.md)** — `discussions_editor_dispatcher.py` управляет очередью JSON-запросов; `discussions_processor.py` передаёт готовые манифесты в очередь; `discussions_analyzer.py` выбирает готовый манифест; `discussions_publish_dispatcher.py` управляет очередью Publication.
+*   **📂 [Конфигурация преподавателей](_data/)** — YAML-файлы с индивидуальными настройками Editor / format: целями и исключениями для обработки комментариев.
 
 ## ЧАСТЬ 2: Клиентский интерфейс и выполнение операций (`eaststandart.github.io`)
 
@@ -82,19 +82,13 @@
 
 <pre>
 [eaststandart.github.io]
-├── 📂 .github/workflows/
-│   └── <a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/.github/workflows/discussions-editor.yml">discussions-editor.yml</a>  # Приём сигналов и запуск операций
-├── 📂 _actions/
-│   └── <a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/_actions/discussions_editor">discussions_editor/</a>       # Python-обработчики GitHub Discussions
-├── 📂 _includes/
-│   └── <a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_includes/discussions-editor.liquid">discussions-editor.liquid</a> # Шаблон интерфейса Редактора
-├── 📂 _pages/
-│   └── <a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_pages/discussions-editor.md">discussions-editor.md</a>    # Веб-страница Редактора
+├── 📂 .github/workflows/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/.github/workflows/discussions-editor.yml">discussions-editor.yml</a>  # Модуль приёма сигналов и запуска операций
+├── 📂 _actions/<a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/_actions/discussions_editor">discussions_editor/</a>       # Python-обработчики GitHub Discussions
+├── 📂 _includes/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_includes/discussions-editor.liquid">discussions-editor.liquid</a> # Модуль шаблона интерфейса Редактора
+├── 📂 _pages/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_pages/discussions-editor.md">discussions-editor.md</a>    # Веб-страница Редактора дискуссий
 └── 📂 assets/
-    ├── 📂 css/
-    │   └── <a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/css/discussions-editor.css">discussions-editor.css</a> # Стили веб-страницы
-    └── 📂 js/
-        └── <a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/assets/js/discussions-editor">discussions-editor/</a>      # Клиентские JavaScript-модули
+    ├── 📂 css/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/css/discussions-editor.css">discussions-editor.css</a> # Модуль стилей веб-страницы Редактора
+    └── 📂 js/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/js/discussions-editor/README.md">discussions-editor/</a>  # Каталог клиентских JavaScript-модулей
 </pre>
 
 ### Автоматизация и конвейеры (GitHub Actions)
@@ -105,11 +99,11 @@
 
 ### Автономные подсистемы фронтенда и бэкенда
 
-* **[Клиентские Java-скрипты](https://github.com/eaststandart/eaststandart.github.io/tree/main/assets/js/discussions-editor) (`assets/js/discussions-editor/`)**
+*   **📂 [Клиентские JavaScript-модули](https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/js/discussions-editor/README.md) (`assets/js/discussions-editor/`)**
   * **Описание:** Набор JavaScript-модулей. Обеспечивает авторизацию преподавателя, выбор направления и режима работы, построение форм, отправку JSON-запросов, прямые файловые действия, загрузку и редактирование подготовленных Markdown-файлов.
   * *Подробное описание подключаемых JS-файлов находится в локальном README внутри этой папки.*
 
-* **[Серверные Python-модули](https://github.com/eaststandart/eaststandart.github.io/tree/main/_actions/discussions_editor) (`_actions/discussions_editor/`)**
+*   **📂 [Серверные Python-модули](https://github.com/eaststandart/eaststandart.github.io/blob/main/_actions/discussions_editor/README.md) (`_actions/discussions_editor/`)**
   * **Описание:** Серверная подсистема на Python. Общий диспетчер напрямую вызывает рабочий модуль выбранной операции Replacer или Editor. Вспомогательные модули обеспечивают проверку запроса, доступ к GitHub REST и GraphQL API, подготовку отчёта и Artifact, сохранение результата и закрытие файлового шлюза. Publication выполняется отдельной точкой входа.
   * *Подробное описание логики обработки и работы модулей находится в локальном README внутри этой папки.*
 
@@ -124,18 +118,18 @@
 * **`discussions-editor.css` (Модуль стилей веб-страницы Редактора дискуссий)**
   * **Назначение:** Оформляет блоки авторизации и формы, поля ввода, статусы, рабочие блоки и элементы управления. Стили ограничены областью интерфейса Редактора.
 
-## Лицензирование и правообладание
+## ⚖️ Лицензирование и правообладание
 
 Все материалы проекта (включая код, инструкции, схемы и примеры), а также права на уникальное наименование проекта защищены.
 
 Полные юридические условия, правила копирования материалов и статус происхождения наименования проекта зафиксированы в документах:
 
-- Лицензия проекта [LICENSE](LICENSE) (CC BY 4.0).
-- Правовая информация и условия использования [TRADEMARKS](TRADEMARKS.md).
+- Лицензия проекта [LICENSE](LICENSE) (CC BY 4.0) 👈
+- Правовая информация и условия использования [TRADEMARKS](TRADEMARKS.md) 👈
 
 Пожалуйста, ознакомьтесь с этими документами перед копированием материалов или использованием имени проекта в своей деятельности.
 
-## Соавторство и вклад в развитие проекта
+## 🤝 Соавторство и вклад в развитие проекта
 
 Мы открыты для сотрудничества и приветствуем участие в проекте! Настройка процесса разработки, технические требования и порядок внесения изменений описаны в файле [CONTRIBUTING.md](CONTRIBUTING.md).
 
