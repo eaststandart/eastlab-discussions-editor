@@ -96,14 +96,32 @@ EastLab Discussions Editor — инструмент для работы с GitHu
         └── <a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/assets/js/discussions-editor">discussions-editor/</a>      # Клиентские JavaScript-модули
 </pre>
 
-### Назначение подсистем
+### Автоматизация и конвейеры (GitHub Actions)
 
-* **[Workflow приёма запросов и публикации](https://github.com/eaststandart/eaststandart.github.io/blob/main/.github/workflows/README.md)** — `discussions-editor.yml` принимает событие `editor-notify`. Для JSON-запросов он запускает общий диспетчер и сохраняет результат как GitHub Actions Artifact; для Publication запускает отдельный модуль публикации по `manifest_file`.
-* **[Серверные Python-модули](https://github.com/eaststandart/eaststandart.github.io/tree/main/_actions/discussions_editor)** — общий диспетчер и специализированные обработчики Replacer, Editor и Publication. Подробное описание находится в локальном [README](https://github.com/eaststandart/eaststandart.github.io/blob/main/_actions/discussions_editor/README.md).
-* **[Клиентские JavaScript-модули](https://github.com/eaststandart/eaststandart.github.io/tree/main/assets/js/discussions-editor)** — авторизация, выбор режимов, формирование запросов, загрузка и редактирование Markdown-файлов. Подробное описание находится в локальном [README](https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/js/discussions-editor/README.md).
-* **`discussions-editor.md` (Страница Редактора)** — подключает шаблон интерфейса и таблицу стилей, а также содержит инструкцию для преподавателей по получению доступа.
-* **`discussions-editor.liquid` (Шаблон интерфейса)** — формирует блок авторизации, выбор режима, параметры операции и область редактирования.
-* **`discussions-editor.css` (Стили интерфейса)** — оформляет элементы авторизации, формы, статусы, рабочие блоки и адаптивное отображение страницы.
+* **`discussions-editor.yml` (Модуль обработки запросов и публикации)**
+    * **Когда запускается:** По внешнему сигналу `editor-notify` (событие `repository_dispatch`) из репозитория Editor.
+    * **Что делает:** Запускает общий диспетчер обработки JSON-запросов или отдельный поток Publication по `manifest_file`.
+
+### Автономные подсистемы фронтенда и бэкенда
+
+* **[Клиентские JavaScript-модули](https://github.com/eaststandart/eaststandart.github.io/tree/main/assets/js/discussions-editor) (`assets/js/discussions-editor/`)**
+    * **Описание:** Изолированная папка со скриптами авторизации, выбора режимов, формирования запросов, загрузки и редактирования Markdown-файлов.
+    * *Подробное описание работы каждого JS-файла находится в локальном README внутри этой папки.*
+
+* **[Серверные Python-модули](https://github.com/eaststandart/eaststandart.github.io/tree/main/_actions/discussions_editor) (`_actions/discussions_editor/`)**
+    * **Описание:** Подсистема общего диспетчера и специализированных обработчиков Replacer, Editor и Publication для выполнения операций с GitHub Discussions.
+    * *Подробное описание логики обработки и работы модулей находится в локальном README внутри этой папки.*
+
+### Системные модули разметки и стилей
+
+* **`discussions-editor.md` (Страница Редактора дискуссий)**
+    * **Назначение:** Определяет страницу Редактора в Jekyll, подключает шаблон интерфейса и индивидуальные стили, а также содержит инструкцию для преподавателей по получению доступа.
+
+* **`discussions-editor.liquid` (Модуль шаблона интерфейса Редактора дискуссий)**
+    * **Назначение:** Формирует блок авторизации, выбор режима, параметры операции и область редактирования.
+
+* **`discussions-editor.css` (Модуль стилей веб-страницы Редактора)**
+    * **Назначение:** Оформляет элементы авторизации, формы, статусы, рабочие блоки и адаптивное отображение страницы.
 
 ## ⚖️ Лицензирование и правообладание
 
