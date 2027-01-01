@@ -41,6 +41,7 @@
 _actions/discussions_editor/
 ├── discussions_editor.py
 ├── der_mapper.py
+├── der_mapper_data.py
 ├── der_mapper_report.py
 ├── der_preview.py
 ├── der_preview_report.py
@@ -49,6 +50,7 @@ _actions/discussions_editor/
 ├── dee_read_comment.py
 ├── dee_format_comment.py
 ├── dee_format_files.py
+├── dee_format_getdata.py
 ├── dee_format_report.py
 ├── dee_format_markdown.py
 ├── dep_publish_comment.py
@@ -60,17 +62,19 @@ _actions/discussions_editor/
 Назначение модулей:
 
 - `discussions_editor.py` — единственный общий диспетчер JSON-запросов сайта. Напрямую вызывает рабочий модуль выбранной операции, затем передаёт результат в модуль сохранения.
-- `der_mapper.py` — сбор данных и построение карты совпадений Replacer / mapper.
+- `der_mapper.py` — проверка параметров, поиск совпадений и построение карты Replacer / mapper.
+- `der_mapper_data.py` — получение данных GitHub Discussions для Mapper: дискуссий, комментариев и ответов.
 - `der_mapper_report.py` — формирование Markdown-отчёта Mapper по собранным результатам.
-- `der_preview.py` — самостоятельная операция Replacer / preview: проверка совпадений без изменения Discussions.
+- `der_preview.py` — самостоятельная read-only операция Replacer / preview: проверка совпадений без мутаций Discussions.
 - `der_preview_report.py` — формирование отчёта Preview.
 - `der_replace.py` — самостоятельная операция Replacer / replace: выполнение замены и повторная проверка результата.
 - `der_replace_report.py` — формирование отчёта Replace. Модуль самостоятельный; общий модуль отчётов Preview и Replace не создаётся.
 - `dee_read_comment.py` — самостоятельная операция Editor / read-comment: проверка параметров, GraphQL-чтение комментария и метаданных, формирование результата.
 - `dee_format_comment.py` — управляющая часть Editor / format: проверка параметров и настроек преподавателя, выбор целей и исключений, запуск форматтера и координация файлового и отчётного модулей.
-- `dee_format_files.py` — загрузка, создание и обновление подготовленных файлов, включая обновление Front Matter.
+- `dee_format_files.py` — загрузка, создание и обновление подготовленных файлов, включая Front Matter и структуру разделов файла.
 - `dee_format_report.py` — перевод журнала форматтера и формирование отчёта Editor Format.
-- `dee_format_markdown.py` — техническая часть Editor / format: получение Discussions и комментариев через GraphQL, выборка и обработка Markdown, изображений и видеоссылок.
+- `dee_format_getdata.py` — получение данных GitHub Discussions для Editor / format: дискуссий, комментариев и ответов, а также выбор целевых комментариев.
+- `dee_format_markdown.py` — анализ и преобразование содержимого комментариев: Markdown, HTML, изображения, видео и формирование предлагаемого содержимого.
 - `dep_publish_comment.py` — точка входа отдельного направления Publication: workflow публикации по `manifest_file`. В общий JSON-диспетчер не включается.
 - `de_request_parser.py` — получение JSON из `_output` репозитория Editor и проверка соответствия файлу и сигналу `repository_dispatch`.
 - `de_result_saver.py` — проверка результата, создание отчёта и подготовка GitHub Actions Artifact.
@@ -359,3 +363,14 @@ CSS размещается только в файле stylesheet. Inline-сти�
 - В `der_mapper.py` исправлено формирование Front Matter: строка `title` и поле `data` формируются отдельно.
 - Проверка запусков: №215 (mapper до исправления) выявила склеивание `title` и `data`; №216 (preview) завершился успешно, Front Matter корректен, в двух комментариях показана замена без изменения Discussions.
 - Коммиты сайта: `02e487e6f5d8cde033a2d785a1f5aa46837a5f05`, `35c5b39b704856c1cc7f007338d76000080ff44a`, `fa3a238489c1221b01a52cc565b0313751b6d675`, `1a9772af74653e49574c4f1a8f58fb8a435bbba5`, `430a1dfcdc7f0eefeb05f2343418e172f6a6b865`, `0f43afb42dff651e12d3ef78fd1c80c514e46a3b`, `ab4d20147260f65bc14dbe137a302a250485e449`.
+
+
+### 13.10. Разделение получения данных и обработки содержимого
+
+- Replacer / mapper разделён на `der_mapper_data.py` (получение данных GitHub Discussions) и `der_mapper.py` (поиск совпадений и построение карты).
+- Editor / format разделён на `dee_format_getdata.py` (получение и выборка данных), `dee_format_markdown.py` (анализ и преобразование Markdown/HTML, изображений и видео, формирование предлагаемого содержимого) и `dee_format_files.py` (создание и обновление подготовленных файлов, Front Matter и структуры разделов).
+- Логика преобразования содержимого отделена от получения данных, чтобы её можно было независимо адаптировать под разные задачи.
+- В `der_preview.py` удалены функции изменения Discussions и ветви выполнения мутаций. Preview оставлен read-only; Replace сохраняет собственную самостоятельную реализацию.
+- Общий модуль Preview/Replace не создавался.
+- Изменения внесены в `eaststandart/eaststandart.github.io`; итоговый commit: `94580de0a9d47ea20097b522015c014356b2f144`.
+- Синтаксическая и runtime-проверка этого рефакторинга ещё не выполнялась.
