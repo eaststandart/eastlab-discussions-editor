@@ -9,6 +9,9 @@ teacher: eaststandart
 resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/19#discussioncomment-20931923"
 ---
 
+> [!notes]- **Отчет** 
+> ![[../report/editor-format-19-20931923-1798798142-eaststandart|editor-format-19-20931923-1798798142-eaststandart]]
+
 ### Markdown текущий
 
 ```markdown
