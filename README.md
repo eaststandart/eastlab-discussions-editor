@@ -83,12 +83,12 @@
 <pre>
 [eaststandart.github.io]
 ├── 📂 .github/workflows/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/.github/workflows/discussions-editor.yml">discussions-editor.yml</a>    # Модуль приёма сигналов и запуска операций
-├── 📂 _actions/<a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/_actions/discussions_editor">discussions_editor/</a>                # Python-обработчики GitHub Discussions
+├── 📂 _actions/<a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/_actions/discussions_editor">discussions_editor/</a>                # Каталог скриптов обработки GitHub Discussions
 ├── 📂 _includes/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_includes/discussions-editor.liquid">discussions-editor.liquid</a>         # Модуль шаблона интерфейса Редактора
 ├── 📂 _pages/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_pages/discussions-editor.md">discussions-editor.md</a>                # Веб-страница Редактора дискуссий
-└── 📂 assets/                                    
+└── 📂 assets/
     ├── 📂 css/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/css/discussions-editor.css">discussions-editor.css</a>              # Модуль стилей веб-страницы Редактора
-    └── 📂 js/<a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/assets/js/discussions-editor/">discussions-editor/</a>                  # Каталог клиентских JavaScript-модулей
+    └── 📂 js/<a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/assets/js/discussions-editor/">discussions-editor/</a>                  # Каталог скриптов управления интерфейсом
 </pre>
 
 ### Автоматизация и конвейеры (GitHub Actions)
