@@ -28,16 +28,15 @@ _Создана **подвеска-брелок в виде фигурки ро�
 ![фигурки роботов – идеи проектов-1782381980069-2026-06-25|359](https://github.com/user-attachments/assets/5864e14b-d680-4a57-a092-663ac2c02f95)
 ![фигурки роботов – идеи проектов-1782381992681-2026-06-25|359](https://github.com/user-attachments/assets/df111a6f-ccb6-40aa-83ab-810ec506786b)
 
+
+<!-- eastlab:video:start -->
 <details>
-  <summary>Смотреть видео-материалы 👀</summary>
-  <p></p>
-
-  <div>
-
-  [▶ Посмотреть видео](https://github.com/user-attachments/assets/afea9428-3b01-4a27-9831-4d0d40fe9c07)
-
-  </div>
+  <summary>Смотреть видео-материалы</summary>
+  <video controls preload="metadata" width="359">
+    <source src="https://github.com/user-attachments/assets/afea9428-3b01-4a27-9831-4d0d40fe9c07" type="video/webm">
+  </video>
 </details>
+<!-- eastlab:video:end -->
 
 💬 **Как вам такой робот?** Делитесь своим мнением в комментариях и выкладывайте фотографии своих поделок!
 
