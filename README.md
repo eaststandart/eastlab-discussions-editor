@@ -88,7 +88,6 @@
 └── 📂 assets/
     ├── 📂 css/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/css/discussions-editor.css">discussions-editor.css</a>            # Модуль стилей веб-страницы Редактора
     └── 📂 js/<a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/assets/js/discussions-editor/">discussions-editor/</a>                # Каталог скриптов управления интерфейсом
-
 </pre>
 
 ### Автоматизация и конвейеры (GitHub Actions)
