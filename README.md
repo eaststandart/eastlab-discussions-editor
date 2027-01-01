@@ -5,7 +5,7 @@
 [![Лицензия проекта](https://img.shields.io/github/license/eaststandart/eastlab-discussions-editor?label=Лицензия&style=flat-square&color=teal)](LICENSE)
 
 <h1 align="center">
-    ✒️ Редактор дискуссий
+    💬 Редактор дискуссий
 </h1>
 
 <p align="center">
@@ -88,7 +88,7 @@
 ├── 📂 _pages/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_pages/discussions-editor.md">discussions-editor.md</a>    # Веб-страница Редактора дискуссий
 └── 📂 assets/
     ├── 📂 css/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/css/discussions-editor.css">discussions-editor.css</a> # Модуль стилей веб-страницы Редактора
-    └── 📂 js/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/js/discussions-editor/README.md">discussions-editor/</a>  # Каталог клиентских JavaScript-модулей
+    └── 📂 js/<a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/assets/js/discussions-editor/">discussions-editor/</a>  # Каталог клиентских JavaScript-модулей
 </pre>
 
 ### Автоматизация и конвейеры (GitHub Actions)
