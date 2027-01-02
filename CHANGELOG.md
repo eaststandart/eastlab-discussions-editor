@@ -1,5 +1,5 @@
 ---
-repo: eastlab-discussions-editor
+repo: eastlab-comment-editor
 type: changelog
 description: "История значимых изменений Редактора дискуссий."
 title: Журнал изменений проекта
