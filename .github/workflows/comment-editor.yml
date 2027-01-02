@@ -6,7 +6,7 @@
 # @version 1.0.0
 # ==============================================================================
 
-name: EastLab Discussions Editor
+name: EastLab Comment Editor
 
 on:
   workflow_dispatch:
@@ -27,7 +27,7 @@ permissions:
 # Один активный диспетчер обслуживает всю очередь. Новые запросы,
 # поступившие во время обработки, будут обнаружены в _input текущим запуском.
 concurrency:
-  group: discussions-editor-dispatcher
+  group: comment-editor-dispatcher
   cancel-in-progress: false
 
 jobs:
