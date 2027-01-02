@@ -29,7 +29,7 @@ Workflow запускает диспетчер JSON-запросов, а пос�
 1. Workflow получает репозиторий с полной историей Git и настраивает Python 3.10.
 2. Запускает `_actions/comment_editor_dispatcher.py`.
 3. Диспетчер проверяет JSON-файлы в `_input/`, выбирает самый ранний запрос, переносит его в `_output/`, отправляет событие `editor-notify` репозиторию сайта и ожидает удаления файла из `_output/`.
-4. После завершения JSON-очереди workflow запускает `_actions/discussions_publish_dispatcher.py`.
+4. После завершения JSON-очереди workflow запускает `_actions/publication_dispatcher.py`.
 5. Диспетчер очереди публикации проверяет подготовленные манифесты и передаёт готовые файлы в отдельный поток публикации.
 
 ### comment-publication.yml
@@ -38,7 +38,7 @@ Workflow запускает очередь публикации при изме�
 
 - **События запуска:** push изменений в `_prepublish/**` и ручной запуск через `workflow_dispatch`.
 - **Среда выполнения:** Ubuntu, Python 3.10; устанавливается библиотека `requests`.
-- **Запускаемый скрипт:** `_actions/discussions_publish_dispatcher.py`.
+- **Запускаемый скрипт:** `_actions/publication_dispatcher.py`.
 - **Права:** `contents: write` и `discussions: write`.
 - **Секрет:** `MY_FINE_TOKEN` передаётся диспетчеру для синхронизации репозитория и отправки события сайту.
 - **Последовательность запусков:** группа `discussions-publication-dispatcher` и `cancel-in-progress: false` не позволяют отменять текущую обработку.

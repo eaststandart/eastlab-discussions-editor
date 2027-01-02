@@ -55,9 +55,9 @@ resource: "https://github.com/eaststandart/eaststandart.github.io/discussions/44
 
 ## 4. Последовательность публикации
 
-1. `discussions_processor.py` переносит файлы с `published: true` из `_prepublish/` в `_input/`. Черновики остаются в `_prepublish/`.
+1. `publication_processor.py` переносит файлы с `published: true` из `_prepublish/` в `_input/`. Черновики остаются в `_prepublish/`.
 2. `publication_analyzer.py` проверяет Front Matter, дату, timestamp, идентификаторы и преподавателя, затем переносит один готовый файл в `_output/`.
-3. `discussions_publish_dispatcher.py` отправляет сайту событие `editor-notify` с полями `manifest_file` и `teacher`.
+3. `publication_dispatcher.py` отправляет сайту событие `editor-notify` с полями `manifest_file` и `teacher`.
 4. Workflow сайта запускает `dep_publish_comment.py`.
 5. Модуль проверяет, что исходный комментарий не изменился после подготовки. Если комментарий уже содержит обработанный текст, повторное изменение пропускается. Если его содержимое отличается и от исходного, и от подготовленного текста, публикация отменяется.
 6. После успешной публикации манифест архивируется в `_published/`.

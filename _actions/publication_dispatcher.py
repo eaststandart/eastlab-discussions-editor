@@ -12,7 +12,7 @@ from pathlib import Path
 import requests
 
 from publication_analyzer import DiscussionsAnalyzerError, move_ready_manifest, parse_frontmatter
-from discussions_processor import DiscussionsProcessorError, process_prepublication
+from publication_processor import DiscussionsProcessorError, process_prepublication
 from comment_editor_dispatcher import output_request_files, wait_until_output_empty
 
 OWNER = "eaststandart"
