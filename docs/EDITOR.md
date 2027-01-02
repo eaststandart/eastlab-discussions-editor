@@ -16,7 +16,7 @@ Editor включает два действия: отдельное чтение
 
 Если чтение одного комментария выключено, выберите область обработки:
 
-* **Список** — использовать пары `discussion_number` и `comment_id` из `editor.format.targets` в файле `_data/discussions-editor-{teacher}.yml`.
+* **Список** — использовать пары `discussion_number` и `comment_id` из `editor.format.targets` в файле `_data/comment-editor-{teacher}.yml`.
 * **Выбор** — задать собственную область через номер Discussion и, при необходимости, ID комментария.
 
 Для области «выбор»:
