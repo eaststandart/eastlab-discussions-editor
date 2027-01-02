@@ -345,3 +345,20 @@ Commit: `2e7dae8ccdd340e3041f9fd674f5a7ac8e8090c8`.
 **Проверка:** GitHub подтвердил статус `renamed` для Python-файла. Сравнение коммитов показало изменения только в переименовании, заголовке `@module`, пути запуска и двух документах. Новый файл и изменённые документы повторно прочитаны из `main`; старый путь возвращает HTTP 404. Импорты, функции, классы, алгоритмы, условия и порядок операций не изменялись. Workflow вручную не запускался.
 
 **Коммит сайта:** `9bc7e3081a371900865c7499172aa19901069e0b`.
+
+### Этап 3 — партия 2: вспомогательные серверные модули сайта — 2027-01-02
+
+**Выполнено в репозитории `eaststandart/eaststandart.github.io`:**
+
+- `_actions/discussions_editor/de_gate_closer.py` переименован в `_actions/discussions_editor/ce_gate_closer.py`; в заголовке `@module` изменено только имя файла.
+- `_actions/discussions_editor/de_request_parser.py` переименован в `_actions/discussions_editor/ce_request_parser.py`; в заголовке `@module` изменено только имя файла.
+- `_actions/discussions_editor/de_result_saver.py` переименован в `_actions/discussions_editor/ce_result_saver.py`; в заголовке `@module` изменено только имя файла.
+- В `comment_editor_dispatcher.py` обновлены два импорта и соответствующие два обращения к модулям: `de_request_parser` → `ce_request_parser`, `de_result_saver` → `ce_result_saver`.
+- В `.github/workflows/discussions-editor.yml` обновлён путь запуска `de_gate_closer.py`.
+- В `_actions/discussions_editor/README.md` обновлены дерево файлов, схема вызовов и описания трёх модулей; в `.github/workflows/README.md` обновлено упоминание gate closer.
+
+**Не изменялись:** функции, классы, алгоритмы, условия, сообщения и порядок операций модулей. Другие файлы, workflow-настройки и технические идентификаторы не затрагивались.
+
+**Проверка:** GitHub подтвердил статус `renamed` для всех трёх Python-файлов; изменения в каждом ограничены строкой `@module`. Dispatcher, workflow и документы повторно прочитаны из `main`. Старые пути возвращают HTTP 404. Сравнение коммитов подтвердило изменения только в трёх переименованиях, точечных ссылках dispatcher/workflow и двух документах. Для commit сайта workflow runs отсутствуют; workflow не запускался.
+
+**Коммит сайта:** `511e01d071f57faf792d7d34222efb9c9254cd6a`.
