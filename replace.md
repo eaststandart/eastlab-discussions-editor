@@ -159,3 +159,61 @@
 - Названия, относящиеся непосредственно к платформе GitHub Discussions, сохранять.
 
 **Состояние Этапа 1:** первичная инвентаризация выполнена; полная карта замен и проверка всех ссылок ещё не завершены. Переименования не начинались. Следующий шаг — подготовить и согласовать точную таблицу имён, включая решение о допустимых минимальных изменениях импортов и строк путей без изменения логики модулей.
+
+
+### Черновик таблицы соответствий — на согласование
+
+Таблица ниже является предложением по именованию. Она не означает, что переименования уже выполнены.
+
+| Объект | Текущее имя | Предлагаемое имя |
+|---|---|---|
+| Репозиторий Editor | `eastlab-discussions-editor` | `eastlab-comment-editor` |
+| Workflow Editor | `.github/workflows/discussions-editor.yml` | `.github/workflows/comment-editor.yml` |
+| Workflow публикации | `.github/workflows/discussions-publication.yml` | `.github/workflows/comment-editor-publication.yml` |
+| Python-диспетчер запросов | `_actions/discussions_editor_dispatcher.py` | `_actions/comment_editor_dispatcher.py` |
+| Python-анализатор публикации | `_actions/discussions_analyzer.py` | `_actions/comment_editor_publication_analyzer.py` |
+| Python-обработчик публикации | `_actions/discussions_processor.py` | `_actions/comment_editor_publication_processor.py` |
+| Python-диспетчер публикации | `_actions/discussions_publish_dispatcher.py` | `_actions/comment_editor_publication_dispatcher.py` |
+| Файлы настроек | `_data/discussions-editor-{teacher}.yml` | `_data/comment-editor-{teacher}.yml` |
+| Workflow сайта | `.github/workflows/discussions-editor.yml` | `.github/workflows/comment-editor.yml` |
+| Каталог серверных модулей сайта | `_actions/discussions_editor/` | `_actions/comment_editor/` |
+| Главный серверный диспетчер | `discussions_editor.py` | `comment_editor_dispatcher.py` |
+| Gate closer | `de_gate_closer.py` | `comment_editor_gate_closer.py` |
+| GitHub API | `de_github_api.py` | `comment_editor_github_api.py` |
+| Request parser | `de_request_parser.py` | `comment_editor_request_parser.py` |
+| Result saver | `de_result_saver.py` | `comment_editor_result_saver.py` |
+| Format comment | `dee_format_comment.py` | `comment_editor_format_comment.py` |
+| Format files | `dee_format_files.py` | `comment_editor_format_files.py` |
+| Format getdata | `dee_format_getdata.py` | `comment_editor_format_getdata.py` |
+| Format Markdown | `dee_format_markdown.py` | `comment_editor_format_markdown.py` |
+| Format report | `dee_format_report.py` | `comment_editor_format_report.py` |
+| Format report links | `dee_format_report_links.py` | `comment_editor_format_report_links.py` |
+| Read comment | `dee_read_comment.py` | `comment_editor_read_comment.py` |
+| Publish comment | `dep_publish_comment.py` | `comment_editor_publish_comment.py` |
+| Mapper | `der_mapper.py` | `comment_editor_mapper.py` |
+| Mapper data | `der_mapper_data.py` | `comment_editor_mapper_data.py` |
+| Mapper report | `der_mapper_report.py` | `comment_editor_mapper_report.py` |
+| Preview | `der_preview.py` | `comment_editor_preview.py` |
+| Preview report | `der_preview_report.py` | `comment_editor_preview_report.py` |
+| Replace | `der_replace.py` | `comment_editor_replace.py` |
+| Replace report | `der_replace_report.py` | `comment_editor_replace_report.py` |
+| Каталог клиентских модулей сайта | `assets/js/discussions-editor/` | `assets/js/comment-editor/` |
+| CSS-файл сайта | `assets/css/discussions-editor.css` | `assets/css/comment-editor.css` |
+| Liquid-шаблон сайта | `_includes/discussions-editor.liquid` | `_includes/comment-editor.liquid` |
+| Страница сайта | `_pages/discussions-editor.md` | `_pages/comment-editor.md` |
+| URL страницы | `/discussions-editor/` | `/comment-editor/` |
+
+**Клиентские файлы** `01-editor-notify.js` – `12-editor-markdown.js` предлагается пока оставить без переименования: их имена уже описывают назначение модулей и не содержат старого имени системы. Меняется только каталог, в котором они находятся.
+
+**Идентификаторы, которые предлагается сохранить:**
+- Событие `editor-notify`: это часть действующего протокола `repository_dispatch`, а не старое имя системы.
+- Ключи `github_discussions_editor_token` и `github_discussions_editor_logged_user` в localStorage: это уже сохранённые данные браузеров. Их переименование без механизма переноса может лишить преподавателей сохранённой авторизации.
+- Названия сущностей и API GitHub Discussions, а также поля и форматы JSON/Front Matter.
+
+**Требует отдельного решения до переименования:**
+1. Имена workflow и concurrency groups: предлагается заменить только системные названия на `EastLab Comment Editor`, `comment-editor-dispatcher`, `comment-editor-publication-dispatcher`, `comment-editor-receiver`; событие `editor-notify` оставить.
+2. Строки импортов Python и строки путей в исполняемых JS/Python-модулях. Без их точечного обновления переименованные файлы и каталоги перестанут находиться. Предлагается разрешить менять только такие ссылки и импорты, не меняя алгоритмы, условия, функции, порядок операций и остальной код.
+3. Репозиторий сайта сейчас использует URL страницы `/discussions-editor/`, тогда как поле homepage рабочего репозитория уже указывает на `/comment-editor/`. Это расхождение нужно устранить в рамках переименования страницы.
+4. Для рабочего репозитория Editor GitHub code search не предоставил текстовых результатов. До завершения карты нужно проверить ссылки в его файлах другим способом; дерево файлов уже проверено полностью.
+
+**Состояние:** черновик таблицы подготовлен. Этап 1 остаётся незавершённым до согласования таблицы, решения по минимальным ссылкам/импортам и дополнительной проверки текстовых ссылок в рабочем репозитории.
