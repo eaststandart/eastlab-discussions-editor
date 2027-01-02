@@ -1,6 +1,6 @@
 # ==============================================================================
 # @module  comment-editor.yml
-# @about   Запуск диспетчера JSON-очереди Редактора дискуссий.
+# @about   Запуск диспетчера JSON-очереди Редактора комментариев.
 # @purpose Последовательно передаёт запросы режимов из _input в репозиторий сайта.
 # @author  EastLab
 # @version 1.0.0
@@ -47,12 +47,12 @@ jobs:
       - name: Install dependencies
         run: python -m pip install requests
 
-      - name: Run Discussions Editor Dispatcher
+      - name: Run Comment Editor Dispatcher
         env:
           MY_FINE_TOKEN: ${{ secrets.MY_FINE_TOKEN }}
         run: python _actions/comment_editor_dispatcher.py
 
-      - name: Run Discussions Editor Publication
+      - name: Run Comment Editor Publication
         env:
           MY_FINE_TOKEN: ${{ secrets.MY_FINE_TOKEN }}
         run: python _actions/publication_dispatcher.py
