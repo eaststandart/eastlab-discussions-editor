@@ -1,5 +1,5 @@
 ---
-repo: eastlab-discussions-editor
+repo: eastlab-comment-editor
 type: roadmap
 description: "В документе описаны направления дальнейшего развития Редактора дискуссий."
 title: Дорожная карта проекта
