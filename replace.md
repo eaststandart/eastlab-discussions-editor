@@ -149,7 +149,7 @@
 - Серверный диспетчер сайта импортирует другие Python-модули из `_actions/discussions_editor/`; переименование файлов/каталога потребует обновления импортов и путей.
 - Клиентские JavaScript-модули обращаются к репозиторию, YAML-настройкам и файлам по текущим путям. Переименование репозитория, каталога или файлов настроек потребует обновления строк путей в исполняемых модулях.
 - Шаблон сайта подключает JavaScript/CSS и страницу; переименование каталогов и файлов потребует обновления ссылок и путей подключения.
-- Имена `editor-notify`, названия групп concurrency, workflow names и идентификаторы localStorage также найдены как отдельные технические идентификаторы. Их включение в переименование нужно согласовать отдельно, чтобы не менять протокол обмена и пользовательские данные без необходимости.
+- Имена `editor-notify`, названия групп concurrency, workflow names и идентификаторы localStorage рассматриваются отдельно. `editor-notify` сохраняется как протокол обмена; переименование ключей localStorage согласовано и выполнено.
 - GitHub code search не вернул результаты для рабочего репозитория Editor; его дерево файлов прочитано полностью. Поэтому проверка текстовых ссылок внутри него ещё требует дополнительного способа поиска.
 
 **Предварительный принцип именования для согласования:**
@@ -199,6 +199,8 @@
 | Replace report | `der_replace_report.py` | `ce_replace_report.py` |
 | Каталог клиентских модулей сайта | `assets/js/discussions-editor/` | `assets/js/comment-editor/` |
 | CSS-файл сайта | `assets/css/discussions-editor.css` | `assets/css/comment-editor.css` |
+| CSS-класс интерфейса | `.discussions-editor` | `.comment-editor` |
+| Ключи localStorage | `github_discussions_editor_token`, `github_discussions_editor_logged_user` | `github_comment_editor_token`, `github_comment_editor_logged_user` |
 | Liquid-шаблон сайта | `_includes/discussions-editor.liquid` | `_includes/comment-editor.liquid` |
 | Страница сайта | `_pages/discussions-editor.md` | `_pages/comment-editor.md` |
 | URL страницы | `/discussions-editor/` | `/comment-editor/` |
@@ -207,7 +209,7 @@
 
 **Идентификаторы, которые предлагается сохранить:**
 - Событие `editor-notify`: это часть действующего протокола `repository_dispatch`, а не старое имя системы.
-- Ключи `github_discussions_editor_token` и `github_discussions_editor_logged_user` в localStorage: это уже сохранённые данные браузеров. Их переименование без механизма переноса может лишить преподавателей сохранённой авторизации.
+- Ключи localStorage переименованы: `github_discussions_editor_token` → `github_comment_editor_token`, `github_discussions_editor_logged_user` → `github_comment_editor_logged_user`. Механизм переноса старых значений не добавлялся; после обновления потребуется повторная авторизация.
 - Названия сущностей и API GitHub Discussions, а также поля и форматы JSON/Front Matter.
 
 **Требует отдельного решения до переименования:**
@@ -478,7 +480,7 @@ Commit: `2e7dae8ccdd340e3041f9fd674f5a7ac8e8090c8`.
 - В `assets/css/README.md`, `_includes/README.md`, `_pages/README.md` и `.github/workflows/README.md` обновлены имена файлов, пути и соответствующие описания.
 - В корневом `README.md` обновлена ссылка на страницу редактора.
 
-**Не изменялись:** CSS-классы `.discussions-editor`, стили, разметка, содержимое JavaScript и Python-модулей, настройки workflow и протокол события `editor-notify`.
+**Не изменялись в этой партии:** логика и структура стилей, настройки workflow и протокол события `editor-notify`. CSS-класс `.discussions-editor` переименован в `.comment-editor` в CSS, Liquid и разметке страницы.
 
 **Проверка:** GitHub Compare подтвердил четыре переименования файлов со статусом `renamed`. В CSS и Liquid-файле изменены только строки `@module`; изменения страницы ограничены тремя указанными строками. Все четыре старых пути возвращают HTTP 404. Новые файлы и README повторно прочитаны из `main`. Для commit `3d1f4b313dab77739dc6235a04323cb2c6ea6ddd` push workflow runs не обнаружены. Workflow вручную не запускался.
 
@@ -543,3 +545,18 @@ Commit: `2e7dae8ccdd340e3041f9fd674f5a7ac8e8090c8`.
 
 **Коммиты сайта:** `ea4437338a268c708966c98682a93d8703c690d6`, `bb6b4b49a0520331e9757e6c50c4f0957e1c8081`.
 **Коммиты Editor repo:** `ecab808b5fa784784520c1cfbe19ad42c549f0ea`, `8d7879668000d7fd7f7414e4a296e29542b1a37d`.
+
+
+### Этап 4 — партия 4: названия интерфейса, CSS-класс и ключи localStorage — 2027-01-02
+
+В репозитории `eaststandart/eaststandart.github.io`:
+- В `README.md` обновлены название редактора и badge.
+- В `_actions/discussions_editor/README.md` и `assets/js/comment-editor/README.md` обновлены ссылки на workflow и Liquid-шаблон, а также описания редактора.
+- В `_pages/comment-editor.md` заголовок страницы изменён на «Редактор комментариев».
+- CSS-класс `.discussions-editor` переименован в `.comment-editor` в CSS, Liquid и разметке страницы. Сами стили не менялись.
+- Ключи localStorage переименованы во всех использующих их JS-модулях: `github_discussions_editor_token` → `github_comment_editor_token`, `github_discussions_editor_logged_user` → `github_comment_editor_logged_user`. Перенос старых значений не реализован; потребуется повторная авторизация.
+- В workflow отображаемое имя шага изменено с `Run Discussions Editor Dispatcher` на `Run Comment Editor Dispatcher`.
+- В `07-editor-submit.js` обновлены текст commit message и метка console error на `Comment Editor`.
+- В README рабочего репозитория обновлены ссылки на страницу, workflow, шаблон, CSS и клиентские модули. Ссылку на серверный каталог оставили до его отдельного переименования.
+
+Имена 12 JavaScript-файлов не менялись. Функции, алгоритмы, условия, порядок операций и схема GitHub API не изменялись.
