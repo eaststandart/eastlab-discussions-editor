@@ -299,3 +299,20 @@ Commit: `f56d33c2dbbf303a8fcc7e59a723ebb5e58136cd`.
 **Не изменялись:** класс `DiscussionsAnalyzerError`, функции, сообщения, алгоритмы, условия и порядок операций анализатора и диспетчера. Workflow и остальные файлы не затрагивались.
 
 **Проверка:** новый файл повторно прочитан; его blob SHA совпадает с исходным файлом, поэтому содержимое сохранено без изменений. Старый путь возвращает HTTP 404. Импорт и все три документа повторно прочитаны из `main`; GitHub подтвердил переименование и точечные изменения ссылок. Для commit `75cff66a8a4f6a3e5b8215571dd21ee02bbfd61e` workflow runs отсутствуют; workflow не запускался.
+
+
+### Этап 2 — партия 5: модули очереди публикации — 2027-01-02
+
+**Выполнено в одном коммите:**
+
+- `_actions/discussions_processor.py` переименован в `_actions/publication_processor.py`; содержимое файла сохранено без изменений, используется исходный blob.
+- `_actions/discussions_publish_dispatcher.py` переименован в `_actions/publication_dispatcher.py`.
+- В `publication_dispatcher.py` обновлён только импорт: `discussions_processor` → `publication_processor`.
+- В `.github/workflows/comment-publication.yml` обновлён только путь запуска диспетчера: `_actions/publication_dispatcher.py`.
+- Обновлены упоминания новых имён в `_actions/README.md`, `README.md`, `.github/workflows/README.md` и `docs/PUBLICATION.md`.
+
+**Не изменялись:** функции, классы, алгоритмы, условия, сообщения, порядок операций и остальное содержимое Python-модулей. Название workflow, concurrency group, событие `editor-notify`, параметры и шаги workflow сохранены.
+
+**Проверка:** GitHub подтвердил оба переименования; blob SHA `publication_processor.py` совпадает с исходным. Старые пути возвращают HTTP 404. Все новые файлы и изменённые документы повторно прочитаны из `main`. Сравнение с предыдущим commit подтвердило изменения только в двух переименованиях, workflow и четырёх документах. Для commit `2e7dae8ccdd340e3041f9fd674f5a7ac8e8090c8` workflow runs отсутствуют; workflow не запускался.
+
+Commit: `2e7dae8ccdd340e3041f9fd674f5a7ac8e8090c8`.
