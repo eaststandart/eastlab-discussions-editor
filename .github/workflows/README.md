@@ -10,7 +10,7 @@
     └── workflows/
         ├── README.md                     # Описание автоматизации
         ├── comment-editor.yml        # JSON-очередь и последующий запуск публикации
-        └── discussions-publication.yml   # Отдельный запуск очереди публикации
+        └── comment-publication.yml   # Отдельный запуск очереди публикации
 ~~~
 
 ### comment-editor.yml
@@ -32,7 +32,7 @@ Workflow запускает диспетчер JSON-запросов, а пос�
 4. После завершения JSON-очереди workflow запускает `_actions/discussions_publish_dispatcher.py`.
 5. Диспетчер очереди публикации проверяет подготовленные манифесты и передаёт готовые файлы в отдельный поток публикации.
 
-### discussions-publication.yml
+### comment-publication.yml
 
 Workflow запускает очередь публикации при изменении подготовленных файлов.
 

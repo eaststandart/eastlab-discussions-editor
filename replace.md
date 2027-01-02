@@ -254,3 +254,17 @@
 **Проверка:** GitHub подтвердил статус `renamed` для workflow и ровно три изменённых документа. Новый workflow и все три документа повторно прочитаны из `main`; старый путь workflow больше не существует. Workflow не запускался.
 
 Commit: `fb7148175f1ec527e97d02bea2168be2f9221b13`.
+
+
+### Этап 2 — партия 2: workflow публикации — 2027-01-02
+
+**Выполнено в одном коммите:**
+
+- `.github/workflows/discussions-publication.yml` переименован в `.github/workflows/comment-publication.yml`.
+- В заголовке `@module` изменено только имя файла.
+- В `.github/workflows/README.md` обновлены имя файла в дереве и заголовок соответствующего раздела.
+- В корневом `README.md` обновлено упоминание workflow рабочего репозитория в разделе сценариев автоматизации.
+
+**Не изменялись:** `name: EastLab Discussions Publication`, события запуска, permissions, concurrency и группа `discussions-publication-dispatcher`, jobs, шаги, команды запуска и Python-модули. Содержимое исполняемых скриптов не изменялось. В `_actions/README.md` ссылок на переименовываемый workflow не обнаружено, поэтому файл не менялся. Упоминания workflow сайта с тем же текущим именем не затрагивались.
+
+**Проверка:** изменения ограничены новым путём workflow и двумя документами. Workflow не запускался.

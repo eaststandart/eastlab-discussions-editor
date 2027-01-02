@@ -1,5 +1,5 @@
 # ==============================================================================
-# @module  discussions-publication.yml
+# @module  comment-publication.yml
 # @about   Автоматизация публикации подготовленных комментариев.
 # @purpose Запускает очередь Publication при изменении подготовленных файлов.
 # @author  EastLab
