@@ -4,7 +4,7 @@
 
 ## Назначение инструмента
 
-`eaststandart/eastlab-discussions-editor` — отдельный инструмент EastLab для работы с GitHub Discussions сайта `eaststandart/eaststandart.github.io`.
+`eaststandart/eastlab-comment-editor` — отдельный инструмент EastLab для работы с GitHub Discussions сайта `eaststandart/eaststandart.github.io`.
 
 Инструмент состоит из веб-интерфейса на сайте и отдельного репозитория для очередей, подготовленных файлов, отчётов и настроек.
 
