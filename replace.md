@@ -523,3 +523,23 @@ Commit: `2e7dae8ccdd340e3041f9fd674f5a7ac8e8090c8`.
 **Проверка:** GitHub Compare подтвердил изменения только в пяти согласованных файлах: четыре файла по одной замене и один файл по четырём заменам. Все пять файлов повторно прочитаны из `main`; все восемь значений имеют новое написание. Workflow не запускались.
 
 **Коммиты сайта:** `1088e3e5fb560b13ca1c2fe9c8240c631d9fd42e`, `d4697da87bf7c2c2ae1928b07c4810e37dc1a99d`, `b60250b7198a9c63c428c138a4d6960fdc961dd3`, `abc60c1de90de001a806ee625d5ad7f0395b39bc`, `42cc0e1a41d3020e8bd3b9854c2b37d7733eef0d`.
+
+
+### Этап 4 — партия 3: идентификаторы workflow и документация — 2027-01-02
+
+**Выполнено в двух репозиториях.**
+
+В `eaststandart/eaststandart.github.io`:
+- В `.github/workflows/comment-editor.yml` идентификатор шага `editor-dispatcher` переименован в `comment-editor-dispatcher`; обновлены все пять ссылок на outputs этого шага. Всего 6 замен.
+- В `.github/workflows/README.md` concurrency group `discussions-editor-receiver` заменена на `comment-editor-receiver`. 1 замена.
+
+В `eaststandart/eastlab-discussions-editor`:
+- В `.github/workflows/comment-publication.yml` отображаемое имя `EastLab Discussions Publication` заменено на `EastLab Comment Publication`. 1 замена.
+- В `.github/workflows/README.md` названия concurrency groups `discussions-editor-dispatcher` и `discussions-publication-dispatcher` заменены на `comment-editor-dispatcher` и `comment-publication-dispatcher`. 2 замены.
+
+Всего выполнено 10 точечных замен в четырёх файлах. Логика, команды, outputs, условия, последовательность выполнения и настройки workflow не менялись. Событие `editor-notify` сохранено.
+
+**Проверка:** все четыре файла повторно прочитаны из `main`. GitHub Compare подтвердил изменения только в двух согласованных файлах сайта и двух файлах Editor repo. В workflow сайта проверены все шесть строк шага и outputs. Workflow вручную не запускались.
+
+**Коммиты сайта:** `ea4437338a268c708966c98682a93d8703c690d6`, `bb6b4b49a0520331e9757e6c50c4f0957e1c8081`.
+**Коммиты Editor repo:** `ecab808b5fa784784520c1cfbe19ad42c549f0ea`, `8d7879668000d7fd7f7414e4a296e29542b1a37d`.
