@@ -17,7 +17,7 @@ from comment_editor_dispatcher import output_request_files, wait_until_output_em
 
 OWNER = "eaststandart"
 SITE_REPOSITORY = "eaststandart.github.io"
-REPOSITORY = "eastlab-discussions-editor"
+REPOSITORY = "eastlab-comment-editor"
 BRANCH = "main"
 DISPATCH_URL = f"https://api.github.com/repos/{OWNER}/{SITE_REPOSITORY}/dispatches"
 OUTPUT_URL = f"https://api.github.com/repos/{OWNER}/{REPOSITORY}/contents/_output"
