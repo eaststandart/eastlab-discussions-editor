@@ -377,3 +377,22 @@ Commit: `2e7dae8ccdd340e3041f9fd674f5a7ac8e8090c8`.
 
 **Коммит сайта:** `0045b345e120f1a3a70f0929a141a776064c99ff`.
 
+### Этап 3 — партия 4: модули режима «Обработка» — 2027-01-02
+
+**Выполнено в репозитории `eaststandart/eaststandart.github.io`:**
+
+- `dee_format_comment.py` → `ce_format_comment.py`.
+- `dee_format_files.py` → `ce_format_files.py`.
+- `dee_format_getdata.py` → `ce_format_getdata.py`.
+- `dee_format_markdown.py` → `ce_format_markdown.py`.
+- `dee_format_report.py` → `ce_format_report.py`.
+- `dee_format_report_links.py` → `ce_format_report_links.py`.
+- Обновлены импорты и обращения к этим модулям в шести модулях группы и в `comment_editor_dispatcher.py`.
+- В README серверных модулей обновлены дерево файлов и описания.
+
+**Не изменялись:** логика, функции, классы, алгоритмы, условия и порядок операций. Строки логирования с префиксом `[dee_format_comment]` сохранены. Другие модули, каталоги и workflow не затрагивались.
+
+**Проверка:** GitHub подтвердил все шесть переименований. Новые файлы, диспетчер и README повторно прочитаны из `main`; старые пути больше не существуют. Compare подтвердил изменения только в шести переименованиях, диспетчере и README. Workflow не запускался.
+
+**Коммит сайта:** `7317e620e525cb00dc81408aa74cf1f43f0d7576`.
+
