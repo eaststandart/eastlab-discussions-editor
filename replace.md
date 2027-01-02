@@ -268,3 +268,20 @@ Commit: `fb7148175f1ec527e97d02bea2168be2f9221b13`.
 **Не изменялись:** `name: EastLab Discussions Publication`, события запуска, permissions, concurrency и группа `discussions-publication-dispatcher`, jobs, шаги, команды запуска и Python-модули. Содержимое исполняемых скриптов не изменялось. В `_actions/README.md` ссылок на переименовываемый workflow не обнаружено, поэтому файл не менялся. Упоминания workflow сайта с тем же текущим именем не затрагивались.
 
 **Проверка:** изменения ограничены новым путём workflow и двумя документами. Workflow не запускался.
+
+
+### Этап 2 — партия 3: Python-диспетчер JSON-очереди — 2027-01-02
+
+**Выполнено в одном коммите:**
+
+- `_actions/discussions_editor_dispatcher.py` переименован в `_actions/comment_editor_dispatcher.py`.
+- В новом файле изменена только строка `@module`; остальное содержимое Python-модуля сохранено.
+- В `_actions/discussions_publish_dispatcher.py` обновлена только строка импорта функций из переименованного модуля.
+- В `.github/workflows/comment-editor.yml` обновлён только путь запуска Python-диспетчера.
+- В `.github/workflows/README.md`, `README.md` и `_actions/README.md` обновлены ссылки и упоминания имени файла.
+
+**Не изменялись:** логика, функции, алгоритмы, условия и порядок операций Python-модулей; название workflow, группа concurrency, событие `editor-notify`, параметры и шаги workflow. Другие файлы не затрагивались.
+
+**Проверка:** новый Python-файл, строка импорта, workflow и три документа повторно прочитаны из `main`. Старый путь возвращает HTTP 404. GitHub подтвердил переименование файла и точечные изменения ссылок. Для commit `f56d33c2dbbf303a8fcc7e59a723ebb5e58136cd` workflow runs отсутствуют; workflow не запускался.
+
+Commit: `f56d33c2dbbf303a8fcc7e59a723ebb5e58136cd`.
