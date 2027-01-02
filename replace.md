@@ -169,34 +169,34 @@
 |---|---|---|
 | Репозиторий Editor | `eastlab-discussions-editor` | `eastlab-comment-editor` |
 | Workflow Editor | `.github/workflows/discussions-editor.yml` | `.github/workflows/comment-editor.yml` |
-| Workflow публикации | `.github/workflows/discussions-publication.yml` | `.github/workflows/comment-editor-publication.yml` |
+| Workflow публикации | `.github/workflows/discussions-publication.yml` | `.github/workflows/comment-publication.yml` |
 | Python-диспетчер запросов | `_actions/discussions_editor_dispatcher.py` | `_actions/comment_editor_dispatcher.py` |
-| Python-анализатор публикации | `_actions/discussions_analyzer.py` | `_actions/comment_editor_publication_analyzer.py` |
-| Python-обработчик публикации | `_actions/discussions_processor.py` | `_actions/comment_editor_publication_processor.py` |
-| Python-диспетчер публикации | `_actions/discussions_publish_dispatcher.py` | `_actions/comment_editor_publication_dispatcher.py` |
+| Python-анализатор публикации | `_actions/discussions_analyzer.py` | `_actions/publication_analyzer.py` |
+| Python-обработчик публикации | `_actions/discussions_processor.py` | `_actions/publication_processor.py` |
+| Python-диспетчер публикации | `_actions/discussions_publish_dispatcher.py` | `_actions/publication_dispatcher.py` |
 | Файлы настроек | `_data/discussions-editor-{teacher}.yml` | `_data/comment-editor-{teacher}.yml` |
 | Workflow сайта | `.github/workflows/discussions-editor.yml` | `.github/workflows/comment-editor.yml` |
 | Каталог серверных модулей сайта | `_actions/discussions_editor/` | `_actions/comment_editor/` |
 | Главный серверный диспетчер | `discussions_editor.py` | `comment_editor_dispatcher.py` |
-| Gate closer | `de_gate_closer.py` | `comment_editor_gate_closer.py` |
-| GitHub API | `de_github_api.py` | `comment_editor_github_api.py` |
-| Request parser | `de_request_parser.py` | `comment_editor_request_parser.py` |
-| Result saver | `de_result_saver.py` | `comment_editor_result_saver.py` |
-| Format comment | `dee_format_comment.py` | `comment_editor_format_comment.py` |
-| Format files | `dee_format_files.py` | `comment_editor_format_files.py` |
-| Format getdata | `dee_format_getdata.py` | `comment_editor_format_getdata.py` |
-| Format Markdown | `dee_format_markdown.py` | `comment_editor_format_markdown.py` |
-| Format report | `dee_format_report.py` | `comment_editor_format_report.py` |
-| Format report links | `dee_format_report_links.py` | `comment_editor_format_report_links.py` |
-| Read comment | `dee_read_comment.py` | `comment_editor_read_comment.py` |
-| Publish comment | `dep_publish_comment.py` | `comment_editor_publish_comment.py` |
-| Mapper | `der_mapper.py` | `comment_editor_mapper.py` |
-| Mapper data | `der_mapper_data.py` | `comment_editor_mapper_data.py` |
-| Mapper report | `der_mapper_report.py` | `comment_editor_mapper_report.py` |
-| Preview | `der_preview.py` | `comment_editor_preview.py` |
-| Preview report | `der_preview_report.py` | `comment_editor_preview_report.py` |
-| Replace | `der_replace.py` | `comment_editor_replace.py` |
-| Replace report | `der_replace_report.py` | `comment_editor_replace_report.py` |
+| Gate closer | `de_gate_closer.py` | `ce_gate_closer.py` |
+| GitHub API | `de_github_api.py` | `ce_github_api.py` |
+| Request parser | `de_request_parser.py` | `ce_request_parser.py` |
+| Result saver | `de_result_saver.py` | `ce_result_saver.py` |
+| Format comment | `dee_format_comment.py` | `ce_format_comment.py` |
+| Format files | `dee_format_files.py` | `ce_format_files.py` |
+| Format getdata | `dee_format_getdata.py` | `ce_format_getdata.py` |
+| Format Markdown | `dee_format_markdown.py` | `ce_format_markdown.py` |
+| Format report | `dee_format_report.py` | `ce_format_report.py` |
+| Format report links | `dee_format_report_links.py` | `ce_format_report_links.py` |
+| Read comment | `dee_read_comment.py` | `ce_format_read_comment.py` |
+| Publish comment | `dep_publish_comment.py` | `ce_publish_comment.py` |
+| Mapper | `der_mapper.py` | `ce_replace_mapper.py` |
+| Mapper data | `der_mapper_data.py` | `ce_replace_mapper_data.py` |
+| Mapper report | `der_mapper_report.py` | `ce_replace_mapper_report.py` |
+| Preview | `der_preview.py` | `ce_replace_preview.py` |
+| Preview report | `der_preview_report.py` | `ce_replace_preview_report.py` |
+| Replace | `der_replace.py` | `ce_replace.py` |
+| Replace report | `der_replace_report.py` | `ce_replace_report.py` |
 | Каталог клиентских модулей сайта | `assets/js/discussions-editor/` | `assets/js/comment-editor/` |
 | CSS-файл сайта | `assets/css/discussions-editor.css` | `assets/css/comment-editor.css` |
 | Liquid-шаблон сайта | `_includes/discussions-editor.liquid` | `_includes/comment-editor.liquid` |
