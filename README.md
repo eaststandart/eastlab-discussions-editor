@@ -1,4 +1,4 @@
-[![Редактор работает](https://img.shields.io/badge/Система-работает-success.svg?style=flat-square)](https://eaststandart.github.io/discussions-editor/)
+[![Редактор работает](https://img.shields.io/badge/Система-работает-success.svg?style=flat-square)](https://eaststandart.github.io/comment-editor/)
 [![Дискуссии активны](https://img.shields.io/badge/Дискуссии-активны-red.svg?style=flat-square&logo=github)](https://github.com/eaststandart/eaststandart.github.io/discussions/)
 [![Журнал изменений](https://img.shields.io/badge/История-Changelog-orange.svg?style=flat-square)](CHANGELOG.md)
 [![Планы развития](https://img.shields.io/badge/Планы-Roadmap-yellow.svg?style=flat-square)](ROADMAP.md)
@@ -81,40 +81,40 @@
 
 <pre>
 [eaststandart.github.io]
-├── 📂 .github/workflows/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/.github/workflows/discussions-editor.yml">discussions-editor.yml</a>  # Модуль приёма сигналов и запуска операций
-├── 📂 _actions/<a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/_actions/discussions_editor">discussions_editor/</a>              # Каталог скриптов обработки GitHub Discussions
-├── 📂 _includes/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_includes/discussions-editor.liquid">discussions-editor.liquid</a>       # Модуль шаблона интерфейса Редактора
-├── 📂 _pages/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_pages/discussions-editor.md">discussions-editor.md</a>              # Веб-страница Редактора комментариев
+├── 📂 .github/workflows/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/.github/workflows/comment-editor.yml">discussions-editor.yml</a>  # Модуль приёма сигналов и запуска операций
+├── 📂 _actions/<a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/_actions/comment_editor">discussions_editor/</a>              # Каталог скриптов обработки GitHub Discussions
+├── 📂 _includes/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_includes/comment-editor.liquid">discussions-editor.liquid</a>       # Модуль шаблона интерфейса Редактора
+├── 📂 _pages/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_pages/comment-editor.md">discussions-editor.md</a>              # Веб-страница Редактора комментариев
 └── 📂 assets/
-    ├── 📂 css/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/css/discussions-editor.css">discussions-editor.css</a>            # Модуль стилей веб-страницы Редактора
-    └── 📂 js/<a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/assets/js/discussions-editor/">discussions-editor/</a>                # Каталог скриптов управления интерфейсом
+    ├── 📂 css/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/css/comment-editor.css">discussions-editor.css</a>            # Модуль стилей веб-страницы Редактора
+    └── 📂 js/<a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/assets/js/comment-editor/">discussions-editor/</a>                # Каталог скриптов управления интерфейсом
 </pre>
 
 ### Автоматизация и конвейеры (GitHub Actions)
 
-* **`discussions-editor.yml` (Модуль приёма запросов и публикации комментариев)**
+* **`comment-editor.yml` (Модуль приёма запросов и публикации комментариев)**
     * **Когда запускается:** По событию `repository_dispatch` с типом `editor-notify`, которое отправляет рабочий репозиторий Редактора.
     * **Что делает:** Для JSON-запросов запускает общий серверный диспетчер, который напрямую вызывает модуль выбранной операции, сохраняет результат как GitHub Actions Artifact и закрывает файловый шлюз. Для публикации запускает отдельный модуль передачи подготовленного комментария в GitHub Discussions.
 
 ### Автономные подсистемы фронтенда и бэкенда
 
-*   **📂 [Клиентские JavaScript-модули](https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/js/discussions-editor/README.md) (`assets/js/discussions-editor/`)**
+*   **📂 [Клиентские JavaScript-модули](https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/js/discussions-editor/README.md) (`assets/js/comment-editor/`)**
     *   **Описание:** Набор JavaScript-модулей. Обеспечивает авторизацию преподавателя, выбор направления и режима работы, построение форм, отправку JSON-запросов, прямые файловые действия, загрузку и редактирование подготовленных Markdown-файлов.
     *   *Подробное описание подключаемых JS-файлов находится в локальном README внутри этой папки.*
 
-*   **📂 [Серверные Python-модули](https://github.com/eaststandart/eaststandart.github.io/blob/main/_actions/discussions_editor/README.md) (`_actions/discussions_editor/`)**
+*   **📂 [Серверные Python-модули](https://github.com/eaststandart/eaststandart.github.io/blob/main/_actions/discussions_editor/README.md) (`_actions/comment_editor/`)**
     *   **Описание:** Серверная подсистема на Python. Общий диспетчер напрямую вызывает рабочий модуль выбранной операции поиска, замены и обработки комментариев. Вспомогательные модули обеспечивают проверку запроса, доступ к GitHub REST и GraphQL API, подготовку отчёта и Artifact, сохранение результата и закрытие файлового шлюза. Передача комментария на публикацию выполняется через отдельную точку входа.
     *   *Подробное описание логики обработки и работы модулей находится в локальном README внутри этой папки.*
 
 ### Системные модули разметки и стилей
 
-* **`discussions-editor.md` (Веб-страница Редактора комментариев)**
+* **`comment-editor.md` (Веб-страница Редактора комментариев)**
     * **Назначение:** Определяет страницу Редактора в Jekyll, подключает шаблон интерфейса и индивидуальные стили, а также содержит инструкцию для преподавателей по получению доступа и настройке GitHub-токена.
 
-* **`discussions-editor.liquid` (Модуль шаблона интерфейса Редактора комментариев)**
+* **`comment-editor.liquid` (Модуль шаблона интерфейса Редактора комментариев)**
     * **Назначение:** Формирует HTML-разметку интерфейса: блок авторизации, выбор направления и режима работы, параметры операции, область редактирования и регламент работы с Редактором.
 
-* **`discussions-editor.css` (Модуль стилей веб-страницы Редактора комментариев)**
+* **`comment-editor.css` (Модуль стилей веб-страницы Редактора комментариев)**
     * **Назначение:** Оформляет блоки авторизации и формы, поля ввода, статусы, рабочие блоки и элементы управления. Стили ограничены областью интерфейса Редактора.
 
 ## ⚖️ Лицензирование и правообладание
