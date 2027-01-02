@@ -463,3 +463,23 @@ Commit: `2e7dae8ccdd340e3041f9fd674f5a7ac8e8090c8`.
 **Проверка:** GitHub Compare подтвердил 12 переименований JavaScript-файлов со статусом `renamed` и нулевыми additions/deletions; SHA всех 12 файлов сохранены. Старый каталог возвращает HTTP 404. Новый каталог, Liquid-подключения и README повторно прочитаны из `main`. Ручной запуск workflow не выполнялся. После push автоматически стартовал workflow `Deploy Jekyll site with Preprocessing`, run #3671; на момент проверки он выполнялся.
 
 **Коммит сайта:** `2d95c14b982cb815b01b088287ca686d9326db63`.
+
+
+### Этап 3 — партия 9: CSS, Liquid-шаблон, страница и workflow сайта — 2027-01-02
+
+**Выполнено в репозитории `eaststandart/eaststandart.github.io`:**
+
+- `assets/css/discussions-editor.css` → `assets/css/comment-editor.css`.
+- `_includes/discussions-editor.liquid` → `_includes/comment-editor.liquid`.
+- `_pages/discussions-editor.md` → `_pages/comment-editor.md`.
+- `.github/workflows/discussions-editor.yml` → `.github/workflows/comment-editor.yml`.
+- В CSS и Liquid-файле изменены только значения `@module`.
+- На странице обновлены permalink на `/comment-editor/`, путь к CSS и подключение Liquid-шаблона.
+- В `assets/css/README.md`, `_includes/README.md`, `_pages/README.md` и `.github/workflows/README.md` обновлены имена файлов, пути и соответствующие описания.
+- В корневом `README.md` обновлена ссылка на страницу редактора.
+
+**Не изменялись:** CSS-классы `.discussions-editor`, стили, разметка, содержимое JavaScript и Python-модулей, настройки workflow и протокол события `editor-notify`.
+
+**Проверка:** GitHub Compare подтвердил четыре переименования файлов со статусом `renamed`. В CSS и Liquid-файле изменены только строки `@module`; изменения страницы ограничены тремя указанными строками. Все четыре старых пути возвращают HTTP 404. Новые файлы и README повторно прочитаны из `main`. Для commit `3d1f4b313dab77739dc6235a04323cb2c6ea6ddd` push workflow runs не обнаружены. Workflow вручную не запускался.
+
+**Коммиты сайта:** от `2d95c14b982cb815b01b088287ca686d9326db63` до `3d1f4b313dab77739dc6235a04323cb2c6ea6ddd` (13 последовательных коммитов).
