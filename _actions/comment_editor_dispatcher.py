@@ -62,13 +62,13 @@ def run_command(command):
 
 
 def sync_repository():
-    print("[discussions_editor] Синхронизация локального репозитория с origin/main.")
+    print("[comment_editor_dispatcher] Синхронизация локального репозитория с origin/main.")
     try:
         run_command(["git", "fetch", "origin", BRANCH])
         run_command(["git", "pull", "--rebase", "origin", BRANCH])
     except subprocess.CalledProcessError as error:
         details = error.stderr.strip() or error.stdout.strip()
-        print(f"[discussions_editor] Ошибка синхронизации Git: {details}", file=sys.stderr)
+        print(f"[comment_editor_dispatcher] Ошибка синхронизации Git: {details}", file=sys.stderr)
         return False
     return True
 
@@ -199,7 +199,7 @@ def commit_and_push_request(filename):
         "git", "config", "user.email",
         "41898282+github-actions[bot]@users.noreply.github.com",
     ])
-    run_command(["git", "commit", "-m", f"Discussions Editor {filename} в _output"])
+    run_command(["git", "commit", "-m", f"Comment Editor {filename} в _output"])
 
     for attempt in range(1, 6):
         try:
@@ -210,7 +210,7 @@ def commit_and_push_request(filename):
         except subprocess.CalledProcessError as error:
             details = error.stderr.strip() or error.stdout.strip()
             print(
-                f"[discussions_editor] Ошибка отправки запроса в GitHub (попытка {attempt}/5): {details}",
+                f"[comment_editor_dispatcher] Ошибка отправки запроса в GitHub (попытка {attempt}/5): {details}",
                 file=sys.stderr,
             )
             subprocess.run(
@@ -253,17 +253,17 @@ def notify_site(token, filename, request):
             timeout=30,
         )
     except requests.RequestException as error:
-        print(f"[discussions_editor] Ошибка отправки repository_dispatch: {error}")
+        print(f"[comment_editor_dispatcher] Ошибка отправки repository_dispatch: {error}")
         return False
 
     if response.status_code != 204:
         print(
-            "[discussions_editor] Сигнал repository_dispatch не принят: "
+            "[comment_editor_dispatcher] Сигнал repository_dispatch не принят: "
             f"HTTP {response.status_code} {response.text[:500]}"
         )
         return False
 
-    print(f"[discussions_editor] Сигнал {EVENT_TYPE} отправлен для {filename}.")
+    print(f"[comment_editor_dispatcher] Сигнал {EVENT_TYPE} отправлен для {filename}.")
     return True
 
 
@@ -276,14 +276,14 @@ def output_request_files(token):
             timeout=30,
         )
     except requests.RequestException as error:
-        print(f"[discussions_editor] Не удалось проверить _output: {error}")
+        print(f"[comment_editor_dispatcher] Не удалось проверить _output: {error}")
         return None
 
     if response.status_code == 404:
         return []
     if response.status_code != 200:
         print(
-            "[discussions_editor] GitHub API вернул "
+            "[comment_editor_dispatcher] GitHub API вернул "
             f"HTTP {response.status_code}: {response.text[:500]}"
         )
         return None
@@ -291,11 +291,11 @@ def output_request_files(token):
     try:
         contents = response.json()
     except ValueError:
-        print("[discussions_editor] GitHub API вернул некорректный JSON.")
+        print("[comment_editor_dispatcher] GitHub API вернул некорректный JSON.")
         return None
 
     if not isinstance(contents, list):
-        print("[discussions_editor] Неожиданный ответ при проверке _output.")
+        print("[comment_editor_dispatcher] Неожиданный ответ при проверке _output.")
         return None
 
     return sorted(
@@ -314,21 +314,21 @@ def wait_until_output_empty(token):
     while True:
         elapsed = int(time.monotonic() - started)
         if elapsed >= MAX_OUTPUT_WAIT_SECONDS:
-            print("[discussions_editor] Превышено максимальное время ожидания очистки _output (3600 секунд).")
+            print("[comment_editor_dispatcher] Превышено максимальное время ожидания очистки _output (3600 секунд).")
             return False
 
         check_number += 1
         files = output_request_files(token)
         if files == []:
-            print("[discussions_editor] Каталог _output пуст. Запрос завершён.")
+            print("[comment_editor_dispatcher] Каталог _output пуст. Запрос завершён.")
             return True
         if files is not None:
             print(
-                f"[discussions_editor] Проверка №{check_number}: "
+                f"[comment_editor_dispatcher] Проверка №{check_number}: "
                 f"ожидание удаления файлов из _output: {files}"
             )
         else:
-            print(f"[discussions_editor] Проверка №{check_number}: статус недоступен; повторная проверка.")
+            print(f"[comment_editor_dispatcher] Проверка №{check_number}: статус недоступен; повторная проверка.")
 
         remaining = MAX_OUTPUT_WAIT_SECONDS - int(time.monotonic() - started)
         time.sleep(min(CHECK_INTERVAL_SECONDS, max(1, remaining)))
@@ -342,53 +342,53 @@ def run_queue():
     if not token:
         raise DispatcherError("Переменная MY_FINE_TOKEN не настроена.")
 
-    print("[discussions_editor] Запуск диспетчера очереди.")
-    print("[discussions_editor] Проверка каталогов _input и _output и токена доступа завершена.")
+    print("[comment_editor_dispatcher] Запуск диспетчера очереди.")
+    print("[comment_editor_dispatcher] Проверка каталогов _input и _output и токена доступа завершена.")
     cycle = 0
     while True:
         cycle += 1
-        print(f"[discussions_editor] Цикл обработки очереди №{cycle}.")
+        print(f"[comment_editor_dispatcher] Цикл обработки очереди №{cycle}.")
 
         if not sync_repository():
             raise DispatcherError("Не удалось синхронизировать репозиторий.")
-        print("[discussions_editor] Состояние локального репозитория обновлено.")
+        print("[comment_editor_dispatcher] Состояние локального репозитория обновлено.")
 
         pending = list_requests()
         if not pending:
-            print("[discussions_editor] В _input нет новых JSON-запросов. Очередь обработана.")
+            print("[comment_editor_dispatcher] В _input нет новых JSON-запросов. Очередь обработана.")
             return
 
         timestamp, filename = pending[0]
         request = load_request(filename, timestamp)
         print(
-            f"[discussions_editor] Запрос проверен: файл={filename}; "
+            f"[comment_editor_dispatcher] Запрос проверен: файл={filename}; "
             f"teacher={request['teacher']}; группа={request['group']}; "
             f"режим={request['mode']}."
         )
 
         if any(path.is_file() and path.name != ".gitkeep" for path in OUTPUT_DIR.iterdir()):
-            print("[discussions_editor] В _output уже есть файл очереди. Ожидаю его завершения.")
+            print("[comment_editor_dispatcher] В _output уже есть файл очереди. Ожидаю его завершения.")
             if not wait_until_output_empty(token):
                 return
             if not sync_repository():
                 raise DispatcherError("Не удалось синхронизировать репозиторий после очистки _output.")
             continue
 
-        print(f"[discussions_editor] Выбран самый ранний запрос: {filename}.")
+        print(f"[comment_editor_dispatcher] Выбран самый ранний запрос: {filename}.")
         commit_and_push_request(filename)
-        print(f"[discussions_editor] Запрос {filename} перенесён из _input в _output.")
+        print(f"[comment_editor_dispatcher] Запрос {filename} перенесён из _input в _output.")
 
         if not notify_site(token, filename, request):
             print(
-                "[discussions_editor] Предупреждение: сигнал сайту не отправлен. "
+                "[comment_editor_dispatcher] Предупреждение: сигнал сайту не отправлен. "
                 "Запрос остаётся в _output и не будет удалён."
             )
 
         if not wait_until_output_empty(token):
-            print("[discussions_editor] Обработка остановлена: запрос остаётся в _output.")
+            print("[comment_editor_dispatcher] Обработка остановлена: запрос остаётся в _output.")
             return
 
-        print(f"[discussions_editor] Запрос {filename} обработан на стороне сайта.")
+        print(f"[comment_editor_dispatcher] Запрос {filename} обработан на стороне сайта.")
         if not sync_repository():
             raise DispatcherError("Не удалось синхронизировать репозиторий после завершения запроса.")
 
@@ -397,5 +397,5 @@ if __name__ == "__main__":
     try:
         run_queue()
     except DispatcherError as error:
-        print(f"[discussions_editor] Ошибка обработки очереди: {error}", file=sys.stderr)
+        print(f"[comment_editor_dispatcher] Ошибка обработки очереди: {error}", file=sys.stderr)
         raise SystemExit(1)
