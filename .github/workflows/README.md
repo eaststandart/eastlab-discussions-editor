@@ -5,7 +5,7 @@
 ### Структура папки
 
 ~~~text
-[eastlab-discussions-editor]
+[eastlab-comment-editor]
 └── .github/
     └── workflows/
         ├── README.md                     # Описание автоматизации
