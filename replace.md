@@ -611,3 +611,17 @@ Commit: `2e7dae8ccdd340e3041f9fd674f5a7ac8e8090c8`.
 **Сравнение коммитов:**
 - Editor repo: от `730e79d56ec33aac5f25f2ac125d43ba6a54c031` до `df21db888f4265a6d86485b187216cb24061c700`: 15 коммитов, 13 изменённых файлов.
 - Сайт: от `d2386aa4a76fe5b6385fe138943c6c61ceb785f7` до `7f3f301db011907053019327a8d830566f2af4de`: 7 коммитов, 7 изменённых файлов.
+
+### Дополнительные согласованные продуктовые формулировки и исправления связей — 2027-01-02
+
+**Пользовательские формулировки «Редактор комментариев»:**
+- В семи файлах сайта исправлены согласованные падежные формы «Редактора дискуссий» / «Редактору дискуссий» на «Редактора комментариев» / «Редактору комментариев». Файлы: `_pages/comment-editor.md`, `_includes/comment-editor.liquid`, `assets/js/comment-editor/README.md`, `01-editor-notify.js`, `02-editor-auth.js`, `03-editor-form.js`, `07-editor-submit.js`. Commits: `eea94f80253220aaa4833748ce390a138cadc0dd`, `bb741f06628e7f6ab33e21526ec4c5528f409c66`, `5d0812f06a04b616cbd8da07ef6231ffb6f314ce`, `fcad317ce9529efe55e56fef0a219b71435f5a1a`, `21fa013a02d64356e3e1a4ba7f9dc19568fea9e1`, `865f51c39d38dedb837461ab6bc68a192e904703`, `f84962828ad643629228daa5641e0f7ba95034f1`.
+- В трёх серверных модулях сайта обновлены четыре текстовых упоминания продукта: два в `comment_editor_dispatcher.py`, по одному в `ce_request_parser.py` и `ce_gate_closer.py`. Commits: `1aa4419`, `a4f78fd`, `fea3911`.
+- В `ce_gate_closer.py` строка commit message `Complete Discussions Editor {request_file}` заменена на `Complete Comment Editor {request_file}`. Commit: `212d85187b003a226458dd0d4977b894e7805a0e`.
+
+**Исправления, выявленные статической проверкой:**
+- В `.github/workflows/comment-editor.yml` рабочего репозитория исправлен путь запуска диспетчера публикации на существующий `_actions/publication_dispatcher.py`. Commit: `fff257392a46a3900379006a9d11612b9f19aa5c`.
+- В `ce_format_comment.py` сайта исправлен префикс поиска настроек на `comment-editor-`, соответствующий актуальным YAML-файлам. Commit: `d2386aa4a76fe5b6385fe138943c6c61ceb785f7`.
+- В корневом `README.md` рабочего репозитория исправлена ссылка на `_actions/comment_editor/README.md`. Commit: `730e79d56ec33aac5f25f2ac125d43ba6a54c031`.
+
+**Проверка:** все перечисленные файлы повторно прочитаны из `main`; Compare подтвердил изменения только в согласованных файлах и строках. Старые формулировки в проверенных местах отсутствуют. Workflow и публикация вручную не запускались.
