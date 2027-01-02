@@ -5,7 +5,7 @@
 ### Структура папки
 
 ~~~text
-[eastlab-discussions-editor]
+[eastlab-comment-editor]
 └── _actions/
     ├── comment_editor_dispatcher.py  # Диспетчер JSON-запросов
     ├── publication_processor.py          # Передача готовых манифестов в очередь
