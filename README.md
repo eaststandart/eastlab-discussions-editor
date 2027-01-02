@@ -9,7 +9,7 @@
 </h1>
 
 <p align="center">
-    <i>An integrated tool for managing, editing and publishing GitHub Discussions.</i>
+    <i>An integrated tool for managing, editing and publishing GitHub Discussions. Система автоматизации управления, редактирования и публикации комментариев в GitHub Discussions.</i>
 </p>
 
 Этот репозиторий выполняет роль изолированного буферного шлюза и сервера автоматического редактирования комментариев для дискуссий детско-юношеского инженерного клуба во Владивостоке. Проект развернут на платформе [Творческой лаборатории познавательного развития](https://eaststandart.github.io/).
