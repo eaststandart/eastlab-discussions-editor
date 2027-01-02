@@ -396,3 +396,23 @@ Commit: `2e7dae8ccdd340e3041f9fd674f5a7ac8e8090c8`.
 
 **Коммит сайта:** `7317e620e525cb00dc81408aa74cf1f43f0d7576`.
 
+### Этап 3 — партия 5: модули Replacer — 2027-01-02
+
+**Выполнено в репозитории `eaststandart/eaststandart.github.io`:**
+
+- `der_mapper.py` → `ce_replace_mapper.py`.
+- `der_mapper_data.py` → `ce_replace_mapper_data.py`.
+- `der_mapper_report.py` → `ce_replace_mapper_report.py`.
+- `der_preview.py` → `ce_replace_preview.py`.
+- `der_preview_report.py` → `ce_replace_preview_report.py`.
+- `der_replace.py` → `ce_replace.py`.
+- `der_replace_report.py` → `ce_replace_report.py`.
+- Обновлены импорты и обращения между модулями, включая главный диспетчер.
+- В README серверных модулей обновлены дерево файлов и описания.
+
+**Не изменялись:** логика, функции, классы, алгоритмы, условия и порядок операций.
+
+**Проверка:** GitHub подтвердил все семь переименований. Новые файлы, главный диспетчер и README повторно прочитаны из `main`; старые пути больше не существуют. Compare подтвердил изменения только в семи переименованиях, диспетчере и README. Workflow не запускался.
+
+**Коммит сайта:** `d5e34b3eec685159978545065502acd1c88097a7`.
+
