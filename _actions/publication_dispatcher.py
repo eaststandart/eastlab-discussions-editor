@@ -11,8 +11,8 @@ from pathlib import Path
 
 import requests
 
-from publication_analyzer import DiscussionsAnalyzerError, move_ready_manifest, parse_frontmatter
-from publication_processor import DiscussionsProcessorError, process_prepublication
+from publication_analyzer import PublicationAnalyzerError, move_ready_manifest, parse_frontmatter
+from publication_processor import PublicationProcessorError, process_prepublication
 from comment_editor_dispatcher import output_request_files, wait_until_output_empty
 
 OWNER = "eaststandart"
@@ -37,14 +37,14 @@ def run_command(command):
 
 
 def sync_repository():
-    print("[discussions_publish_dispatcher] Синхронизация origin/main.")
+    print("[publication_dispatcher] Синхронизация origin/main.")
     try:
         run_command(["git", "fetch", "origin", BRANCH])
         run_command(["git", "pull", "--rebase", "origin", BRANCH])
         return True
     except subprocess.CalledProcessError as error:
         detail = error.stderr.strip() or error.stdout.strip()
-        print(f"[discussions_publish_dispatcher] Ошибка синхронизации: {detail}", file=sys.stderr)
+        print(f"[publication_dispatcher] Ошибка синхронизации: {detail}", file=sys.stderr)
         return False
 
 
@@ -93,7 +93,7 @@ def notify_site(token, filename, teacher):
         raise PublishQueueError(
             f"Сайт не принял событие {EVENT_TYPE}: HTTP {response.status_code}: {response.text[:500]}"
         )
-    print(f"[discussions_publish_dispatcher] Сигнал отправлен для {filename}.")
+    print(f"[publication_dispatcher] Сигнал отправлен для {filename}.")
 
 
 def wait_until_removed(token, filename):
@@ -103,11 +103,11 @@ def wait_until_removed(token, filename):
         attempt += 1
         response = requests.get(OUTPUT_URL, headers=headers(token), params={"ref": BRANCH}, timeout=30)
         if response.status_code == 404:
-            print(f"[discussions_publish_dispatcher] _output очищен; {filename} обработан.")
+            print(f"[publication_dispatcher] _output очищен; {filename} обработан.")
             return True
         if response.status_code != 200:
             print(
-                f"[discussions_publish_dispatcher] Проверка _output №{attempt}: "
+                f"[publication_dispatcher] Проверка _output №{attempt}: "
                 f"HTTP {response.status_code}; повтор."
             )
         else:
@@ -118,11 +118,11 @@ def wait_until_removed(token, filename):
                 and item.get("name", "").endswith(".md")
             ] if isinstance(entries, list) else []
             if filename not in remaining:
-                print(f"[discussions_publish_dispatcher] Манифест {filename} удалён из _output.")
+                print(f"[publication_dispatcher] Манифест {filename} удалён из _output.")
                 return True
-            print(f"[discussions_publish_dispatcher] Ожидание обработки {filename}; проверка №{attempt}.")
+            print(f"[publication_dispatcher] Ожидание обработки {filename}; проверка №{attempt}.")
         time.sleep(CHECK_INTERVAL_SECONDS)
-    print(f"[discussions_publish_dispatcher] Тайм-аут ожидания обработки {filename}.")
+    print(f"[publication_dispatcher] Тайм-аут ожидания обработки {filename}.")
     return False
 
 
@@ -130,7 +130,7 @@ def run_publish_queue():
     token = os.environ.get("MY_FINE_TOKEN", "").strip()
     if not token:
         raise PublishQueueError("MY_FINE_TOKEN не настроен.")
-    print("[discussions_publish_dispatcher] Запуск очереди Publication.")
+    print("[publication_dispatcher] Запуск очереди Publication.")
 
     while True:
         if not sync_repository():
@@ -152,7 +152,7 @@ def run_publish_queue():
                         f"Нельзя повторно передать {filename}: teacher не подтверждён."
                     )
                 print(
-                    f"[discussions_publish_dispatcher] В _output уже находится "
+                    f"[publication_dispatcher] В _output уже находится "
                     f"{filename}; повторно отправляю сигнал для завершения операции."
                 )
                 notify_site(token, filename, teacher)
@@ -160,7 +160,7 @@ def run_publish_queue():
                     return
             else:
                 print(
-                    "[discussions_publish_dispatcher] Общий _output занят. "
+                    "[publication_dispatcher] Общий _output занят. "
                     "Ожидаю завершения предыдущей операции."
                 )
                 if not wait_until_output_empty(token):
@@ -180,7 +180,7 @@ def run_publish_queue():
 
         selected = move_ready_manifest()
         if not selected:
-            print("[discussions_publish_dispatcher] Комментариев к публикации: 0.")
+            print("[publication_dispatcher] Комментариев к публикации: 0.")
             return
 
         commit_and_push(
@@ -192,7 +192,7 @@ def run_publish_queue():
 
         notify_site(token, selected["name"], selected["teacher"])
         if not wait_until_removed(token, selected["name"]):
-            print("[discussions_publish_dispatcher] Очередь остановлена; манифест сохранён в _output.")
+            print("[publication_dispatcher] Очередь остановлена; манифест сохранён в _output.")
             return
         if not sync_repository():
             raise PublishQueueError("Не удалось синхронизировать репозиторий после публикации.")
@@ -201,6 +201,6 @@ def run_publish_queue():
 if __name__ == "__main__":
     try:
         run_publish_queue()
-    except (PublishQueueError, DiscussionsProcessorError, DiscussionsAnalyzerError, requests.RequestException) as error:
-        print(f"[discussions_publish_dispatcher] Ошибка: {error}", file=sys.stderr)
+    except (PublishQueueError, PublicationProcessorError, PublicationAnalyzerError, requests.RequestException) as error:
+        print(f"[publication_dispatcher] Ошибка: {error}", file=sys.stderr)
         raise SystemExit(1)
