@@ -483,3 +483,25 @@ Commit: `2e7dae8ccdd340e3041f9fd674f5a7ac8e8090c8`.
 **Проверка:** GitHub Compare подтвердил четыре переименования файлов со статусом `renamed`. В CSS и Liquid-файле изменены только строки `@module`; изменения страницы ограничены тремя указанными строками. Все четыре старых пути возвращают HTTP 404. Новые файлы и README повторно прочитаны из `main`. Для commit `3d1f4b313dab77739dc6235a04323cb2c6ea6ddd` push workflow runs не обнаружены. Workflow вручную не запускался.
 
 **Коммиты сайта:** от `2d95c14b982cb815b01b088287ca686d9326db63` до `3d1f4b313dab77739dc6235a04323cb2c6ea6ddd` (13 последовательных коммитов).
+
+
+### Этап 4 — партия 1: технические идентификаторы workflow — 2027-01-02
+
+**Выполнено:**
+
+В репозитории `eaststandart/eastlab-discussions-editor`:
+- В `.github/workflows/comment-editor.yml` имя workflow изменено с `EastLab Discussions Editor` на `EastLab Comment Editor`.
+- В этом же файле группа concurrency изменена с `discussions-editor-dispatcher` на `comment-editor-dispatcher`.
+- В `.github/workflows/comment-publication.yml` группа concurrency изменена с `discussions-publication-dispatcher` на `comment-publication-dispatcher`.
+
+В репозитории `eaststandart/eaststandart.github.io`:
+- В `.github/workflows/comment-editor.yml` имя workflow изменено с `EastLab Discussions Editor Receiver` на `EastLab Comment Editor Receiver`.
+- В этом же файле группа concurrency изменена с `discussions-editor-receiver` на `comment-editor-receiver`.
+
+**Не изменялись:** событие `editor-notify`, условия запуска, команды, шаги, последовательность операций и `cancel-in-progress: false`.
+
+**Проверка:** GitHub Compare подтвердил изменения только в трёх согласованных workflow-файлах: два точечных изменения в каждом из двух файлов Editor repo и два в workflow сайта; в workflow публикации изменена только группа concurrency. Все три файла повторно прочитаны из `main`. Для соответствующих commits push workflow runs не обнаружены. Workflow вручную не запускались.
+
+**Коммиты Editor repo:** `2b0cc4b556b744837023d9c200a10775d373181d`, `1bda2d754223de45fa8e5619dc17fee190a1493a`.
+
+**Коммит сайта:** `e75623e8d753b48f2b4dc31ec1ed450402fab4c2`.
