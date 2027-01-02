@@ -316,3 +316,17 @@ Commit: `f56d33c2dbbf303a8fcc7e59a723ebb5e58136cd`.
 **Проверка:** GitHub подтвердил оба переименования; blob SHA `publication_processor.py` совпадает с исходным. Старые пути возвращают HTTP 404. Все новые файлы и изменённые документы повторно прочитаны из `main`. Сравнение с предыдущим commit подтвердило изменения только в двух переименованиях, workflow и четырёх документах. Для commit `2e7dae8ccdd340e3041f9fd674f5a7ac8e8090c8` workflow runs отсутствуют; workflow не запускался.
 
 Commit: `2e7dae8ccdd340e3041f9fd674f5a7ac8e8090c8`.
+
+
+### Этап 2 — партия 6: файлы настроек преподавателей — 2027-01-02
+
+**Выполнено:**
+
+- `_data/discussions-editor-eastemitting.yml` переименован в `_data/comment-editor-eastemitting.yml`.
+- `_data/discussions-editor-eaststandart.yml` переименован в `_data/comment-editor-eaststandart.yml`.
+- В каждом YAML-файле изменена только строка `@module`, чтобы она соответствовала новому имени файла; настройки и данные сохранены.
+- В репозитории сайта `eaststandart/eaststandart.github.io` в `assets/js/discussions-editor/05-editor-format-form.js` (два места) и `assets/js/discussions-editor/07-editor-submit.js` (одно место) обновлён путь `_data/discussions-editor-` → `_data/comment-editor-`.
+
+**Не изменялись:** содержимое настроек преподавателей, структура YAML, логика и поведение JavaScript-модулей. В остальных клиентских JS-файлах каталога `assets/js/discussions-editor/` совпадений со старым префиксом не обнаружено. Модуль `08-editor-format-actions.js` использует `configPath`, сформированный модулем формы, поэтому отдельная правка ему не требуется.
+
+**Проверка:** изменения ограничены двумя файлами настроек и двумя клиентскими JS-файлами. Повторное чтение изменённых файлов и проверка старых путей выполняются после коммитов. Workflows, тесты и публикация не запускаются.
