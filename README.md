@@ -2,7 +2,7 @@
 [![Дискуссии активны](https://img.shields.io/badge/Дискуссии-активны-red.svg?style=flat-square&logo=github)](https://github.com/eaststandart/eaststandart.github.io/discussions/)
 [![Журнал изменений](https://img.shields.io/badge/История-Changelog-orange.svg?style=flat-square)](CHANGELOG.md)
 [![Планы развития](https://img.shields.io/badge/Планы-Roadmap-yellow.svg?style=flat-square)](ROADMAP.md)
-[![Лицензия проекта](https://img.shields.io/github/license/eaststandart/eastlab-discussions-editor?label=Лицензия&style=flat-square&color=teal)](LICENSE)
+[![Лицензия проекта](https://img.shields.io/github/license/eaststandart/eastlab-comment-editor?label=Лицензия&style=flat-square&color=teal)](LICENSE)
 
 <h1 align="center">
     ✒️ Редактор комментариев
@@ -29,14 +29,14 @@
 
 *Примечание: Система предотвращает одновременную обработку запросов разных преподавателей. Два диспетчера последовательно передают JSON-запросы и подготовленные Markdown-файлы в `_output/` по мере освобождения выходного шлюза.*
 
-## ЧАСТЬ 1: Серверная автоматизация (`eastlab-discussions-editor`)
+## ЧАСТЬ 1: Серверная автоматизация (`eastlab-comment-editor`)
 
 В этой части описаны компоненты Редактора комментариев, которые находятся в отдельном репозитории. Они отвечают за хранение запросов и рабочих файлов, настройки преподавателей, последовательную обработку очередей, подготовку материалов к публикации и передачу их основному сайту.
 
 ### 📂 Структура репозитория
 
 <pre>
-[eastlab-discussions-editor]
+[eastlab-comment-editor]
 ├── 📂 <a href=".github/workflows/">.github/workflows/</a>    # Сценарии автоматизации GitHub Actions
 ├── 📂 <a href="_actions/">_actions/</a>             # Python-модули управления очередями
 ├── 📂 <a href="_data/">_data/</a>                # YAML-конфигурации преподавателей
@@ -132,6 +132,6 @@
 
 Мы открыты для сотрудничества и приветствуем участие в проекте! Настройка процесса разработки, технические требования и порядок внесения изменений описаны в файле [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Вы можете адаптировать архитектуру Редактора для своих задач и образовательных проектов, сделав форк репозитория [eastlab-discussions-editor](https://github.com/eaststandart/eastlab-discussions-editor) и при необходимости соответствующих компонентов сайта [eaststandart.github.io](https://eaststandart.github.io/).
+Вы можете адаптировать архитектуру Редактора для своих задач и образовательных проектов, сделав форк репозитория [eastlab-comment-editor](https://github.com/eaststandart/eastlab-comment-editor) и при необходимости соответствующих компонентов сайта [eaststandart.github.io](https://eaststandart.github.io/).
 
 **Сообщество Лаборатории приветствует развитие открытого инженерного образования и будет радо, если наши наработки помогут вашему кружку или клубу!**
