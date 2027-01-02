@@ -20,7 +20,7 @@ permissions:
   discussions: write
 
 concurrency:
-  group: discussions-publication-dispatcher
+  group: comment-publication-dispatcher
   cancel-in-progress: false
 
 jobs:
