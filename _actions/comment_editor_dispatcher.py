@@ -21,7 +21,7 @@ import requests
 
 OWNER = "eaststandart"
 SITE_REPOSITORY = "eaststandart.github.io"
-EDITOR_REPOSITORY = "eastlab-discussions-editor"
+EDITOR_REPOSITORY = "eastlab-comment-editor"
 BRANCH = "main"
 INPUT_DIR = Path("_input")
 OUTPUT_DIR = Path("_output")
