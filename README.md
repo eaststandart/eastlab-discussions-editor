@@ -5,7 +5,7 @@
 [![Лицензия проекта](https://img.shields.io/github/license/eaststandart/eastlab-discussions-editor?label=Лицензия&style=flat-square&color=teal)](LICENSE)
 
 <h1 align="center">
-    ✒️ Система автоматизации редактирования комментариев
+    ✒️ Редактор комментариев
 </h1>
 
 <p align="center">
