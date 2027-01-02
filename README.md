@@ -81,13 +81,13 @@
 
 <pre>
 [eaststandart.github.io]
-├── 📂 .github/workflows/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/.github/workflows/comment-editor.yml">discussions-editor.yml</a>  # Модуль приёма сигналов и запуска операций
+├── 📂 .github/workflows/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/.github/workflows/comment-editor.yml">comment-editor.yml</a>  # Модуль приёма сигналов и запуска операций
 ├── 📂 _actions/<a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/_actions/comment_editor">discussions_editor/</a>              # Каталог скриптов обработки GitHub Discussions
-├── 📂 _includes/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_includes/comment-editor.liquid">discussions-editor.liquid</a>       # Модуль шаблона интерфейса Редактора
-├── 📂 _pages/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_pages/comment-editor.md">discussions-editor.md</a>              # Веб-страница Редактора комментариев
+├── 📂 _includes/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_includes/comment-editor.liquid">comment-editor.liquid</a>       # Модуль шаблона интерфейса Редактора
+├── 📂 _pages/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_pages/comment-editor.md">comment-editor.md</a>              # Веб-страница Редактора комментариев
 └── 📂 assets/
-    ├── 📂 css/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/css/comment-editor.css">discussions-editor.css</a>            # Модуль стилей веб-страницы Редактора
-    └── 📂 js/<a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/assets/js/comment-editor/">discussions-editor/</a>                # Каталог скриптов управления интерфейсом
+    ├── 📂 css/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/css/comment-editor.css">comment-editor.css</a>            # Модуль стилей веб-страницы Редактора
+    └── 📂 js/<a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/assets/js/comment-editor/">comment-editor/</a>                # Каталог скриптов управления интерфейсом
 </pre>
 
 ### Автоматизация и конвейеры (GitHub Actions)
@@ -98,7 +98,7 @@
 
 ### Автономные подсистемы фронтенда и бэкенда
 
-*   **📂 [Клиентские JavaScript-модули](https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/js/discussions-editor/README.md) (`assets/js/comment-editor/`)**
+*   **📂 [Клиентские JavaScript-модули](https://github.com/eaststandart/eaststandart.github.io/blob/main/assets/js/comment-editor/README.md) (`assets/js/comment-editor/`)**
     *   **Описание:** Набор JavaScript-модулей. Обеспечивает авторизацию преподавателя, выбор направления и режима работы, построение форм, отправку JSON-запросов, прямые файловые действия, загрузку и редактирование подготовленных Markdown-файлов.
     *   *Подробное описание подключаемых JS-файлов находится в локальном README внутри этой папки.*
 
