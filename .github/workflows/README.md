@@ -41,4 +41,4 @@ Workflow запускает очередь публикации при изме�
 - **Запускаемый скрипт:** `_actions/publication_dispatcher.py`.
 - **Права:** `contents: write` и `discussions: write`.
 - **Секрет:** `MY_FINE_TOKEN` передаётся диспетчеру для синхронизации репозитория и отправки события сайту.
-- **Последовательность запусков:** группа `comment-publication-dispatcher` и `cancel-in-progress: false` не позволяют отменять текущую обработку.
+- **Последовательность запусков:** общая группа `comment-editor-dispatcher` и `cancel-in-progress: false` не позволяют отменять текущую обработку.
