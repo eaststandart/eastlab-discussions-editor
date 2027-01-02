@@ -36,7 +36,7 @@
 ### Контур сквозной цепочки модулей
 
 ~~~text
-[discussions-editor.yml]
+[comment-editor.yml]
         |
         v
 [discussions_editor_dispatcher.py]

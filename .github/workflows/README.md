@@ -9,11 +9,11 @@
 └── .github/
     └── workflows/
         ├── README.md                     # Описание автоматизации
-        ├── discussions-editor.yml        # JSON-очередь и последующий запуск публикации
+        ├── comment-editor.yml        # JSON-очередь и последующий запуск публикации
         └── discussions-publication.yml   # Отдельный запуск очереди публикации
 ~~~
 
-### discussions-editor.yml
+### comment-editor.yml
 
 Workflow запускает диспетчер JSON-запросов, а после его завершения — диспетчер очереди публикации.
 
