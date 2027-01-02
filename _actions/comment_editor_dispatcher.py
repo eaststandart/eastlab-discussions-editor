@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-@module  discussions_editor_dispatcher.py
+@module  comment_editor_dispatcher.py
 @about   Диспетчер очереди JSON-запросов Редактора дискуссий.
 @purpose Последовательно переносит запросы из _input в _output, отправляет repository_dispatch и ожидает подтверждения обработки.
 @author  EastLab

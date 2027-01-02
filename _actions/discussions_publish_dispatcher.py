@@ -13,7 +13,7 @@ import requests
 
 from discussions_analyzer import DiscussionsAnalyzerError, move_ready_manifest, parse_frontmatter
 from discussions_processor import DiscussionsProcessorError, process_prepublication
-from discussions_editor_dispatcher import output_request_files, wait_until_output_empty
+from comment_editor_dispatcher import output_request_files, wait_until_output_empty
 
 OWNER = "eaststandart"
 SITE_REPOSITORY = "eaststandart.github.io"

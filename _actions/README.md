@@ -7,7 +7,7 @@
 ~~~text
 [eastlab-discussions-editor]
 └── _actions/
-    ├── discussions_editor_dispatcher.py  # Диспетчер JSON-запросов
+    ├── comment_editor_dispatcher.py  # Диспетчер JSON-запросов
     ├── discussions_processor.py          # Передача готовых манифестов в очередь
     ├── discussions_analyzer.py           # Выбор манифеста для публикации
     └── discussions_publish_dispatcher.py # Диспетчер очереди публикации
@@ -15,7 +15,7 @@
 
 ### Диспетчер JSON-запросов
 
-* **`discussions_editor_dispatcher.py` (Диспетчер очереди JSON-запросов)**
+* **`comment_editor_dispatcher.py` (Диспетчер очереди JSON-запросов)**
   * **Назначение:** Последовательно передаёт JSON-запросы из `_input/` в `_output/` и уведомляет репозиторий сайта.
   * **Логика работы:** Синхронизирует `main`, проверяет имена файлов и JSON-поля, выбирает запрос с наименьшим timestamp, переносит один файл в `_output/` и отправляет событие `repository_dispatch` типа `editor-notify`. В `client_payload` передаются имя файла и объект запроса. Диспетчер ждёт удаления файла из `_output/` и только после этого берёт следующий запрос.
 
@@ -39,7 +39,7 @@
 [comment-editor.yml]
         |
         v
-[discussions_editor_dispatcher.py]
+[comment_editor_dispatcher.py]
         |
         v
 [_input/request-*.json] -> [_output/request-*.json]
