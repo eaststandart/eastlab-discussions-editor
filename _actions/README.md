@@ -9,7 +9,7 @@
 └── _actions/
     ├── comment_editor_dispatcher.py  # Диспетчер JSON-запросов
     ├── discussions_processor.py          # Передача готовых манифестов в очередь
-    ├── discussions_analyzer.py           # Выбор манифеста для публикации
+    ├── publication_analyzer.py           # Выбор манифеста для публикации
     └── discussions_publish_dispatcher.py # Диспетчер очереди публикации
 ~~~
 
@@ -25,7 +25,7 @@
   * **Назначение:** Передаёт подготовленные файлы из `_prepublish/` в очередь `_input/`.
   * **Логика работы:** Проверяет имя файла и Front Matter. Переносит только файлы с `published: true`; черновики с `published: false` остаются в `_prepublish/`. Проверяет совпадение teacher и идентификаторов с именем файла, а также формат date и timestamp.
 
-* **`discussions_analyzer.py` (Модуль выбора готового манифеста)**
+* **`publication_analyzer.py` (Модуль выбора готового манифеста)**
   * **Назначение:** Выбирает один манифест из `_input/`, который можно передать на публикацию.
   * **Логика работы:** Сортирует файлы по timestamp, пропускает черновики, будущие даты и файлы с некорректными метаданными. Дата сравнивается с текущей датой по часовому поясу `Asia/Vladivostok`. Выбранный файл перемещается в `_output/`, если выходной шлюз свободен.
 
@@ -58,7 +58,7 @@
         |
         +--> [discussions_processor.py]
         |
-        +--> [discussions_analyzer.py]
+        +--> [publication_analyzer.py]
         |
         v
 [_input/discussion-*.md] -> [_output/discussion-*.md]

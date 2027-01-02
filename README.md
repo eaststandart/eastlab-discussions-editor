@@ -70,7 +70,7 @@
 ### Назначение подсистем
 
 *   **📂 [Сценарии автоматизации](.github/workflows/README.md)** — Workflow `comment-editor.yml` запускает обработку JSON-запросов, а затем очередь публикации; workflow `comment-publication.yml` запускает отдельную очередь публикации при изменении файлов в `_prepublish/` или вручную.
-*   **📂 [Управляющие скрипты Python](_actions/README.md)** — `comment_editor_dispatcher.py` управляет очередью JSON-запросов; `discussions_processor.py` передаёт готовые манифесты в очередь; `discussions_analyzer.py` выбирает готовый манифест; `discussions_publish_dispatcher.py` управляет очередью публикации.
+*   **📂 [Управляющие скрипты Python](_actions/README.md)** — `comment_editor_dispatcher.py` управляет очередью JSON-запросов; `discussions_processor.py` передаёт готовые манифесты в очередь; `publication_analyzer.py` выбирает готовый манифест; `discussions_publish_dispatcher.py` управляет очередью публикации.
 *   **📂 [Конфигурация преподавателей](_data/)** — YAML-файлы с индивидуальными целями и исключениями при обработке комментариев.
 
 ## ЧАСТЬ 2: Клиентский интерфейс и выполнение операций (`eaststandart.github.io`)
