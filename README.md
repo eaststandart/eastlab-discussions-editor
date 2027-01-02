@@ -82,7 +82,7 @@
 <pre>
 [eaststandart.github.io]
 ├── 📂 .github/workflows/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/.github/workflows/comment-editor.yml">comment-editor.yml</a>  # Модуль приёма сигналов и запуска операций
-├── 📂 _actions/<a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/_actions/comment_editor">discussions_editor/</a>              # Каталог скриптов обработки GitHub Discussions
+├── 📂 _actions/<a href="https://github.com/eaststandart/eaststandart.github.io/tree/main/_actions/comment_editor">comment_editor/</a>              # Каталог скриптов обработки GitHub Discussions
 ├── 📂 _includes/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_includes/comment-editor.liquid">comment-editor.liquid</a>       # Модуль шаблона интерфейса Редактора
 ├── 📂 _pages/<a href="https://github.com/eaststandart/eaststandart.github.io/blob/main/_pages/comment-editor.md">comment-editor.md</a>              # Веб-страница Редактора комментариев
 └── 📂 assets/
