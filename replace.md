@@ -505,3 +505,21 @@ Commit: `2e7dae8ccdd340e3041f9fd674f5a7ac8e8090c8`.
 **Коммиты Editor repo:** `2b0cc4b556b744837023d9c200a10775d373181d`, `1bda2d754223de45fa8e5619dc17fee190a1493a`.
 
 **Коммит сайта:** `e75623e8d753b48f2b4dc31ec1ed450402fab4c2`.
+
+
+### Этап 4 — партия 2: User-Agent модулей сайта — 2027-01-02
+
+**Выполнено в репозитории `eaststandart/eaststandart.github.io`:**
+
+В пяти Python-модулях заменено только строковое значение `EastLab-Discussions-Editor` на `EastLab-Comment-Editor`:
+- `_actions/discussions_editor/ce_github_api.py` — 1 вхождение.
+- `_actions/discussions_editor/ce_request_parser.py` — 1 вхождение.
+- `_actions/discussions_editor/ce_gate_closer.py` — 1 вхождение.
+- `_actions/discussions_editor/ce_format_comment.py` — 1 вхождение.
+- `_actions/discussions_editor/ce_publish_comment.py` — 4 вхождения.
+
+Всего заменено 8 вхождений. Функции, логика, импорты, алгоритмы и остальные строки модулей не изменялись.
+
+**Проверка:** GitHub Compare подтвердил изменения только в пяти согласованных файлах: четыре файла по одной замене и один файл по четырём заменам. Все пять файлов повторно прочитаны из `main`; все восемь значений имеют новое написание. Workflow не запускались.
+
+**Коммиты сайта:** `1088e3e5fb560b13ca1c2fe9c8240c631d9fd42e`, `d4697da87bf7c2c2ae1928b07c4810e37dc1a99d`, `b60250b7198a9c63c428c138a4d6960fdc961dd3`, `abc60c1de90de001a806ee625d5ad7f0395b39bc`, `42cc0e1a41d3020e8bd3b9854c2b37d7733eef0d`.
